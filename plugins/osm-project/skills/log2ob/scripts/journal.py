@@ -14,11 +14,9 @@ from pathlib import Path
 from typing import Any
 
 
-PROJECT_LOG_HEADING = "### 项目日志"
+PROJECT_LOG_HEADING = "## 项目日志"
 SUMMARY_HEADING = "### Summarize Today"
 MANAGEMENT_HEADING = "### 笔记的管理规范"
-SUMMARY_FIELDS: tuple[str, ...] = ("任务", "起点", "进展", "结论", "未决", "入口")
-FIELD_PATTERN = re.compile(r"^- \*\*(任务|起点|进展|结论|未决|入口)\*\*：(.*)$")
 DAILY_RELATIVE_DIR = Path("01-个人/0105-journal/日记")
 
 
@@ -97,75 +95,72 @@ def find_unique_section(text: str, heading: str) -> tuple[int, int]:
     end = len(text)
     next_heading = re.compile(rf"^#{{1,{heading_level}}}\s+")
     for line_offset, line, _ in lines[heading_index + 1 :]:
-        if next_heading.match(line):
+        if next_heading.match(line) or (
+            heading == PROJECT_LOG_HEADING
+            and line in (SUMMARY_HEADING, MANAGEMENT_HEADING)
+        ):
             end = line_offset
             break
     return start, end
 
 
-def parse_project_fields(block: str) -> dict[str, str]:
-    """Extract nonblank canonical project-summary fields from a block."""
-    fields: dict[str, str] = {}
-    for line in block.splitlines():
-        match = FIELD_PATTERN.match(line)
-        if match and (value := match.group(2).strip()):
-            fields[match.group(1)] = value
-    return fields
+def _parse_body(value: object) -> str:
+    """Validate freeform Markdown while preserving project section boundaries."""
+    if not isinstance(value, str) or not value.strip():
+        raise JournalError("Project body must be a nonblank string")
+    if "\r" in value:
+        raise JournalError("Project body must use LF newlines")
+    if any(re.match(r"^ {0,3}#{1,3}(?:\s|$)", line) for line in value.splitlines()):
+        raise JournalError("Project body headings must be level four or deeper")
+    return value.strip("\n")
 
 
-def render_project_block(project: str, fields: dict[str, str]) -> str:
-    """Render one project under its canonical level-four heading."""
-    normalized_project = _normalize_project(project)
-    unknown_fields = set(fields).difference(SUMMARY_FIELDS)
-    if unknown_fields:
-        raise JournalError(f"Unknown summary field: {sorted(unknown_fields)[0]}")
-    for value in fields.values():
-        if "\n" in value or "\r" in value:
-            raise JournalError("Invalid field value: newlines are not allowed")
-
-    normalized_fields = {
-        name: value.strip() for name, value in fields.items() if value.strip()
-    }
-    if not normalized_fields:
-        raise JournalError("Project fields must contain at least one nonblank value")
-
-    rendered_fields = "".join(
-        f"- **{name}**：{normalized_fields[name]}\n"
-        for name in SUMMARY_FIELDS
-        if name in normalized_fields
-    )
-    return f"#### {normalized_project}\n\n{rendered_fields}"
+def render_project_block(project: str, body: str) -> str:
+    """Render an agent-chosen Markdown body under its project heading."""
+    return f"### {_normalize_project(project)}\n\n{_parse_body(body)}\n"
 
 
-def inspect_project(text: str, project: str) -> tuple[bool, dict[str, str]]:
-    """Report whether a project exists and return its canonical fields."""
+def _normalize_legacy_headings(text: str) -> str:
+    """Keep existing fixed-field logs readable after the heading-level change."""
+    if "### 项目日志" not in text.splitlines():
+        return text
+    start, end = find_unique_section(text, "### 项目日志")
+    section = re.sub(r"^#### (?=\S)", "### ", text[start:end], flags=re.MULTILINE)
+    heading_start = _exact_line_offsets(text, "### 项目日志")[0]
+    return text[:heading_start] + "## 项目日志\n" + section + text[end:]
+
+
+def inspect_project(text: str, project: str) -> tuple[bool, str]:
+    """Report whether a project exists and return its Markdown body."""
+    text = _normalize_legacy_headings(text)
     normalized_project = _normalize_project(project)
     try:
         section_start, section_end = find_unique_section(text, PROJECT_LOG_HEADING)
     except JournalError as error:
         if str(error).startswith("Missing heading:"):
-            return False, {}
+            return False, ""
         raise
 
-    project_heading = f"#### {normalized_project}"
+    project_heading = f"### {normalized_project}"
     section = text[section_start:section_end]
     matches = _exact_line_offsets(section, project_heading)
     if len(matches) > 1:
         raise JournalError(f"Duplicate project: {normalized_project}")
     if not matches:
-        return False, {}
+        return False, ""
 
     block_start = matches[0] + len(project_heading)
     block_end = _following_project_heading(section, block_start)
-    return True, parse_project_fields(section[block_start:block_end])
+    return True, section[block_start:block_end].strip("\r\n")
 
 
 def upsert_project(
-    text: str, project: str, fields: dict[str, str]
+    text: str, project: str, body: str
 ) -> tuple[str, str]:
     """Add or replace one project with its canonical Markdown block."""
+    text = _normalize_legacy_headings(text)
     normalized_project = _normalize_project(project)
-    block = render_project_block(normalized_project, fields)
+    block = render_project_block(normalized_project, body)
     try:
         section_start, section_end = find_unique_section(text, PROJECT_LOG_HEADING)
     except JournalError as error:
@@ -175,7 +170,7 @@ def upsert_project(
         section = f"{PROJECT_LOG_HEADING}\n\n{block}"
         return _insert_section(text, insertion_point, section), "added"
 
-    project_heading = f"#### {normalized_project}"
+    project_heading = f"### {normalized_project}"
     section = text[section_start:section_end]
     matches = _exact_line_offsets(section, project_heading)
     if len(matches) > 1:
@@ -243,7 +238,7 @@ def _append_project(text: str, section_end: int, block: str) -> str:
 
 def _following_project_heading(section: str, block_start: int) -> int:
     for offset, line, _ in _lines_with_offsets(section[block_start:]):
-        if re.match(r"^#{4,}\s+", line):
+        if re.match(r"^#{1,3}\s+", line):
             return block_start + offset
     return len(section)
 
@@ -318,24 +313,6 @@ def _daily_path(vault: Path, day: date) -> Path:
     return vault / DAILY_RELATIVE_DIR / f"{day.isoformat()}.md"
 
 
-def _parse_fields(value: object) -> dict[str, str]:
-    if not isinstance(value, dict):
-        raise JournalError("Invalid request: fields must be an object")
-
-    fields: dict[str, str] = {}
-    for key, field_value in value.items():
-        if not isinstance(key, str) or not isinstance(field_value, str):
-            raise JournalError("Invalid request: field names and values must be strings")
-        if "\n" in field_value or "\r" in field_value:
-            raise JournalError("Invalid field value: newlines are not allowed")
-        if key not in SUMMARY_FIELDS:
-            raise JournalError(f"Unknown summary field: {key}")
-        fields[key] = field_value
-    if not any(value.strip() for value in fields.values()):
-        raise JournalError("Project fields must contain at least one nonblank value")
-    return fields
-
-
 def _reject_duplicate_json_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
     result: dict[str, object] = {}
     for key, value in pairs:
@@ -391,28 +368,28 @@ def _validate_request_keys(
 
 def _parse_request(
     path: Path, command: str
-) -> tuple[Path, date, str, str | None, dict[str, str] | None]:
+) -> tuple[Path, date, str, str | None, str | None]:
     payload = _load_request(path)
     common_keys = {"vault", "date", "project"}
     if command == "inspect":
         _validate_request_keys(payload, common_keys)
         expected_revision = None
-        fields = None
+        body = None
     else:
         _validate_request_keys(
-            payload, common_keys | {"expected_revision", "fields"}
+            payload, common_keys | {"expected_revision", "body"}
         )
         expected_revision = _require_string(payload, "expected_revision")
         if not re.fullmatch(r"[0-9a-f]{64}", expected_revision):
             raise JournalError(
                 "Invalid request: expected_revision must be a SHA-256 digest"
             )
-        fields = _parse_fields(payload["fields"])
+        body = _parse_body(payload["body"])
 
     vault = Path(_require_string(payload, "vault"))
     day = _parse_day(_require_string(payload, "date"))
     project = _normalize_project(_require_string(payload, "project"))
-    return vault, day, project, expected_revision, fields
+    return vault, day, project, expected_revision, body
 
 
 def _result(payload: dict[str, Any]) -> int:
@@ -423,8 +400,9 @@ def _result(payload: dict[str, Any]) -> int:
 def _inspect(vault: Path, day: date, project: str) -> int:
     path = _daily_path(vault, day)
     text = _require_daily_note(path)
+    inspected_text = _normalize_legacy_headings(text)
     try:
-        find_unique_section(text, PROJECT_LOG_HEADING)
+        find_unique_section(inspected_text, PROJECT_LOG_HEADING)
     except JournalError as error:
         if not str(error).startswith("Missing heading:"):
             raise
@@ -432,9 +410,9 @@ def _inspect(vault: Path, day: date, project: str) -> int:
     else:
         section_exists = True
     if section_exists:
-        project_exists, fields = inspect_project(text, project)
+        project_exists, body = inspect_project(text, project)
     else:
-        project_exists, fields = False, {}
+        project_exists, body = False, ""
     return _result(
         {
             "status": "ok",
@@ -442,13 +420,13 @@ def _inspect(vault: Path, day: date, project: str) -> int:
             "revision": note_revision(text),
             "section_exists": section_exists,
             "project_exists": project_exists,
-            "fields": fields,
+            "body": body,
         }
     )
 
 
 def _upsert(
-    vault: Path, day: date, project: str, expected_revision: str, fields: dict[str, str]
+    vault: Path, day: date, project: str, expected_revision: str, body: str
 ) -> int:
     path = _daily_path(vault, day)
     original = _require_daily_note(path)
@@ -459,7 +437,7 @@ def _upsert(
         )
 
     normalized_project = _normalize_project(project)
-    updated, operation = upsert_project(original, normalized_project, fields)
+    updated, operation = upsert_project(original, normalized_project, body)
     if updated != original:
         try:
             guarded_replace(path, original, updated)
@@ -492,19 +470,19 @@ def _build_parser() -> JsonArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     try:
         arguments = _build_parser().parse_args(argv)
-        vault, day, project, expected_revision, fields = _parse_request(
+        vault, day, project, expected_revision, body = _parse_request(
             arguments.request, arguments.command
         )
         if arguments.command == "inspect":
             return _inspect(vault, day, project)
-        if expected_revision is None or fields is None:
+        if expected_revision is None or body is None:
             raise AssertionError("validated upsert request is incomplete")
         return _upsert(
             vault,
             day,
             project,
             expected_revision,
-            fields,
+            body,
         )
     except (JournalError, OSError) as error:
         recovery = getattr(error, "recovery", "Check vault access and retry.")
