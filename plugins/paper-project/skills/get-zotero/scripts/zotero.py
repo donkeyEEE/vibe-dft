@@ -240,12 +240,26 @@ def _artifact_manifest(
 def build_content_artifact(
     client: ZoteroClient, item_key: str, mode: str, out_dir: Path
 ) -> dict[str, Any]:
-    """Expose every direct attachment while preserving the v1 content discriminator."""
-    if mode not in {"auto", "indexed-text", "pdf"}:
+    """Build a v1 content manifest for metadata-only or attachment-reading mode."""
+    if mode not in {"metadata-only", "auto", "indexed-text", "pdf"}:
         raise ValueError(f"Unsupported content mode: {mode}")
     quoted = urllib.parse.quote(item_key)
     item = api_get(client, f"{LOCAL_USER}/items/{quoted}")
     metadata = artifact_metadata(item)
+    if mode == "metadata-only":
+        result = _artifact_manifest(
+            item_key,
+            metadata,
+            {"kind": "metadata-only", "source": "metadata-abstract-only"},
+        )
+        result["attachments"] = []
+        result["coverage"] = {
+            "scope": "metadata-only",
+            "complete": True,
+            "unreadable": [],
+            "role_verification_required": [],
+        }
+        return result
     children = api_get(client, f"{LOCAL_USER}/items/{quoted}/children")
     attachments = []
     for child in children:
@@ -825,12 +839,14 @@ def cmd_selected_target(args: argparse.Namespace, client: ZoteroClient) -> None:
 
 
 def cmd_content(args: argparse.Namespace, client: ZoteroClient) -> None:
+    if args.content_mode != "metadata-only" and not args.out_dir:
+        exit_with("--out-dir is required unless --mode metadata-only is used")
     dump_json(
         build_content_artifact(
             client,
             args.item_key,
             args.content_mode,
-            Path(args.out_dir),
+            Path(args.out_dir or "."),
         )
     )
 
@@ -955,10 +971,10 @@ def build_parser() -> argparse.ArgumentParser:
     content.add_argument(
         "--mode",
         dest="content_mode",
-        choices=("auto", "indexed-text", "pdf"),
+        choices=("metadata-only", "auto", "indexed-text", "pdf"),
         default="auto",
     )
-    content.add_argument("--out-dir", required=True)
+    content.add_argument("--out-dir")
     content.set_defaults(func=cmd_content)
 
     add_commands(subcommands)

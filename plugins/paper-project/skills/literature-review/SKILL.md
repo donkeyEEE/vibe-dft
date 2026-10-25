@@ -43,7 +43,14 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py inventory \
   --collection-key <collection-key> --json
 ```
 
-合并并按父条目 key 去重后，再为候选条目调用：
+合并并按父条目 key 去重后，若当前阶段只筛查题录和摘要，为每条目调用：
+
+```bash
+python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
+  <item-key> --mode metadata-only
+```
+
+该模式只返回条目元数据与摘要，不枚举附件，也不取索引全文。只有进入需要阅读全文的阶段，才调用：
 
 ```bash
 python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \

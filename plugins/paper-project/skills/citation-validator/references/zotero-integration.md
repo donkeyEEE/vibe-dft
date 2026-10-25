@@ -7,8 +7,10 @@
 ```bash
 python3 <plugin-root>/skills/get-zotero/scripts/zotero.py search "query" --json
 python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
-  <itemKey> --mode auto --out-dir <temporary-directory>
+  <itemKey> --mode metadata-only
 ```
+
+摘要级校验使用 `metadata-only`，避免枚举附件或请求全文。只有摘要不足且需要正文证据时，再将模式改为 `auto`。
 
 不直接调用 Zotero HTTP API，不导入 `get-zotero` 的 Python 模块，也不改用其他
 Zotero 脚本。连接模式、主机、端口和 Windows/WSL 附件映射全部由

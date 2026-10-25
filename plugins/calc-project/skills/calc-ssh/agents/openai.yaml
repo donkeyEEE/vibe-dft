@@ -1,0 +1,4 @@
+interface:
+  display_name: "Calc SSH"
+  short_description: "检查集群文件并预览、上传、下载和恢复同步"
+  default_prompt: "$calc-ssh 检查或同步指定计算 Task 的集群文件。"

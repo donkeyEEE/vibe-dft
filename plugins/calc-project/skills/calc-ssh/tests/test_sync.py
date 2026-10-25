@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-SCRIPT = "skills/calc-execute/scripts/sync/sync_calc_data.py"
+SCRIPT = "skills/calc-ssh/scripts/sync/sync_calc_data.py"
 
 
 def _config(local="data/TASK-001", server="fake:/calc/TASK-001", exclude=None):
@@ -91,39 +91,77 @@ def test_sync_validates_paths_and_rejects_invalid_requests_before_remote_calls(
     assert calls == []
 
 
-def test_sync_previews_and_transfers_both_directions_without_deleting_or_saving_state(
+def test_sync_previews_files_in_both_directions_with_a_per_call_timeout(
     load_script, tmp_path, monkeypatch
 ):
     module = load_script(SCRIPT)
     config = _config(exclude=["*.tmp", "scratch/*"])
     path = _write_config(tmp_path, config)
+    task = tmp_path / config["local"]
+    (task / "input.json").write_text("{}\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     calls = []
-    monkeypatch.setattr(
-        module.subprocess, "run",
-        lambda command, **kw: calls.append((command, kw)) or SimpleNamespace(returncode=0),
-    )
+    def run(command, **kw):
+        calls.append((command, kw))
+        if command[0] == "ssh" and command[-1].startswith("find --"):
+            return SimpleNamespace(returncode=0, stdout="remote.json\t3\t2026-01-01\n", stderr="")
+        if command[0] == "ssh" and command[-1].startswith("sha256sum"):
+            return SimpleNamespace(returncode=0, stdout="0" * 64 + "  remote.json\n", stderr="")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+    monkeypatch.setattr(module.subprocess, "run", run)
     for direction in ("push", "pull"):
-        for dry_run in (True, False):
-            calls.clear()
-            if dry_run:
-                status = module.cmd_plan(argparse.Namespace(config=str(path), direction=direction))
-            else:
-                transfer = module.cmd_push if direction == "push" else module.cmd_pull
-                status = transfer(argparse.Namespace(config=str(path), yes=True))
-            assert status == 0
-            assert len(calls) == 1
-            command, kwargs = calls[0]
-            assert command[0] == "rsync"
-            assert ("--dry-run" in command) is dry_run
-            assert "--no-links" in command
-            assert "--delete" not in command
-            assert kwargs.get("check") is True
-            excludes = {arg for arg in command if arg.startswith("--exclude=")}
-            assert {
-                "--exclude=*.tmp", "--exclude=scratch/*", "--exclude=calc-sync.yaml",
-                "--exclude=.calc-sync/", "--exclude=__pycache__/",
-                "--exclude=[Cc][Hh][Gg][Cc][Aa][Rr]", "--exclude=[Ww][Aa][Vv][Ee][Cc][Aa][Rr]",
-                "--exclude=*.[Hh]5", "--exclude=*.[Hh][Dd][Ff]5", "--exclude=*.[Hh][Dd][Ff]",
-            } <= excludes
-            assert not (tmp_path / config["local"] / ".calc-sync").exists()
+        calls.clear()
+        assert module.cmd_plan(argparse.Namespace(config=str(path), direction=direction)) == 0
+        transfers = [(command, kwargs) for command, kwargs in calls if command[0] == "rsync"]
+        assert len(transfers) == 1
+        command, kwargs = transfers[0]
+        assert "--dry-run" in command
+        assert "--protect-args" in command
+        assert "--no-links" in command
+        assert "--delete" not in command
+        assert kwargs.get("check") is True
+        assert 0 < kwargs.get("timeout") <= 40
+        assert not (task / ".calc-sync").exists()
+
+
+def test_push_writes_failed_file_manifest_and_retry_only_retries_failed_file(
+    load_script, tmp_path, monkeypatch
+):
+    module = load_script(SCRIPT)
+    config = _config()
+    task = tmp_path / config["local"]
+    task.mkdir(parents=True)
+    (task / "a.json").write_text('{"a": 1}\n', encoding="utf-8")
+    (task / "b.json").write_text('{"b": 2}\n', encoding="utf-8")
+    path = _write_config(tmp_path, config)
+    monkeypatch.chdir(tmp_path)
+
+    failed_once = {"b.json"}
+    uploaded = []
+
+    def run(command, **kwargs):
+        if command[0] == "rsync":
+            source = Path(command[-2])
+            uploaded.append(source.name)
+            if source.name in failed_once:
+                failed_once.remove(source.name)
+                raise module.subprocess.TimeoutExpired(command, timeout=40)
+        elif command[0] == "ssh" and command[-1].startswith("sha256sum"):
+            if ".partial" not in command[-1]:
+                raise module.subprocess.CalledProcessError(1, command, stderr="missing")
+            source = task / uploaded[-1]
+            return SimpleNamespace(returncode=0, stdout=module.hashlib.sha256(source.read_bytes()).hexdigest() + "  file\n", stderr="")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr(module.subprocess, "run", run)
+    assert module.main(["push", str(path), "--yes"]) == 1
+    manifest = task / ".calc-sync" / "failed-push.json"
+    record = json.loads(manifest.read_text(encoding="utf-8"))
+    assert [item["path"] for item in record["files"]] == ["b.json"]
+    assert record["files"][0]["error"].startswith("TimeoutExpired:")
+    assert uploaded == ["a.json", "b.json"]
+
+    uploaded.clear()
+    assert module.main(["push", str(path), "--yes", "--retry-failed", str(manifest)]) == 0
+    assert uploaded == ["b.json"]
+    assert not manifest.exists()

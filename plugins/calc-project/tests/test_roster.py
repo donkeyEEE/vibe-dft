@@ -8,6 +8,7 @@ EXPECTED = {
     "domain-research",
     "calc-to-spec",
     "calc-execute",
+    "calc-ssh",
     "calc-issue",
     "calc-report",
     "calc-review",

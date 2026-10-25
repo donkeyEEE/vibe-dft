@@ -34,7 +34,7 @@ REQUIRED_DT005_ASSETS = {
     "skills/calc-execute/references/remote-completion.md",
     "skills/calc-execute/references/calculation-troubleshooting.md",
     "skills/calc-execute/scripts/probe-run-environment.sh",
-    "skills/calc-execute/scripts/sync/sync_calc_data.py",
+    "skills/calc-ssh/scripts/sync/sync_calc_data.py",
     "skills/calc-execute/scripts/vasp/compare_incar_parameters.sh",
     "skills/calc-execute/scripts/vasp/plot_vasp_band.py",
     "skills/calc-execute/scripts/wannier90/vest2.py",
@@ -79,7 +79,7 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
     sources = builder.runtime_files(plugin_root)
     names = _runtime_names(builder, plugin_root)
     assert names == sorted(names)
-    assert len(names) == 96
+    assert len(names) == 98
     assert REQUIRED_DT005_ASSETS <= set(names)
     assert REQUIRED_DT005_ASSETS <= set(builder.REQUIRED_DT005_ASSETS)
     assert {
@@ -87,6 +87,8 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
         "resources/progress-tracker.md", "resources/progress-tracker-maintenance.md",
         "skills/calc-issue/SKILL.md", "skills/calc-issue/agents/openai.yaml",
         "skills/calc-issue/references/issue-record.md",
+        "skills/calc-ssh/SKILL.md", "skills/calc-ssh/agents/openai.yaml",
+        "skills/calc-ssh/references/sync.md", "skills/calc-ssh/scripts/sync/sync_calc_data.py",
         "skills/domain-research/SKILL.md", "skills/domain-research/agents/openai.yaml",
         "skills/domain-research/references/research-context.md",
         "skills/domain-research/references/research-writing.md",
@@ -127,6 +129,7 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
         "domain-research",
         "calc-to-spec",
         "calc-execute",
+        "calc-ssh",
         "calc-issue",
         "calc-report",
         "calc-review",

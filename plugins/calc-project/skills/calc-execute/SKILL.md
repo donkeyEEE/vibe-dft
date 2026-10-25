@@ -45,7 +45,7 @@ Run 执行、任务验收和 Spec 闭包。
    评审通过且复核后的输入仍是同一快照时，自主提交；遵守用户明确给出的提交、并发或资源边界。
 5. 提交后记录调度器响应，并将 Spec 的 Run 行更新为 `submitted`。阅读[远程完成]
    (references/remote-completion.md)；需要等待异步作业并恢复本次执行时启动 Calculation Monitor。
-   传输文件时使用[预览式同步](references/sync.md)。根据实际情况和下列定义选择 Run 状态。
+   需要检查或传输远端文件时，交由 `$calc-ssh` 执行；同步结果用于本流程时，再按实际情况和下列定义选择 Run 状态。
 6. 验收 Task、变更其 current Run、传播失效或关闭 Spec 时，阅读[任务推进]
    (references/task-advancement.md)。应用当前 Spec 中该 Task 的 Acceptance，再继续下一个可用任务。
    Spec 完成时核实闭包证据并自主结束它。若已委托推进 RQ 且结果支持其边界内的下一目标，

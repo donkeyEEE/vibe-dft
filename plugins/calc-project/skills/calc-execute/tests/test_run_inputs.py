@@ -152,7 +152,6 @@ def test_execution_workflow_delegation_and_result_contract(plugin_root):
         "references/simple-correction.md",
         "references/calculation-troubleshooting.md",
         "references/remote-completion.md",
-        "references/sync.md",
     ):
         assert reference in workflow
     for sibling in (

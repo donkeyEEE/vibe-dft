@@ -32,9 +32,10 @@ Windows、macOS、Linux 和 WSL 均默认访问 `127.0.0.1:23119`；WSL 的附�
 
 ```bash
 python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
-  <item-key> --mode {auto,indexed-text,pdf} --out-dir <temporary-directory>
+  <item-key> --mode {metadata-only,auto,indexed-text,pdf} [--out-dir <temporary-directory>]
 ```
 
+- `metadata-only`：仅读取条目题录和原始摘要，不枚举附件、不请求索引全文或本地文件；用于标题/摘要筛查。此模式无需 `--out-dir`。
 - `auto`：枚举全部直接附件，各自优先索引文本，不可用时返回本地文件；没有附件时返回 metadata-only。
 - `indexed-text`：逐附件要求索引文本并写入 UTF-8 TXT artifact；不可用的附件单独返回错误。
 - `pdf`：逐附件返回只读本地文件；PDF 标明 pdf-file，其他格式在附件清单中标明 local-file；不可访问时返回结构化错误。

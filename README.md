@@ -76,7 +76,8 @@ codex plugin add calc-project@vibe-dft
 | [calc-rq](plugins/calc-project/skills/calc-rq/SKILL.md) | 建立和推进研究问题（RQ），记录已接受决策。 |
 | [domain-research](plugins/calc-project/skills/domain-research/SKILL.md) | 在研究讨论、设计、结果解释和汇报中分析物理因果链与计算取舍，对齐术语、维护 `RQ-CONTEXT.md` 并改善表达。 |
 | [calc-to-spec](plugins/calc-project/skills/calc-to-spec/SKILL.md) | 在本次自动或协作模式下渐进发布完整的单份 Spec，或安全替换当前设计。 |
-| [calc-execute](plugins/calc-project/skills/calc-execute/SKILL.md) | 推进已就绪或活动中的 Spec，处理 Run 的准备、评审、提交、跟踪、同步与验收。 |
+| [calc-execute](plugins/calc-project/skills/calc-execute/SKILL.md) | 推进已就绪或活动中的 Spec，处理 Run 的准备、评审、提交、跟踪与验收。 |
+| [calc-ssh](plugins/calc-project/skills/calc-ssh/SKILL.md) | 检查计算集群上的文件，并预览、上传、下载和恢复文件同步。 |
 | [calc-issue](plugins/calc-project/skills/calc-issue/SKILL.md) | 记录执行中值得独立探究的问题，跨 RQ、Spec、Task 关联证据，按编号推进调研。 |
 | [calc-report](plugins/calc-project/skills/calc-report/SKILL.md) | 根据 RQ、Spec、Run 与已有结果生成可追溯的阶段或结果汇报。 |
 | [calc-review](plugins/calc-project/skills/calc-review/SKILL.md) | 对指定 prepared Run 做瞬时、只读的提交前评审。 |
@@ -108,7 +109,7 @@ calc-rq          calc-to-spec        calc-execute        calc-execute
 
 进入已接受 RQ 的 Spec 新建或替换时，用户可选择自动或协作设计，自动是建议的默认选项。选择只用于本次设计，不写入 RQ 或其他持久记录；下一份 Spec 会再次选择，除非用户明确将模式指定给整个连续委托。自动模式下，`calc-to-spec` 可依据证据自主发布或安全替换未结束的 Spec，只在关键科学缺口仍未解决时访谈。协作模式下，先讨论科学设计，再展示当前 Spec 的研究目标、任务、验收、适用的停止规则和替换影响；具体方案获批后才写入。没有答复或批准时不发布。两种模式都逐份发布，无需事先列齐，也都可自行调研设计证据。验证投入按研究目标、物理依据和用户具体要求决定；探索任务可以以取得观察、诊断或比较为完成条件。
 
-用户委托执行选定 Spec 后，`calc-execute` 可以准备和评审 Run，提交、监控和排查作业问题，同步结果，调整资源或成本，取消过时作业，处理执行产物，并在证据充分时结束 Spec。若委托范围是推进整个 RQ，有依据的下一项判断可继续进入新 Spec。需要修改执行中的科学设计时，`calc-to-spec` 会安全替换当前设计，并保留旧 Run 证据。
+用户委托执行选定 Spec 后，`calc-execute` 可以准备和评审 Run，提交、监控和排查作业问题，并通过 `calc-ssh` 同步结果，调整资源或成本，取消过时作业，处理执行产物，并在证据充分时结束 Spec。若委托范围是推进整个 RQ，有依据的下一项判断可继续进入新 Spec。需要修改执行中的科学设计时，`calc-to-spec` 会安全替换当前设计，并保留旧 Run 证据。
 
 若已接受 RQ、项目证据和可靠文献仍不足以解决关键科学问题，agent 会请用户参与判断。修改或重开已结束（`concluded`）的 Spec 需要针对具体变更取得授权。改变 RQ 的已接受决策、超出用户明确边界的行动也需另行处理。设计模式选择本身不授权计算执行。执行过程继续保留安全检查、提交前快照评审和证据记录。
 

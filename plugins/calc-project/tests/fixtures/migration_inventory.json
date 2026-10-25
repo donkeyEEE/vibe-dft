@@ -99,7 +99,7 @@
   {
     "source": "scripts/sync/sync_calc_data.py",
     "targets": [
-      "skills/calc-execute/scripts/sync/sync_calc_data.py"
+      "skills/calc-ssh/scripts/sync/sync_calc_data.py"
     ],
     "reason": ""
   },
@@ -200,7 +200,7 @@
   {
     "source": "skills/calc-sync/references/cli.md",
     "targets": [
-      "skills/calc-execute/references/sync.md"
+      "skills/calc-ssh/references/sync.md"
     ],
     "reason": ""
   },
@@ -224,7 +224,7 @@
     "targets": [
       "skills/calc-to-spec/SKILL.md",
       "skills/calc-execute/SKILL.md",
-      "skills/calc-execute/references/sync.md"
+      "skills/calc-ssh/references/sync.md"
     ],
     "reason": ""
   },

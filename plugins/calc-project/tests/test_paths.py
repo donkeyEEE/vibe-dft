@@ -29,7 +29,6 @@ EXACT_RUNTIME_PATHS = {
         "assets/templates/vampire/run.pbs.template",
         "scripts/fingerprint_run.py",
         "scripts/probe-run-environment.sh",
-        "scripts/sync/sync_calc_data.py",
         "scripts/vasp/compare_incar_parameters.sh",
         "scripts/vasp/plot_vasp_band.py",
         "scripts/wannier90/vest2.py",
@@ -37,6 +36,10 @@ EXACT_RUNTIME_PATHS = {
         "scripts/wannier90/plot_wannier_fit_dn.py",
         "scripts/vampire/plot.py",
         "scripts/vampire/pack_magnetic_results.sh",
+    ),
+    "skills/calc-ssh/SKILL.md": (
+        "scripts/sync/sync_calc_data.py",
+        "references/sync.md",
     ),
 }
 

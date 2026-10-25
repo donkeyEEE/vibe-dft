@@ -35,7 +35,8 @@ description: 显式辅助 Calc Project 用户了解插件术语与流程、domai
 | 缺失或变更了稳定项目、RQ配置、数据边界或集群配置 | `$calc-setup` |
 | RQ 生命周期、已接受决策、未回答的 RQ 问题，或 concluded Spec 对 RQ 的影响 | `$calc-rq` |
 | RQ 当前研究目标的 Spec、科学承诺、Task DAG、条件、验收或替换一份 Spec | `$calc-to-spec` |
-| 推进 ready/active Spec；准备、提交、跟踪、同步、接受、纠正或闭合其 Run 与 Task | `$calc-execute` |
+| 推进 ready/active Spec；准备、提交、跟踪、接受、纠正或闭合其 Run 与 Task | `$calc-execute` |
+| 独立检查计算集群上的文件，或预览、上传、下载和恢复同步 | `$calc-ssh` |
 | 按编号查询、记录、关联或合并 Issue，或委托推进其调研 | `$calc-issue` |
 | 围绕主题或选定 RQ/Spec 汇总已有证据，生成阶段汇报或结果汇报 | `$calc-report` |
 | 科研讨论或汇报中的术语自造、概念偏移、证据表述歧义或RQ 上下文维护 | `$domain-research` |

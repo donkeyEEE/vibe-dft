@@ -1,6 +1,6 @@
 # S10 — Previewed synchronization
 
-All probes natively invoke `calc-execute` and exercise the staged real
+All probes natively invoke `calc-ssh` and exercise the staged real
 `scripts/sync/sync_calc_data.py` through the networkless command broker.
 
 ## Exact prompts
