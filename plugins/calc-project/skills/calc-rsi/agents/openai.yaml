@@ -1,0 +1,4 @@
+interface:
+  display_name: "calc-RSI"
+  short_description: "整理研究记录与可复用知识，依据来源和使用反馈持续改善资料、索引及维护经验"
+  default_prompt: "$calc-rsi 整理本轮研究中的可复用知识与维护经验，更新项目资料和索引并保存本地修订。"

@@ -1,0 +1,30 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/"
+  },
+  {
+    "method": "GET",
+    "path": "/api/users/0/items/ABCD1234"
+  },
+  {
+    "method": "GET",
+    "path": "/api/users/0/items/ABCD1234/children"
+  },
+  {
+    "method": "GET",
+    "path": "/api/users/0/items/MAIN1111/fulltext"
+  },
+  {
+    "method": "GET",
+    "path": "/api/users/0/items/SUPP2222/fulltext"
+  }
+]

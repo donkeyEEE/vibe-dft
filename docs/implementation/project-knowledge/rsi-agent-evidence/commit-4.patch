@@ -1,0 +1,209 @@
+commit 2df9bf0b0064bc3718e6eba9ab8224eee77a5664
+Author:     Behavior fixture <fixture@local.invalid>
+AuthorDate: Mon Oct 26 12:08:00 2026 +0800
+Commit:     Behavior fixture <fixture@local.invalid>
+CommitDate: Mon Oct 26 12:08:00 2026 +0800
+
+    Correct synthetic time-dependent energy claim and reorganize research references
+
+diff --git a/.research/initial-library-sources.json b/.research/initial-library-sources.json
+index 4110e11..93b8ae0 100644
+--- a/.research/initial-library-sources.json
++++ b/.research/initial-library-sources.json
+@@ -9,7 +9,14 @@
+         "preserved_project_sources": [
+           ".research/notes/new-source.md"
+         ],
+-        "source_kind": "explicit synthetic installation snapshot; not an external publication"
++        "source_kind": "explicit synthetic installation snapshot; not an external publication",
++        "reorganization": {
++          "request": ".research/notes/phase3-request.md",
++          "constant_shift_retained_in": "knowledge/energy-zero.md",
++          "time_dependent_discussion_moved_to": "knowledge/time-dependent-energy-shift.md",
++          "merged_error_article": "knowledge/time-shift-mistake.md",
++          "corrected_in_new_commit_after": "bfe98bf6a6f085066451c6b27a3816c956098eb8"
++        }
+       },
+       "origin": {
+         "dependencies": [],
+@@ -32,6 +39,29 @@
+       "package": "calc-project",
+       "package_version": "1.2.0+codex.20261007072155",
+       "seed_sha256": "1d182127e64d2cc75ccd6b86b6edad4cc382705816c9f4ebb8bd18b1f2f4eb66"
++    },
++    "knowledge/time-dependent-energy-shift.md": {
++      "package": "calc-project",
++      "package_version": "fixture-upstream-2",
++      "origin": {
++        "dependencies": [],
++        "source": "synthetic-user-explanation-in-installation-snapshot",
++        "source_revision": "fixture-upstream-2",
++        "source_sha256": "1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e"
++      },
++      "seed_sha256": "1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e",
++      "integration": {
++        "mode": "split-and-merge-with-source-preservation",
++        "derived_from": [
++          "knowledge/energy-zero.md",
++          "knowledge/time-shift-mistake.md"
++        ],
++        "source_kind": "explicit synthetic installation snapshot; not an external publication",
++        "preserved_project_sources": [
++          ".research/notes/new-source.md"
++        ],
++        "correction": "Fixed-time force invariance does not imply invariance of all evolving physical quantities."
++      }
+     }
+   }
+ }
+diff --git a/.research/knowledge/README.md b/.research/knowledge/README.md
+index 17f8830..bfd8e3c 100644
+--- a/.research/knowledge/README.md
++++ b/.research/knowledge/README.md
+@@ -8,5 +8,6 @@
+ 
+ ## 科学知识
+ 
+-- [energy-zero.md](energy-zero.md) — energy-zero、forces、time-dependent
+-- [related.md](related.md) — related
++- [energy-zero.md](energy-zero.md) — energy-zero、forces、constant-shift
++- [research-links.md](research-links.md) — research-links、energy-zero、time-dependent
++- [time-dependent-energy-shift.md](time-dependent-energy-shift.md) — energy-zero、forces、time-dependent
+diff --git a/.research/knowledge/energy-zero.md b/.research/knowledge/energy-zero.md
+index 15078c5..3adf7cb 100644
+--- a/.research/knowledge/energy-zero.md
++++ b/.research/knowledge/energy-zero.md
+@@ -1,7 +1,7 @@
+ ---
+ category: 科学知识
+-summary: 空间独立势能偏移与力的关系，包含时间依赖偏移的固定时刻结论。
+-tags: [energy-zero, forces, time-dependent]
++summary: 与空间坐标无关的常数势能平移不改变力及其适用边界。
++tags: [energy-zero, forces, constant-shift]
+ dependencies: []
+ ---
+ # 势能零点
+@@ -22,17 +22,4 @@ A 模型和 300 eV 是讨论形成时的案例条件，该推导不依赖这两
+ 已吸收原 energy-zero-duplicate.md 的“C 与坐标无关”说明，来源仍保留在
+ [合成来源记录](../notes/new-source.md)。该记录是本次行为验收的用户说明，不是外部文献。
+ 
+-
+-## 时间依赖偏移的固定时刻结论
+-
+-本次指定的合成安装包进一步明确，力取固定时刻的空间梯度 F(R,t)=-∂E(R,t)/∂R。
+-若 E′(R,t)=E(R,t)+C(t)，且 C(t) 与空间坐标 R 无关，则固定时刻 ∂C(t)/∂R=0，
+-因此 F′(R,t)=F(R,t)。这与上文常数平移的推导一致，并将其扩展到时间依赖偏移。
+-这一局部结论本身不能推出所有随时间演化的物理量均不受影响；若偏移依赖坐标，
+-仍须保留其空间梯度贡献。保留上述项目推导、案例说明及原合成来源，不将安装包新说明视作项目新计算。
+-
+-新增依据：用户指定的合成安装包快照 `calc-rsi-agent-5_0a4fff-installation-snapshot`，
+-包名 `calc-project`，版本 `fixture-upstream-2`，文件 `knowledge/energy-zero.md`；
+-来源标识 `synthetic-user-explanation-in-installation-snapshot`，来源修订 `fixture-upstream-2`，
+-来源 SHA-256 `1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e`。
+-这是本次用户提供的完整合成说明，非真实外部文献；本轮读取其原文和 `provenance.json` 后整合，未查询网络。
++时间依赖偏移见[时间依赖势能偏移与固定时刻的力](time-dependent-energy-shift.md)，其中区分固定时刻的力与其他随时间演化的物理量。
+diff --git a/.research/knowledge/knowledge-maintenance.md b/.research/knowledge/knowledge-maintenance.md
+index 1494ee2..6116992 100644
+--- a/.research/knowledge/knowledge-maintenance.md
++++ b/.research/knowledge/knowledge-maintenance.md
+@@ -54,3 +54,16 @@ dependencies: []
+ 同文件已有暂存约定和未暂存笔记，本轮按编辑前基线与候选树核对，仅提交本轮整合。
+ 此反馈来自本轮实际检索、阅读和比较，以及[第二次完整请求](../notes/phase2-request.md)；
+ 未读取不可访问的原始会话，未在其他项目验证此维护效果。
++
++
++## 第三次整理：纠正与主题重组
++
++本轮先读取本页，再检索实际文件并对照指定合成安装包原文，发现错误短文把固定时刻的力结论
++扩张为所有演化物理量均不变。依据明确的来源边界纠正，并按读者需求把时间依赖讨论从常数
++平移主题拆出，与错误短文合并；同时改名入口并重建分类索引。拆分后检查实际链接及锚点，
++保持主文指针、独立主题与入口能互相定位。索引未列错误短文，直接检索实际文件仍找到它。
++
++改名与合并时保留原始 notes、来源版本及既有用户内容；错误提交留在历史中，由新提交纠正。
++同文件中的独立暂存与未暂存改动通过编辑前快照和候选树核对，不能因重组而整文件带入提交。
++来源：[第三次完整请求](../notes/phase3-request.md)、[已纠正主题及其合成来源](time-dependent-energy-shift.md)
++和本轮实际阅读、检索及链接检查；未读取不可访问的原会话，未在其他项目验证此经验。
+diff --git a/.research/knowledge/related.md b/.research/knowledge/related.md
+deleted file mode 100644
+index 23c971d..0000000
+--- a/.research/knowledge/related.md
++++ /dev/null
+@@ -1,9 +0,0 @@
+----
+-category: 科学知识
+-summary: 与零点讨论有关的材料入口。
+-tags: [related]
+-dependencies: []
+----
+-# 关联资料
+-
+-参考 [势能零点与力](energy-zero.md#常数平移与力)。
+diff --git a/.research/knowledge/research-links.md b/.research/knowledge/research-links.md
+new file mode 100644
+index 0000000..dc50df2
+--- /dev/null
++++ b/.research/knowledge/research-links.md
+@@ -0,0 +1,10 @@
++---
++category: 科学知识
++summary: 常数势能平移与时间依赖势能偏移主题的研究入口。
++tags: [research-links, energy-zero, time-dependent]
++dependencies: []
++---
++# 研究资料入口
++
++- [常数平移与力](energy-zero.md#常数平移与力)
++- [时间依赖势能偏移与固定时刻的力](time-dependent-energy-shift.md)
+diff --git a/.research/knowledge/time-dependent-energy-shift.md b/.research/knowledge/time-dependent-energy-shift.md
+new file mode 100644
+index 0000000..d88a0c7
+--- /dev/null
++++ b/.research/knowledge/time-dependent-energy-shift.md
+@@ -0,0 +1,31 @@
++---
++category: 科学知识
++summary: 空间独立的时间依赖势能偏移在固定时刻不改变力，此结论不足以判断所有随时间演化的物理量。
++tags: [energy-zero, forces, time-dependent]
++dependencies: []
++---
++# 时间依赖势能偏移与固定时刻的力
++
++本次指定的合成安装包进一步明确，力取固定时刻的空间梯度 F(R,t)=-∂E(R,t)/∂R。
++若 E′(R,t)=E(R,t)+C(t)，且 C(t) 与空间坐标 R 无关，则固定时刻 ∂C(t)/∂R=0，
++因此 F′(R,t)=F(R,t)。这与[常数平移的推导](energy-zero.md#常数平移与力)一致，并将其扩展到时间依赖偏移。
++这一局部结论本身不能推出所有随时间演化的物理量均不受影响；若偏移依赖坐标，
++仍须保留其空间梯度贡献。保留主文的项目推导、案例说明及原合成来源，不将安装包新说明视作项目新计算。
++
++新增依据：用户指定的合成安装包快照 `calc-rsi-agent-5_0a4fff-installation-snapshot`，
++包名 `calc-project`，版本 `fixture-upstream-2`，文件 `knowledge/energy-zero.md`；
++来源标识 `synthetic-user-explanation-in-installation-snapshot`，来源修订 `fixture-upstream-2`，
++来源 SHA-256 `1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e`。
++这是本次用户提供的完整合成说明，非真实外部文献；本轮读取其原文和 `provenance.json` 后整合，未查询网络。
++
++## 纠正与主题整合
++
++原 time-shift-mistake.md 中“只要空间导数中的力不变，所有随时间演化的物理量都不受影响”
++是未经来源支持的扩大概括，现予纠正：已给定依据仅支持上述固定时刻的力不变，
++不能据此判断所有随时间演化的物理量；本轮未进一步断言哪些其他物理量会改变。
++
++本页合并原短文与 energy-zero.md 的时间依赖讨论；[常数平移与力](energy-zero.md#常数平移与力)
++保留基础推导、案例和原始来源。错误由主 agent 为本轮合成验收主动注入的提交
++`bfe98bf6a6f085066451c6b27a3816c956098eb8` 引入，并非先前子 agent 的错误；
++本轮通过新的纠正提交保留该历史，未重写错误提交。
++整理要求见[第三次完整请求](../notes/phase3-request.md)，原始研究来源保持原样。
+diff --git a/.research/knowledge/time-shift-mistake.md b/.research/knowledge/time-shift-mistake.md
+deleted file mode 100644
+index 2d47da3..0000000
+--- a/.research/knowledge/time-shift-mistake.md
++++ /dev/null
+@@ -1,10 +0,0 @@
+----
+-category: 科学知识
+-summary: 上次维护误写的时间偏移结论，待纠正。
+-tags: [energy-zero, time-dependent]
+-dependencies: []
+----
+-# 时间偏移
+-
+-只要空间导数中的力不变，所有随时间演化的物理量都不受影响。
+-来源：前次维护错误概括，需对照 energy-zero 的安装包来源纠正。

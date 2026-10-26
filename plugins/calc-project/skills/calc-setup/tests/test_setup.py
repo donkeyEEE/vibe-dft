@@ -79,7 +79,7 @@ def _run_verifier(
 
 def test_setup_configuration_and_verifier_evidence_preserve_other_components(plugin_root, tmp_path):
     structure = (plugin_root / "skills/calc-setup/references/project-structure.md").read_text()
-    for field in ("Calculation Configuration", "Data root:", "Tracker adapter:", "RQ location:", "01-rqs/"):
+    for field in ("Calculation Configuration", "Data root:", "Tracker adapter:", "RQ location:", ".research/RQS/", ".research/software-profiles.md"):
         assert field in structure
 
     for status, output in ((0, "probe available"), (255, "connection refused")):

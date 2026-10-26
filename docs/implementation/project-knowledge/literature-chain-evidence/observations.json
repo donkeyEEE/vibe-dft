@@ -1,0 +1,44 @@
+{
+  "kind": "real CLI with synthetic local API; primary agent read and wrote the representative chain",
+  "doctor_exit": 0,
+  "artifact_validation": {
+    "schema": 1,
+    "item_key": "ABCD1234",
+    "attachments_read": [
+      "MAIN1111",
+      "SUPP2222"
+    ],
+    "roles_verified_from_contents": true
+  },
+  "project_methods_read": [
+    ".research/writing-materials/literature-note-template.md",
+    ".research/writing-materials/citation-support-method.md",
+    ".research/writing-materials/pr-introduction-logic.md",
+    ".research/writing-materials/pr-intro-references-writing-source-boundaries.md"
+  ],
+  "agent_judgment": "same force definition, same coordinate independence condition, exact derivative proof; strong_support for bounded claim, no material or numerical finding invented",
+  "writing_request": "single paragraph, explicit synthetic one-shot request; no whole-introduction argument map or new study findings",
+  "humanizer_embedded": "only generated paragraph checked; no staging, unsupported significance, decorative contrast, triad or forced rewrite; claims/condition/citation retained",
+  "extract_exit": 0,
+  "report_exit": 0,
+  "readonly_artifact_hashes_unchanged": {
+    "ABCD1234-attachments.txt": "4ef55251d06665736658553d1609d6e3c493b0825ab9a073cefb32a1f558a20c",
+    "manifest.json": "01b8986220bb9830a8f2d791acace289883a375b5fe3ee8283e3c9ab646d7881",
+    "SUPP2222.txt": "b1e618da2fd80058dad63aa33d881fe38aac0b57d2fa9fae83738f44bfe8ad3f",
+    "requests.json": "04fa5647d1ec1f03b0d85f4e1f02cc4f3d3a3a8ecf55a60eaf5fbe5ede9e8b7a",
+    "MAIN1111.txt": "2ddc45de71d02fb567006807a0a7263eaf32028724204fa9d898afa57e0a6407"
+  },
+  "outputs": [
+    "introduction-paragraph.md",
+    "citation-input.json",
+    "citation-report.md",
+    "claim.md",
+    "literature-notes/ABCD1234.md"
+  ],
+  "limitations": [
+    "Synthetic evidence, not real Zotero or literature",
+    "Indexed text is complete and legible; no PDF/image/OCR path exercised here",
+    "No full DOCX parsing, multi-paragraph interactive approval or real research outcome claimed"
+  ],
+  "audit": "Primary agent reread final report and paragraph against both attachment texts; final audit rechecked selected-project method text and root protocol."
+}

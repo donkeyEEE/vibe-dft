@@ -67,3 +67,9 @@ Follow this sequence for every eligible request:
 - **Evidence conflict:** the conversation says “tests pass,” but the relevant fresh test output has two failures. Record the evidence-backed failures and keep passing the suite as the intended resume goal; do not claim completion.
 - **Stale revision:** the user approves draft A, then `upsert` reports that the note changed since inspection. Inspect the new body and revision, merge them with the conversation, present draft B and its semantic changes, and write only after explicit approval of draft B.
 - **Shanghai midnight rollover:** inspection and draft A use `2026-08-30`, but the pre-upsert date check returns `2026-08-31`. Inspect the `2026-08-31` Daily Note, merge against that note, present draft B, and wait for explicit approval of draft B; draft A and its approval authorize no write on either date.
+
+## 项目研究记录
+
+总结涉及研究项目时，从已选项目 `.research/README.md` 定位 RQS/ISSUES/notes/outputs 的相关实际记录。
+需要复用知识时再按 knowledge/writing-materials 的分类与 tags 选择并读取正文；不从索引假定研究事实，
+不自动初始化资料。这里只派生项目进展草稿，写入 Obsidian 的日期、确认与 journal.py 传输合同继续适用。

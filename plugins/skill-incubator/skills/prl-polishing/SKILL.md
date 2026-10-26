@@ -34,7 +34,7 @@ reference is unavailable or malformed, warn and continue the polishing task
 without substituting another resource source. A missing declared reference is
 a plugin packaging defect.
 
-For a managed manuscript or section revision, the always-loaded writing-workspace protocol is a readiness gate: use the managed draft, ensure `zo2notes` has built the user-selected material library, and search relevant material plus active user habits before proposing each paragraph.
+For managed manuscript or section revision, follow the writing-workspace protocol: use the selected project’s outputs workspace and search available project supplements and active user habits. Bundled writing methods are loaded from this skill; missing project supplements do not block ordinary editing.
 
 ### 2. Detect the axis values for this request
 
@@ -105,3 +105,11 @@ inspect rendered pages before and after — never judge layout from the `.tex` a
 - The static layer is versioned and reviewable. Adding a new journal style or paper type is one new file plus one manifest line.
 - The dynamic layer keeps each invocation cheap: only the fragments relevant to this draft enter context, instead of the full 1000-line monolith.
 - The router itself is short on purpose. Update fragments, not this file, when adding scope.
+
+## 项目资料与成果
+
+本 skill 的方法与素材从所属安装目录读取。
+已有选定项目时，可按其 `.research/README.md` 查找研究知识、domain-research 的写作指南及用户积累的补充材料；
+项目资料用于补充实际研究证据和用户偏好，不要求先初始化项目知识库才能使用本 skill。
+实际笔记、分析、图件、报告和稿件默认保存到 `.research/outputs/`，用户指定目标时遵从其选择。
+复用经验可交 calc-rsi 维护，研究记录和已接受 Spec 的权威保持。

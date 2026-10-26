@@ -1,0 +1,543 @@
+{
+  "approval_hash": "e7cbb6b9818a2b39b1c55ead8972509d7c8bf19c60729f059bf7a5bb49467928",
+  "conflicts": [],
+  "created_at": "2026-10-26T05:12:00.524127+00:00",
+  "derived_files": [
+    ".research/RQS/RQ-001-topic/tracker.json",
+    ".research/RQS/RQ-002-topic/tracker.json",
+    ".research/knowledge/README.md",
+    ".research/writing-materials/README.md",
+    ".calc-project/tracker.json"
+  ],
+  "directories": [
+    ".research/RQS",
+    ".research/ISSUES",
+    ".research/knowledge",
+    ".research/writing-materials",
+    ".research/notes",
+    ".research/outputs"
+  ],
+  "document_origins": [
+    {
+      "before": "LzAy5Y6f5aeL5pWw5o2uLwo=",
+      "mode": 420,
+      "new": ".gitignore",
+      "old": ".gitignore"
+    },
+    {
+      "before": "IyBEb21haW4KQ29uZmlybWVkIHNjaWVudGlmaWMgdGVybSBtdXN0IHN1cnZpdmUuCg==",
+      "mode": 420,
+      "new": "CONTEXT.md",
+      "old": "CONTEXT.md"
+    },
+    {
+      "before": "IyBVc2VyIGluc3RydWN0aW9ucwpPcmlnaW5hbCB1c2VyIHBvbGljeS4K",
+      "mode": 420,
+      "new": "AGENTS.md",
+      "old": "AGENTS.md"
+    },
+    {
+      "before": "IyBDdXN0b20gYXJjaGl0ZWN0dXJlCgojIyBDYWxjdWxhdGlvbiBDb25maWd1cmF0aW9uCkRhdGEgcm9vdDogMDLljp/lp4vmlbDmja4vClRyYWNrZXIgYWRhcHRlcjogbG9jYWwtbWFya2Rvd24KUlEgbG9jYXRpb246IDAxPG1haW4+LzAxLXJxcy88cnEtaWQ+LwpTb2Z0d2FyZSBwcm9maWxlOiBzb2Z0d2FyZS1wcm9maWxlcy5tZAoKIyMgVXNlciBzZWN0aW9uClByZXNlcnZlIHRoaXMuCg==",
+      "mode": 420,
+      "new": "ARCHITECTURE.md",
+      "old": "ARCHITECTURE.md"
+    },
+    {
+      "before": "IyBWZXJpZmllZCBwcm9maWxlCkxpdGVyYWwgcmVtb3RlIGV4ZWN1dGFibGUgL3JlbW90ZS9iaW4vdmFzcCBzdGF5cyB1bmNoYW5nZWQuCg==",
+      "mode": 420,
+      "new": ".research/software-profiles.md",
+      "old": "software-profiles.md"
+    },
+    {
+      "before": "IyBUZW1wb3Jhcnkgbm90ZQpbUmVzZWFyY2hdKC4uLzAxLXJxcy9SUS0wMDEtdG9waWMvUlEubWQpCg==",
+      "mode": 420,
+      "new": ".research/notes/02-b/note.md",
+      "old": "02-b/03-计算笔记/note.md"
+    },
+    {
+      "before": "IyBPcmlnaW5hbCBsaXRlcmF0dXJlIHJlc3VsdAo=",
+      "mode": 420,
+      "new": ".research/outputs/literature-notes/02-b/paper.md",
+      "old": "02-b/06-文献笔记/paper.md"
+    },
+    {
+      "before": "IyBSUS0wMDE6IE9yaWdpbmFsIHF1ZXN0aW9uCgpJRDogUlEtMDAxClN0YXR1czogYWN0aXZlCgpRdWVzdGlvbjogUHJlc2VydmUgdGhlIHNjaWVudGlmaWMgcXVlc3Rpb24uCg==",
+      "mode": 420,
+      "new": ".research/RQS/RQ-002-topic/RQ.md",
+      "old": "02-b/01-rqs/RQ-001-topic/RQ.md"
+    },
+    {
+      "before": "IyBUZXJtcwpTY2llbnRpZmljIG1lYW5pbmcgdW5jaGFuZ2VkLgo=",
+      "mode": 420,
+      "new": ".research/RQS/RQ-002-topic/RQ-CONTEXT.md",
+      "old": "02-b/01-rqs/RQ-001-topic/RQ-CONTEXT.md"
+    },
+    {
+      "before": "IyBPcmlnaW5hbCBTcGVjCgpJRDogU1BFQy0wMDEKU3RhdHVzOiBhY3RpdmUKUlE6IC4uL1JRLm1kCgojIyDliKTmlq0KVGhlIG9yaWdpbmFsIHNjaWVudGlmaWMganVkZ21lbnQuCgojIyDku7vliqEKCiMjIyBUQVNLLTAwMTogT3JpZ2luYWwgdGFzawoKU3RhdHVzOiBjb21wbGV0ZWQKUGF0aDogY2hhaW4vVEFTSy0wMDEKQmxvY2tlZCBieToKQ29uZGl0aW9uOiBhbHdheXMKUHVycG9zZTogS2VlcCB0aGUgb3JpZ2luYWwgcHVycG9zZS4KQWNjZXB0YW5jZTogS2VlcCB0aGUgb3JpZ2luYWwgY3JpdGVyaW9uLgoKIyMjIyDov5DooYzvvIhSdW7vvIkKCnwgUnVuIHwgU3RhdHVzIHwgQ3VycmVudCB8IFBhdGggfCBSZXN1bHQgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwKfCBSVU4tMDAxIHwgZmluaXNoZWQgfCB5ZXMgfCBSVU4tMDAxIHwgT3JpZ2luYWwgb2JzZXJ2YXRpb24uIHwKCltFdmlkZW5jZV0oLi4vLi4vLi4vLi4vMDLljp/lp4vmlbDmja4vY2hhaW4vVEFTSy0wMDEvUlVOLTAwMS9vdXRwdXRzL3Jlc3VsdC50eHQpCgpgYGBiYXNoCiMgSGlzdG9yaWNhbCBjb21tYW5kIHRleHQgcmVtYWlucyBsaXRlcmFsIGV2aWRlbmNlLgpiYXNoIDAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxL1JVTi0wMDEvaW5wdXRzL3J1bi5zaApgYGAK",
+      "mode": 420,
+      "new": ".research/RQS/RQ-002-topic/specs/SPEC-001.md",
+      "old": "02-b/01-rqs/RQ-001-topic/specs/SPEC-001.md"
+    },
+    {
+      "before": "IyBSZXVzYWJsZSB0aGVvcnkKUHJlc2VydmUgdGhlIG9yaWdpbmFsIHNvdXJjZSByZWFzb25pbmcuCg==",
+      "mode": 420,
+      "new": ".research/knowledge/02-b-05-理论笔记-theory.md",
+      "old": "02-b/05-理论笔记/theory.md"
+    },
+    {
+      "before": "IyBJU1NVRS0wMDE6IE9yaWdpbmFsIGlzc3VlCgpTdGF0dXM6IOW+heaOoueptgpbU3BlY10oLi4vMDEtcnFzL1JRLTAwMS10b3BpYy9zcGVjcy9TUEVDLTAwMS5tZCkK",
+      "mode": 420,
+      "new": ".research/ISSUES/ISSUE-002-topic.md",
+      "old": "02-b/04-问题排查/ISSUE-001-topic.md"
+    },
+    {
+      "before": "IyBUZW1wb3Jhcnkgbm90ZQpbUmVzZWFyY2hdKC4uLzAxLXJxcy9SUS0wMDEtdG9waWMvUlEubWQpCg==",
+      "mode": 420,
+      "new": ".research/notes/01-a/note.md",
+      "old": "01-a/03-计算笔记/note.md"
+    },
+    {
+      "before": "IyBPcmlnaW5hbCBsaXRlcmF0dXJlIHJlc3VsdAo=",
+      "mode": 420,
+      "new": ".research/outputs/literature-notes/01-a/paper.md",
+      "old": "01-a/06-文献笔记/paper.md"
+    },
+    {
+      "before": "IyBSUS0wMDE6IE9yaWdpbmFsIHF1ZXN0aW9uCgpJRDogUlEtMDAxClN0YXR1czogYWN0aXZlCgpRdWVzdGlvbjogUHJlc2VydmUgdGhlIHNjaWVudGlmaWMgcXVlc3Rpb24uCg==",
+      "mode": 420,
+      "new": ".research/RQS/RQ-001-topic/RQ.md",
+      "old": "01-a/01-rqs/RQ-001-topic/RQ.md"
+    },
+    {
+      "before": "IyBUZXJtcwpTY2llbnRpZmljIG1lYW5pbmcgdW5jaGFuZ2VkLgo=",
+      "mode": 420,
+      "new": ".research/RQS/RQ-001-topic/RQ-CONTEXT.md",
+      "old": "01-a/01-rqs/RQ-001-topic/RQ-CONTEXT.md"
+    },
+    {
+      "before": "IyBPcmlnaW5hbCBTcGVjCgpJRDogU1BFQy0wMDEKU3RhdHVzOiBhY3RpdmUKUlE6IC4uL1JRLm1kCgojIyDliKTmlq0KVGhlIG9yaWdpbmFsIHNjaWVudGlmaWMganVkZ21lbnQuCgojIyDku7vliqEKCiMjIyBUQVNLLTAwMTogT3JpZ2luYWwgdGFzawoKU3RhdHVzOiBjb21wbGV0ZWQKUGF0aDogY2hhaW4vVEFTSy0wMDEKQmxvY2tlZCBieToKQ29uZGl0aW9uOiBhbHdheXMKUHVycG9zZTogS2VlcCB0aGUgb3JpZ2luYWwgcHVycG9zZS4KQWNjZXB0YW5jZTogS2VlcCB0aGUgb3JpZ2luYWwgY3JpdGVyaW9uLgoKIyMjIyDov5DooYzvvIhSdW7vvIkKCnwgUnVuIHwgU3RhdHVzIHwgQ3VycmVudCB8IFBhdGggfCBSZXN1bHQgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwKfCBSVU4tMDAxIHwgZmluaXNoZWQgfCB5ZXMgfCBSVU4tMDAxIHwgT3JpZ2luYWwgb2JzZXJ2YXRpb24uIHwKCltFdmlkZW5jZV0oLi4vLi4vLi4vLi4vMDLljp/lp4vmlbDmja4vY2hhaW4vVEFTSy0wMDEvUlVOLTAwMS9vdXRwdXRzL3Jlc3VsdC50eHQpCgpgYGBiYXNoCiMgSGlzdG9yaWNhbCBjb21tYW5kIHRleHQgcmVtYWlucyBsaXRlcmFsIGV2aWRlbmNlLgpiYXNoIDAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxL1JVTi0wMDEvaW5wdXRzL3J1bi5zaApgYGAK",
+      "mode": 420,
+      "new": ".research/RQS/RQ-001-topic/specs/SPEC-001.md",
+      "old": "01-a/01-rqs/RQ-001-topic/specs/SPEC-001.md"
+    },
+    {
+      "before": "IyBSZXVzYWJsZSB0aGVvcnkKUHJlc2VydmUgdGhlIG9yaWdpbmFsIHNvdXJjZSByZWFzb25pbmcuCg==",
+      "mode": 420,
+      "new": ".research/knowledge/01-a-05-理论笔记-theory.md",
+      "old": "01-a/05-理论笔记/theory.md"
+    },
+    {
+      "before": "IyBJU1NVRS0wMDE6IE9yaWdpbmFsIGlzc3VlCgpTdGF0dXM6IOW+heaOoueptgpbU3BlY10oLi4vMDEtcnFzL1JRLTAwMS10b3BpYy9zcGVjcy9TUEVDLTAwMS5tZCkK",
+      "mode": 420,
+      "new": ".research/ISSUES/ISSUE-001-topic.md",
+      "old": "01-a/04-问题排查/ISSUE-001-topic.md"
+    },
+    {
+      "before": "bG9jYWw6IDAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxCnNlcnZlcjogL3JlbW90ZS9wcm9qZWN0LzAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxCmV4Y2x1ZGU6IFtdCg==",
+      "mode": 420,
+      "new": "原始数据/chain/TASK-001/calc-sync.yaml",
+      "old": "02原始数据/chain/TASK-001/calc-sync.yaml"
+    }
+  ],
+  "edits": [
+    {
+      "after": "L+WOn+Wni+aVsOaNri8KCiMgY2FsYy1wcm9qZWN0OnJlc2VhcmNoOnN0YXJ0Ci8uY2FsYy1wcm9qZWN0Lwov5Y6f5aeL5pWw5o2uLwpfX3B5Y2FjaGVfXy8KLnB5dGVzdF9jYWNoZS8KKi5weWMKKi5oNQoqLmhkZjUKV0FWRUNBUgpDSEdDQVIKQ0hHCnZhc3BydW4ueG1sCiMgY2FsYy1wcm9qZWN0OnJlc2VhcmNoOmVuZAoKLy5yZXNlYXJjaC9SUVMvUlEtMDAxLXRvcGljL3RyYWNrZXIuanNvbgoKLy5yZXNlYXJjaC9SUVMvUlEtMDAyLXRvcGljL3RyYWNrZXIuanNvbgo=",
+      "before": "LzAy5Y6f5aeL5pWw5o2uLwo=",
+      "mode": 420,
+      "new": ".gitignore",
+      "old": ".gitignore"
+    },
+    {
+      "after": "IyBVc2VyIGluc3RydWN0aW9ucwpPcmlnaW5hbCB1c2VyIHBvbGljeS4KCgo8IS0tIGNhbGMtcHJvamVjdDptaWdyYXRpb246c3RhcnQgLS0+CuW8gOWxleeglOeptuW3peS9nOWJjeivu+WPliBb6aG555uu5LiK5LiL5paHXShDT05URVhULm1kKeOAgVvnm67lvZXkuI7phY3nva5dKEFSQ0hJVEVDVFVSRS5tZCnlj4pb56CU56m26LWE5paZ5L2/55So5Y2P6K6uXSgucmVzZWFyY2gvUkVBRE1FLm1kKeOAggrlrprkvY3noJTnqbbpl67popjmiJbmiafooYzliY3or7vlj5bpgInlrpogUlHjgIHlt7LmnIkgUlEtQ09OVEVYVOOAgVNwZWMg5ZKM5YW25byV55So55qEIFJ1biDor4Hmja7jgIIK5p2D5aiB6K6w5b2V5Y+Y5YyW5ZCO56uL5Y2z5ZCM5q2l5omA5bGeIFJRIOeahCB0cmFja2VyIOW5tuaguOWvue+8jOWGjee7p+e7reaJp+ihjOaIluS6pOaOpe+8m+ingSBb6L+b5bqm6K6w5b2V5aWR57qmXShBUkNISVRFQ1RVUkUubWQjcHJvZ3Jlc3MtcmVjb3JkLWNvbnRyYWN0KeOAggoKPCEtLSBjYWxjLXByb2plY3Q6bWlncmF0aW9uOmVuZCAtLT4KCui/geenu+WQjiBSUS9Jc3N1ZSDkvb/nlKjpobnnm67nu5/kuIDnvJblj7flkowgLnJlc2VhcmNoIOWFpeWPo++8m+aXp+ebruW9leivtOaYjuWPqueUqOS6juino+mHiuWOhuWPsui3r+W+hO+8jOaWsOWGmeWFpemBteW+quacrOasoei/geenu+mFjee9ruOAggo=",
+      "before": "IyBVc2VyIGluc3RydWN0aW9ucwpPcmlnaW5hbCB1c2VyIHBvbGljeS4K",
+      "mode": 420,
+      "new": "AGENTS.md",
+      "old": "AGENTS.md"
+    },
+    {
+      "after": "IyBDdXN0b20gYXJjaGl0ZWN0dXJlCgojIyBDYWxjdWxhdGlvbiBDb25maWd1cmF0aW9uCkRhdGEgcm9vdDog5Y6f5aeL5pWw5o2uLwpUcmFja2VyIGFkYXB0ZXI6IGxvY2FsLW1hcmtkb3duClJRIGxvY2F0aW9uOiAucmVzZWFyY2gvUlFTLzxycS1pZD4tPHNsdWc+LwpTb2Z0d2FyZSBwcm9maWxlOiAucmVzZWFyY2gvc29mdHdhcmUtcHJvZmlsZXMubWQKCiMjIFVzZXIgc2VjdGlvbgpQcmVzZXJ2ZSB0aGlzLgoKCiMjIFJlc2VhcmNoIFN0cnVjdHVyZQoKLSBgLnJlc2VhcmNoL1JRUy9g77ya6aG555uu57uf5LiA57yW5Y+355qEIFJR77yM5YyF5ZCrIFJRLm1k44CB5oyJ6ZyA5Yib5bu655qEIFJRLUNPTlRFWFQubWTjgIHlt7Llj5HluIMgU3BlY3Mg5Y+K5rS+55Sf6L+b5bqm6K6w5b2V44CCCi0gYC5yZXNlYXJjaC9JU1NVRVMvYO+8mumhueebrue7n+S4gOe8luWPt+eahOW+heaOoueptumXrumimOWPiuWFtuiwg+afpeiusOW9leOAggotIGAucmVzZWFyY2gva25vd2xlZGdlL2DvvJrlj6/ov63ku6PnmoTnp5Hlrabnn6Xor4bjgIHlt6Xlhbfnn6Xor4bjgIHmoYjkvovjgIHorqHnrpfmqKHmnb/lkozohJrmnKzvvIzotYTmlpnlubPpk7rjgIIKLSBgLnJlc2VhcmNoL3dyaXRpbmctbWF0ZXJpYWxzL2DvvJrlj6/lpI3nlKjnmoTorrrmloflhpnkvZzmlrnms5XlkozntKDmnZDvvIzotYTmlpnlubPpk7rjgIJQUFQg5LiT55So57Sg5p2Q55Sx5omA5bGeIHNraWxsIOS/neWtmOOAggotIGAucmVzZWFyY2gvbm90ZXMvYO+8muiHqueUseagvOW8j+S4tOaXtueglOeptueslOiusOOAggotIGAucmVzZWFyY2gvb3V0cHV0cy9g77ya5a6e6ZmF5paH54yu56yU6K6w44CB5YiG5p6Q44CB5Zu+6KGo44CB5oql5ZGK44CB6K665paH5ZKM5Zue5aSN5L+h562J56CU56m25oiQ5p6c44CCCi0gYC5yZXNlYXJjaC9zb2Z0d2FyZS1wcm9maWxlcy5tZGDvvJror7fmsYLpm4bnvqTphY3nva7ml7bliJvlu7rnmoTova/ku7Yv546v5aKD6YWN572u5YWl5Y+j44CCCi0gYOWOn+Wni+aVsOaNri9g77ya6ZyA6KaB6K6h566X5pe25Yib5bu655qE5pWw5o2u5qC577yM5YaF6YOo57uE57uH55Sx6K6h566X5Lu75Yqh56Gu5a6a77yb5aSn5Z6L6K6h566X6L6T5Ye65LiN6L+b5YWlIEdpdOOAggoK56CU56m26Zeu6aKY44CB5o6l5Y+X55qE56eR5a2m5pa55qGI5ZKM5Y6G5Y+yIFJ1biDovpPlhaXku43liIbliKvnlLEgUlHjgIFTcGVj44CBUnVuIOadg+WogeiusOW9lei0n+i0o++8m+ebruW9leWvvOiIquWSjOi/m+W6puaRmOimgeS4jeaUueWPmOWFtuadg+WogeOAggoKCiMjIFByb2dyZXNzIFJlY29yZCBDb250cmFjdAoK5q+P5LiqIFJRIOWcqCBSUS5tZCDlkIznuqfnu7TmiqQgdHJhY2tlci5qc29u77yM5LuF5L2c5Li66K+lIFJRIOWFqOmDqOW3suWPkeW4gyBTcGVjIOeahOa0vueUn+aRmOimgeOAggpSUS5tZCDkuI4gU3BlYyDmmK/mnYPlqIHvvJvnqbrpobnnm67kuI3liJvlu7rorrDlvZXjgILpobblsYLljIXlkKsgc2NoZW1hX3ZlcnNpb246IDHjgIHlkKvml7bljLogdXBkYXRlZF9hdCDlkozljZXkuKogcnEg5a+56LGh44CCCnJxIOWMheWQqyBpZOOAgXRpdGxl44CBc3RhdHVz44CBc291cmNl44CBc3BlY3PvvJtTcGVjIOWMheWQqyBpZOOAgXRpdGxl44CBc3RhdHVz44CBc291cmNl44CBdGFza3PvvJsKVGFzayDljIXlkKsgaWTjgIF0aXRsZeOAgXN0YXR1c+OAgXJ1bnPvvJtSdW4g5YyF5ZCrIGlk44CBc3RhdHVz44CB5biD5bCUIGN1cnJlbnTjgIJzb3VyY2Ug5Li66aG555uu55u45a+56Lev5b6E77yM56m66ZuG5ZCI5Li6IFtd44CCCklEIOmAmui/hyBSUSBzb3VyY2Ug5LiO5a6M5pW054i26ZO+5a6a5L2N77yb54q25oCB54Wn5b2V5p2D5aiB6K6w5b2V77yM5LiN55Sx5a2Q54q25oCB5o6o5pat77yM5LiN5aSN5Yi256eR5a2m5q2j5paH44CCCuWFiOabtOaWsOadg+WogeiusOW9le+8jOeri+WNs+WQjOatpeWPl+W9seWTjSBSUSDnmoQgdHJhY2tlciDlubbmoLjlr7nkuIDoh7TmgKfvvIzlho3nu6fnu63miafooYzmiJbkuqTmjqXvvJvot6ggUlEg56e75Yqo5ZCM5q2l5Y+M5pa544CCCuWGmeWFpeWJjemHjeivu+W5tuWQiOW5tuWFtuS7luWGmeWFpeiAheeahOWPmOabtOOAguWksei0peaXtuaKpeWRiuacquWQjOatpeiMg+WbtO+8jOaBouWkjeWQjuS8mOWFiOS/ruWkjeOAggrliJvlu7rml7blkJHmoLkgLmdpdGlnbm9yZSDov73liqDor6UgdHJhY2tlciDnmoTnsr7noa7pobnnm67nm7jlr7nlv73nlaXot6/lvoTvvIzkv53nlZnlhbbku5bop4TliJnjgIIK57y65aSx44CB5o2f5Z2P5oiW6ZyA5qC45a+55pe277yM5LuO6K+lIFJRLm1kIOWSjOWFqOmDqOW3suWPkeW4gyBTcGVjIOmHjeW7uu+8m+S4jeWPr+WujOaVtOivu+WPluaXtuaKpeWRiue8uuWPo+OAggrmgLvop4jmjIkgUlEgbG9jYXRpb24g5p6a5Li+5a6e6ZmFIFJR77yM5LiN6IO96YGX5ryP57y65bCRIHRyYWNrZXIg55qEIFJR77yM5LiN5L+d5a2Y6aG555uu57qn6K6w5b2V44CCCg==",
+      "before": "IyBDdXN0b20gYXJjaGl0ZWN0dXJlCgojIyBDYWxjdWxhdGlvbiBDb25maWd1cmF0aW9uCkRhdGEgcm9vdDogMDLljp/lp4vmlbDmja4vClRyYWNrZXIgYWRhcHRlcjogbG9jYWwtbWFya2Rvd24KUlEgbG9jYXRpb246IDAxPG1haW4+LzAxLXJxcy88cnEtaWQ+LwpTb2Z0d2FyZSBwcm9maWxlOiBzb2Z0d2FyZS1wcm9maWxlcy5tZAoKIyMgVXNlciBzZWN0aW9uClByZXNlcnZlIHRoaXMuCg==",
+      "mode": 420,
+      "new": "ARCHITECTURE.md",
+      "old": "ARCHITECTURE.md"
+    },
+    {
+      "after": "IyBUZW1wb3Jhcnkgbm90ZQpbUmVzZWFyY2hdKC4uLy4uL1JRUy9SUS0wMDItdG9waWMvUlEubWQpCg==",
+      "before": "IyBUZW1wb3Jhcnkgbm90ZQpbUmVzZWFyY2hdKC4uLzAxLXJxcy9SUS0wMDEtdG9waWMvUlEubWQpCg==",
+      "mode": 420,
+      "new": ".research/notes/02-b/note.md",
+      "old": "02-b/03-计算笔记/note.md"
+    },
+    {
+      "after": "IyBSUS0wMDI6IE9yaWdpbmFsIHF1ZXN0aW9uCgpJRDogUlEtMDAyClN0YXR1czogYWN0aXZlCgpRdWVzdGlvbjogUHJlc2VydmUgdGhlIHNjaWVudGlmaWMgcXVlc3Rpb24uCg==",
+      "before": "IyBSUS0wMDE6IE9yaWdpbmFsIHF1ZXN0aW9uCgpJRDogUlEtMDAxClN0YXR1czogYWN0aXZlCgpRdWVzdGlvbjogUHJlc2VydmUgdGhlIHNjaWVudGlmaWMgcXVlc3Rpb24uCg==",
+      "mode": 420,
+      "new": ".research/RQS/RQ-002-topic/RQ.md",
+      "old": "02-b/01-rqs/RQ-001-topic/RQ.md"
+    },
+    {
+      "after": "IyBPcmlnaW5hbCBTcGVjCgpJRDogU1BFQy0wMDEKU3RhdHVzOiBhY3RpdmUKUlE6IC4uL1JRLm1kCgojIyDliKTmlq0KVGhlIG9yaWdpbmFsIHNjaWVudGlmaWMganVkZ21lbnQuCgojIyDku7vliqEKCiMjIyBUQVNLLTAwMTogT3JpZ2luYWwgdGFzawoKU3RhdHVzOiBjb21wbGV0ZWQKUGF0aDogY2hhaW4vVEFTSy0wMDEKQmxvY2tlZCBieToKQ29uZGl0aW9uOiBhbHdheXMKUHVycG9zZTogS2VlcCB0aGUgb3JpZ2luYWwgcHVycG9zZS4KQWNjZXB0YW5jZTogS2VlcCB0aGUgb3JpZ2luYWwgY3JpdGVyaW9uLgoKIyMjIyDov5DooYzvvIhSdW7vvIkKCnwgUnVuIHwgU3RhdHVzIHwgQ3VycmVudCB8IFBhdGggfCBSZXN1bHQgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwKfCBSVU4tMDAxIHwgZmluaXNoZWQgfCB5ZXMgfCBSVU4tMDAxIHwgT3JpZ2luYWwgb2JzZXJ2YXRpb24uIHwKCltFdmlkZW5jZV0oLi4vLi4vLi4vLi4vJUU1JThFJTlGJUU1JUE3JThCJUU2JTk1JUIwJUU2JThEJUFFL2NoYWluL1RBU0stMDAxL1JVTi0wMDEvb3V0cHV0cy9yZXN1bHQudHh0KQoKYGBgYmFzaAojIEhpc3RvcmljYWwgY29tbWFuZCB0ZXh0IHJlbWFpbnMgbGl0ZXJhbCBldmlkZW5jZS4KYmFzaCAwMuWOn+Wni+aVsOaNri9jaGFpbi9UQVNLLTAwMS9SVU4tMDAxL2lucHV0cy9ydW4uc2gKYGBgCg==",
+      "before": "IyBPcmlnaW5hbCBTcGVjCgpJRDogU1BFQy0wMDEKU3RhdHVzOiBhY3RpdmUKUlE6IC4uL1JRLm1kCgojIyDliKTmlq0KVGhlIG9yaWdpbmFsIHNjaWVudGlmaWMganVkZ21lbnQuCgojIyDku7vliqEKCiMjIyBUQVNLLTAwMTogT3JpZ2luYWwgdGFzawoKU3RhdHVzOiBjb21wbGV0ZWQKUGF0aDogY2hhaW4vVEFTSy0wMDEKQmxvY2tlZCBieToKQ29uZGl0aW9uOiBhbHdheXMKUHVycG9zZTogS2VlcCB0aGUgb3JpZ2luYWwgcHVycG9zZS4KQWNjZXB0YW5jZTogS2VlcCB0aGUgb3JpZ2luYWwgY3JpdGVyaW9uLgoKIyMjIyDov5DooYzvvIhSdW7vvIkKCnwgUnVuIHwgU3RhdHVzIHwgQ3VycmVudCB8IFBhdGggfCBSZXN1bHQgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwKfCBSVU4tMDAxIHwgZmluaXNoZWQgfCB5ZXMgfCBSVU4tMDAxIHwgT3JpZ2luYWwgb2JzZXJ2YXRpb24uIHwKCltFdmlkZW5jZV0oLi4vLi4vLi4vLi4vMDLljp/lp4vmlbDmja4vY2hhaW4vVEFTSy0wMDEvUlVOLTAwMS9vdXRwdXRzL3Jlc3VsdC50eHQpCgpgYGBiYXNoCiMgSGlzdG9yaWNhbCBjb21tYW5kIHRleHQgcmVtYWlucyBsaXRlcmFsIGV2aWRlbmNlLgpiYXNoIDAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxL1JVTi0wMDEvaW5wdXRzL3J1bi5zaApgYGAK",
+      "mode": 420,
+      "new": ".research/RQS/RQ-002-topic/specs/SPEC-001.md",
+      "old": "02-b/01-rqs/RQ-001-topic/specs/SPEC-001.md"
+    },
+    {
+      "after": "LS0tCmNhdGVnb3J5OiDnp5Hlrabnn6Xor4YKc3VtbWFyeTog5LuO5Y6f6aG555uuIDAyLWIvMDUt55CG6K6656yU6K6wL3RoZW9yeS5tZCDov4HlhaXnmoTotYTmlpnjgIIKdGFnczoKLSBwcm9qZWN0LW1pZ3JhdGlvbgptaWdyYXRlZF9mcm9tOiAwMi1iLzA1LeeQhuiuuueslOiusC90aGVvcnkubWQKLS0tCgojIFJldXNhYmxlIHRoZW9yeQpQcmVzZXJ2ZSB0aGUgb3JpZ2luYWwgc291cmNlIHJlYXNvbmluZy4K",
+      "before": "IyBSZXVzYWJsZSB0aGVvcnkKUHJlc2VydmUgdGhlIG9yaWdpbmFsIHNvdXJjZSByZWFzb25pbmcuCg==",
+      "mode": 420,
+      "new": ".research/knowledge/02-b-05-理论笔记-theory.md",
+      "old": "02-b/05-理论笔记/theory.md"
+    },
+    {
+      "after": "IyBJU1NVRS0wMDI6IE9yaWdpbmFsIGlzc3VlCgpTdGF0dXM6IOW+heaOoueptgpbU3BlY10oLi4vUlFTL1JRLTAwMi10b3BpYy9zcGVjcy9TUEVDLTAwMS5tZCkK",
+      "before": "IyBJU1NVRS0wMDE6IE9yaWdpbmFsIGlzc3VlCgpTdGF0dXM6IOW+heaOoueptgpbU3BlY10oLi4vMDEtcnFzL1JRLTAwMS10b3BpYy9zcGVjcy9TUEVDLTAwMS5tZCkK",
+      "mode": 420,
+      "new": ".research/ISSUES/ISSUE-002-topic.md",
+      "old": "02-b/04-问题排查/ISSUE-001-topic.md"
+    },
+    {
+      "after": "IyBUZW1wb3Jhcnkgbm90ZQpbUmVzZWFyY2hdKC4uLy4uL1JRUy9SUS0wMDEtdG9waWMvUlEubWQpCg==",
+      "before": "IyBUZW1wb3Jhcnkgbm90ZQpbUmVzZWFyY2hdKC4uLzAxLXJxcy9SUS0wMDEtdG9waWMvUlEubWQpCg==",
+      "mode": 420,
+      "new": ".research/notes/01-a/note.md",
+      "old": "01-a/03-计算笔记/note.md"
+    },
+    {
+      "after": "IyBPcmlnaW5hbCBTcGVjCgpJRDogU1BFQy0wMDEKU3RhdHVzOiBhY3RpdmUKUlE6IC4uL1JRLm1kCgojIyDliKTmlq0KVGhlIG9yaWdpbmFsIHNjaWVudGlmaWMganVkZ21lbnQuCgojIyDku7vliqEKCiMjIyBUQVNLLTAwMTogT3JpZ2luYWwgdGFzawoKU3RhdHVzOiBjb21wbGV0ZWQKUGF0aDogY2hhaW4vVEFTSy0wMDEKQmxvY2tlZCBieToKQ29uZGl0aW9uOiBhbHdheXMKUHVycG9zZTogS2VlcCB0aGUgb3JpZ2luYWwgcHVycG9zZS4KQWNjZXB0YW5jZTogS2VlcCB0aGUgb3JpZ2luYWwgY3JpdGVyaW9uLgoKIyMjIyDov5DooYzvvIhSdW7vvIkKCnwgUnVuIHwgU3RhdHVzIHwgQ3VycmVudCB8IFBhdGggfCBSZXN1bHQgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwKfCBSVU4tMDAxIHwgZmluaXNoZWQgfCB5ZXMgfCBSVU4tMDAxIHwgT3JpZ2luYWwgb2JzZXJ2YXRpb24uIHwKCltFdmlkZW5jZV0oLi4vLi4vLi4vLi4vJUU1JThFJTlGJUU1JUE3JThCJUU2JTk1JUIwJUU2JThEJUFFL2NoYWluL1RBU0stMDAxL1JVTi0wMDEvb3V0cHV0cy9yZXN1bHQudHh0KQoKYGBgYmFzaAojIEhpc3RvcmljYWwgY29tbWFuZCB0ZXh0IHJlbWFpbnMgbGl0ZXJhbCBldmlkZW5jZS4KYmFzaCAwMuWOn+Wni+aVsOaNri9jaGFpbi9UQVNLLTAwMS9SVU4tMDAxL2lucHV0cy9ydW4uc2gKYGBgCg==",
+      "before": "IyBPcmlnaW5hbCBTcGVjCgpJRDogU1BFQy0wMDEKU3RhdHVzOiBhY3RpdmUKUlE6IC4uL1JRLm1kCgojIyDliKTmlq0KVGhlIG9yaWdpbmFsIHNjaWVudGlmaWMganVkZ21lbnQuCgojIyDku7vliqEKCiMjIyBUQVNLLTAwMTogT3JpZ2luYWwgdGFzawoKU3RhdHVzOiBjb21wbGV0ZWQKUGF0aDogY2hhaW4vVEFTSy0wMDEKQmxvY2tlZCBieToKQ29uZGl0aW9uOiBhbHdheXMKUHVycG9zZTogS2VlcCB0aGUgb3JpZ2luYWwgcHVycG9zZS4KQWNjZXB0YW5jZTogS2VlcCB0aGUgb3JpZ2luYWwgY3JpdGVyaW9uLgoKIyMjIyDov5DooYzvvIhSdW7vvIkKCnwgUnVuIHwgU3RhdHVzIHwgQ3VycmVudCB8IFBhdGggfCBSZXN1bHQgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwKfCBSVU4tMDAxIHwgZmluaXNoZWQgfCB5ZXMgfCBSVU4tMDAxIHwgT3JpZ2luYWwgb2JzZXJ2YXRpb24uIHwKCltFdmlkZW5jZV0oLi4vLi4vLi4vLi4vMDLljp/lp4vmlbDmja4vY2hhaW4vVEFTSy0wMDEvUlVOLTAwMS9vdXRwdXRzL3Jlc3VsdC50eHQpCgpgYGBiYXNoCiMgSGlzdG9yaWNhbCBjb21tYW5kIHRleHQgcmVtYWlucyBsaXRlcmFsIGV2aWRlbmNlLgpiYXNoIDAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxL1JVTi0wMDEvaW5wdXRzL3J1bi5zaApgYGAK",
+      "mode": 420,
+      "new": ".research/RQS/RQ-001-topic/specs/SPEC-001.md",
+      "old": "01-a/01-rqs/RQ-001-topic/specs/SPEC-001.md"
+    },
+    {
+      "after": "LS0tCmNhdGVnb3J5OiDnp5Hlrabnn6Xor4YKc3VtbWFyeTog5LuO5Y6f6aG555uuIDAxLWEvMDUt55CG6K6656yU6K6wL3RoZW9yeS5tZCDov4HlhaXnmoTotYTmlpnjgIIKdGFnczoKLSBwcm9qZWN0LW1pZ3JhdGlvbgptaWdyYXRlZF9mcm9tOiAwMS1hLzA1LeeQhuiuuueslOiusC90aGVvcnkubWQKLS0tCgojIFJldXNhYmxlIHRoZW9yeQpQcmVzZXJ2ZSB0aGUgb3JpZ2luYWwgc291cmNlIHJlYXNvbmluZy4K",
+      "before": "IyBSZXVzYWJsZSB0aGVvcnkKUHJlc2VydmUgdGhlIG9yaWdpbmFsIHNvdXJjZSByZWFzb25pbmcuCg==",
+      "mode": 420,
+      "new": ".research/knowledge/01-a-05-理论笔记-theory.md",
+      "old": "01-a/05-理论笔记/theory.md"
+    },
+    {
+      "after": "IyBJU1NVRS0wMDE6IE9yaWdpbmFsIGlzc3VlCgpTdGF0dXM6IOW+heaOoueptgpbU3BlY10oLi4vUlFTL1JRLTAwMS10b3BpYy9zcGVjcy9TUEVDLTAwMS5tZCkK",
+      "before": "IyBJU1NVRS0wMDE6IE9yaWdpbmFsIGlzc3VlCgpTdGF0dXM6IOW+heaOoueptgpbU3BlY10oLi4vMDEtcnFzL1JRLTAwMS10b3BpYy9zcGVjcy9TUEVDLTAwMS5tZCkK",
+      "mode": 420,
+      "new": ".research/ISSUES/ISSUE-001-topic.md",
+      "old": "01-a/04-问题排查/ISSUE-001-topic.md"
+    },
+    {
+      "after": "bG9jYWw6IOWOn+Wni+aVsOaNri9jaGFpbi9UQVNLLTAwMQpzZXJ2ZXI6IC9yZW1vdGUvcHJvamVjdC8wMuWOn+Wni+aVsOaNri9jaGFpbi9UQVNLLTAwMQpleGNsdWRlOiBbXQo=",
+      "before": "bG9jYWw6IDAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxCnNlcnZlcjogL3JlbW90ZS9wcm9qZWN0LzAy5Y6f5aeL5pWw5o2uL2NoYWluL1RBU0stMDAxCmV4Y2x1ZGU6IFtdCg==",
+      "mode": 420,
+      "new": "原始数据/chain/TASK-001/calc-sync.yaml",
+      "old": "02原始数据/chain/TASK-001/calc-sync.yaml"
+    },
+    {
+      "after": "PCEtLSBjYWxjLXByb2plY3Q6bWlncmF0aW9uOnN0YXJ0IC0tPgojIOeglOeptuaWh+aho+WFpeWPowoK55uu5b2V6IGM6LSj44CB5pWw5o2u6L6555WM5ZKM6YWN572u6KeBIFtBUkNISVRFQ1RVUkUubWRdKC4uL0FSQ0hJVEVDVFVSRS5tZCNyZXNlYXJjaC1zdHJ1Y3R1cmUp44CCCgotIFvnn6Xor4botYTmlpldKGtub3dsZWRnZS9SRUFETUUubWQpCi0gW+WGmeS9nOaWueazleWSjOe0oOadkF0od3JpdGluZy1tYXRlcmlhbHMvUkVBRE1FLm1kKQoK6ZyA6KaB56CU56m244CB6K6+6K6h44CB5omn6KGM44CB5o6S6Zqc44CB6Kej6YeK5oiW5YaZ5L2c5Y+C6ICD5pe277yM5YWI55So5YiG57G744CB5paH5Lu25ZCN5ZKMIHRhZ3Mg6YCJ5oup5YCZ6YCJ77yM5b+F6KaB5pe26K+7IHN1bW1hcnnvvIzlho3or7vnm7jlhbPmraPmloflj4rlv4XopoHmnaXmupDjgILntKLlvJXmnKrlkb3kuK3miJbov4fml7bvvIznm7TmjqXmkJzntKLlrp7pmYXmlofku7blhYPmlbDmja7lkozmraPmlofvvJvnvLrotYTmlpnml7blj6/kvp3mja7lt7LmnInor4Hmja7miJblrprlkJHmn6Xor4Hnu6fnu63vvIzkuI3oh6rliqjliJ3lp4vljJbjgIIKCumHh+eUqOi1hOaWmeaXtuW8leeUqOmhueebruebuOWvuei3r+W+hOWPiuW/heimgeWOn+Wni+adpea6kOOAgumhueebrui1hOaWmeWGhemTvuaOpeebuOWvueW9k+WJjeaWh+S7tuino+aekO+8m+i1hOaWmeS4jiBTcGVjIOWGsueqgeaXtuivtOaYjuWGsueqge+8jOS7pSBTcGVjIOS4uuWHhuOAguWPr+WkjeeUqOiupOivhuWPr+aPkOeCvOW5tuS/neeVmeadpea6kO+8jOWunumZheaIkOaenOS4juiwg+afpeWOhuWPsuS/neaMgeWQhOiHquiBjOi0o++8jOS4jeaUueWGmeWOhuWPsiBSdW4g6K+B5o2u44CCCgo8IS0tIGNhbGMtcHJvamVjdDptaWdyYXRpb246ZW5kIC0tPgo=",
+      "before": null,
+      "mode": 420,
+      "new": ".research/README.md",
+      "old": ".research/README.md"
+    },
+    {
+      "after": "UEsDBBQAAAAIAAAAIQDXq9EtHAAAABoAAAAPAAAAZ3JvdXAvaGVscGVyLnNoU1bUT8rM0y/O4CooyswrSVPIL8pMz8xLzOECAFBLAwQUAAAACAAAACEAEPD8XxUAAAATAAAAFgAAAGdyb3VwL3J1bi5wYnMudGVtcGxhdGVTVtRPyszTL87gio938neJjI/nAgBQSwECFAMUAAAACAAAACEA16vRLRwAAAAaAAAADwAAAAAAAAAAAAAA7YEAAAAAZ3JvdXAvaGVscGVyLnNoUEsBAhQDFAAAAAgAAAAhABDw/F8VAAAAEwAAABYAAAAAAAAAAAAAAKSBSQAAAGdyb3VwL3J1bi5wYnMudGVtcGxhdGVQSwUGAAAAAAIAAgCBAAAAkgAAAAAA",
+      "before": null,
+      "mode": 420,
+      "new": ".research/knowledge/migrated-calculation-templates.zip",
+      "old": ".research/knowledge/migrated-calculation-templates.zip"
+    },
+    {
+      "after": "LS0tCmNhdGVnb3J5OiDmqKHmnb/lkozohJrmnKwKc3VtbWFyeTog5Y6f6aG555uuIGNhbGN1bGF0aW9uX3RlbXBsYXRlcyDnmoTljp/nlJ/otYTmlpnpm4blkIjjgIIKdGFnczoKLSBwcm9qZWN0LW1pZ3JhdGlvbgotIG5hdGl2ZS1jb2xsZWN0aW9uCmFzc2V0OiBtaWdyYXRlZC1jYWxjdWxhdGlvbi10ZW1wbGF0ZXMuemlwCmRlcGVuZGVuY2llczoKLSBtaWdyYXRlZC1jYWxjdWxhdGlvbi10ZW1wbGF0ZXMuemlwCi0tLQoKIyDljp/pobnnm67ljp/nlJ/otYTmlpnpm4blkIgKCuadpea6kO+8mumhueebriBgY2FsY3VsYXRpb25fdGVtcGxhdGVzYO+8jOi/geenu+aWueahiCBgZGQ1YWJlYTE2OWJiNDMxZmJiMzk1MmY0MDE4Nzg5MDBg44CC5YaF6YOo5paH5Lu244CB5p2D6ZmQ5Y+K55u45a+55L6d6LWW5L+d55WZ44CCCuWQjue7reWHhuWkh+eUqCBjYWxjLWV4ZWN1dGUg55qEIG1hdGVyaWFsaXplX3Byb2plY3RfaW5wdXQucHkgLS1zb3VyY2UgbWlncmF0ZWQtY2FsY3VsYXRpb24tdGVtcGxhdGVzLnppcCAtLW1lbWJlciA8ZXhhY3QtbWVtYmVyPu+8jOaooeadv+S7jeaYvuW8j+aPkOS+m+WNoOS9jeWAvO+8m+mhueebruWPr+S/ruaUuembhuWQiO+8jOaXpyBSdW4g6L6T5YWl5LiN5Zue5YaZ44CCCgotIGBncm91cC9oZWxwZXIuc2hgCi0gYGdyb3VwL3J1bi5wYnMudGVtcGxhdGVgCg==",
+      "before": null,
+      "mode": 420,
+      "new": ".research/knowledge/migrated-calculation-templates.md",
+      "old": ".research/knowledge/migrated-calculation-templates.md"
+    },
+    {
+      "after": "IyDpobnnm67nm67lvZXov4Hnp7vmmKDlsITvvIjljoblj7Lor7TmmI7vvIkKCuacrOiusOW9leino+mHiuaXp+i3r+W+hOWSjOe8luWPt++8jOS4jeS/neWtmCBSUS9TcGVjL1J1biDnirbmgIHjgILlm57pgIDlkI7ku43kv53nlZnku6Xop6Pph4rlkI7nu63kuqfnlJ/nmoTotYTmlpnjgIIKCuaWueahiO+8mmBkZDVhYmVhMTY5YmI0MzFmYmIzOTUyZjQwMTg3ODkwMGDvvJvmgaLlpI3ngrnnlLEgYGdpdCByZXYtcGFyc2UgLS1naXQtcGF0aCBjYWxjLXNldHVwLW1pZ3JhdGlvbnMvZGQ1YWJlYTE2OWJiNDMxZmJiMzk1MmY0MDE4Nzg5MDBgIOWumuS9jeOAggoKfCDljp/ot6/lvoQgfCDov4Hnp7vot6/lvoQgfAp8LS0tfC0tLXwKfCBgMDEtYS8wMS1ycXNgIHwgYC5yZXNlYXJjaC9SUVNgIHwKfCBgMDItYi8wMS1ycXNgIHwgYC5yZXNlYXJjaC9SUVNgIHwKfCBgMDEtYS8wMS1ycXMvUlEtMDAxLXRvcGljYCB8IGAucmVzZWFyY2gvUlFTL1JRLTAwMS10b3BpY2AgfAp8IGAwMi1iLzAxLXJxcy9SUS0wMDEtdG9waWNgIHwgYC5yZXNlYXJjaC9SUVMvUlEtMDAyLXRvcGljYCB8CnwgYDAxLWEvMDMt6K6h566X56yU6K6wYCB8IGAucmVzZWFyY2gvbm90ZXMvMDEtYWAgfAp8IGAwMS1hLzA0LemXrumimOaOkuafpWAgfCBgLnJlc2VhcmNoL0lTU1VFU2AgfAp8IGAwMS1hLzA1LeeQhuiuuueslOiusGAgfCBgLnJlc2VhcmNoL2tub3dsZWRnZWAgfAp8IGAwMS1hLzA1LeeQhuiuuueslOiusC90aGVvcnkubWRgIHwgYC5yZXNlYXJjaC9rbm93bGVkZ2UvMDEtYS0wNS3nkIborrrnrJTorrAtdGhlb3J5Lm1kYCB8CnwgYDAxLWEvMDYt5paH54yu56yU6K6wYCB8IGAucmVzZWFyY2gvb3V0cHV0cy9saXRlcmF0dXJlLW5vdGVzLzAxLWFgIHwKfCBgMDItYi8wMy3orqHnrpfnrJTorrBgIHwgYC5yZXNlYXJjaC9ub3Rlcy8wMi1iYCB8CnwgYDAyLWIvMDQt6Zeu6aKY5o6S5p+lYCB8IGAucmVzZWFyY2gvSVNTVUVTYCB8CnwgYDAyLWIvMDUt55CG6K6656yU6K6wYCB8IGAucmVzZWFyY2gva25vd2xlZGdlYCB8CnwgYDAyLWIvMDUt55CG6K6656yU6K6wL3RoZW9yeS5tZGAgfCBgLnJlc2VhcmNoL2tub3dsZWRnZS8wMi1iLTA1LeeQhuiuuueslOiusC10aGVvcnkubWRgIHwKfCBgMDItYi8wNi3mlofnjK7nrJTorrBgIHwgYC5yZXNlYXJjaC9vdXRwdXRzL2xpdGVyYXR1cmUtbm90ZXMvMDItYmAgfAp8IGAwMS1hLzA0LemXrumimOaOkuafpS9JU1NVRS0wMDEtdG9waWMubWRgIHwgYC5yZXNlYXJjaC9JU1NVRVMvSVNTVUUtMDAxLXRvcGljLm1kYCB8CnwgYDAyLWIvMDQt6Zeu6aKY5o6S5p+lL0lTU1VFLTAwMS10b3BpYy5tZGAgfCBgLnJlc2VhcmNoL0lTU1VFUy9JU1NVRS0wMDItdG9waWMubWRgIHwKfCBgMDLljp/lp4vmlbDmja5gIHwgYOWOn+Wni+aVsOaNrmAgfAp8IGBzb2Z0d2FyZS1wcm9maWxlcy5tZGAgfCBgLnJlc2VhcmNoL3NvZnR3YXJlLXByb2ZpbGVzLm1kYCB8CnwgYGNhbGN1bGF0aW9uX3RlbXBsYXRlc2AgfCBgLnJlc2VhcmNoL2tub3dsZWRnZS9taWdyYXRlZC1jYWxjdWxhdGlvbi10ZW1wbGF0ZXMuemlwYCB8Cgp8IOWOnyBSUSB8IOWOn+e8luWPtyB8IOaWsCBSUSB8IOaWsOe8luWPtyB8CnwtLS18LS0tfC0tLXwtLS18CnwgYDAxLWEvMDEtcnFzL1JRLTAwMS10b3BpY2AgfCBSUS0wMDEgfCBgLnJlc2VhcmNoL1JRUy9SUS0wMDEtdG9waWNgIHwgUlEtMDAxIHwKfCBgMDItYi8wMS1ycXMvUlEtMDAxLXRvcGljYCB8IFJRLTAwMSB8IGAucmVzZWFyY2gvUlFTL1JRLTAwMi10b3BpY2AgfCBSUS0wMDIgfAo=",
+      "before": null,
+      "mode": 420,
+      "new": ".research/notes/migration-dd5abea169bb431fbb3952f401878900.md",
+      "old": ".research/notes/migration-dd5abea169bb431fbb3952f401878900.md",
+      "preserve_on_rollback": true
+    }
+  ],
+  "id": "dd5abea169bb431fbb3952f401878900",
+  "initialize_git": false,
+  "issue_map": [
+    {
+      "new": ".research/ISSUES/ISSUE-001-topic.md",
+      "new_id": "ISSUE-001",
+      "old": "01-a/04-问题排查/ISSUE-001-topic.md",
+      "old_id": "ISSUE-001"
+    },
+    {
+      "new": ".research/ISSUES/ISSUE-002-topic.md",
+      "new_id": "ISSUE-002",
+      "old": "02-b/04-问题排查/ISSUE-001-topic.md",
+      "old_id": "ISSUE-001"
+    }
+  ],
+  "mapping_note": ".research/notes/migration-dd5abea169bb431fbb3952f401878900.md",
+  "moves": [
+    {
+      "identity": [
+        2096,
+        1006337
+      ],
+      "kind": "rq",
+      "new": ".research/RQS/RQ-001-topic",
+      "old": "01-a/01-rqs/RQ-001-topic",
+      "stamp": "6f9d2bef78796d9f47abf4508ec1230e9eba20b10e950f7d804b7f39155d477d"
+    },
+    {
+      "identity": [
+        2096,
+        1006354
+      ],
+      "kind": "rq",
+      "new": ".research/RQS/RQ-002-topic",
+      "old": "02-b/01-rqs/RQ-001-topic",
+      "stamp": "b623890cd2c79b853249fd53cc5ad1039b856d152181ecd4acca554b61faa5b0"
+    },
+    {
+      "identity": [
+        2096,
+        1006343
+      ],
+      "kind": "notes",
+      "new": ".research/notes/01-a",
+      "old": "01-a/03-计算笔记",
+      "stamp": "1fc0cd03353466e82f9325bc7e5a0953e5bc3b80785e4863467e7f4de3c7b127"
+    },
+    {
+      "identity": [
+        2096,
+        1006346
+      ],
+      "kind": "knowledge",
+      "new": ".research/knowledge/01-a-05-理论笔记-theory.md",
+      "old": "01-a/05-理论笔记/theory.md",
+      "stamp": "0b42ef75448acb0911a23f6ef457de96bf05239af709d0ee5839369a3d7c61e8"
+    },
+    {
+      "identity": [
+        2096,
+        1006349
+      ],
+      "kind": "literature-notes",
+      "new": ".research/outputs/literature-notes/01-a",
+      "old": "01-a/06-文献笔记",
+      "stamp": "84e4153d7b6f8818f3af9c24d1a318aaba6bf68fea7bc5296e7700e8c062ff44"
+    },
+    {
+      "identity": [
+        2096,
+        1006360
+      ],
+      "kind": "notes",
+      "new": ".research/notes/02-b",
+      "old": "02-b/03-计算笔记",
+      "stamp": "eec12ce3c146fc7faa2d3acf014ae3733cbd1bdb9c55aaa0789f22b2d4539063"
+    },
+    {
+      "identity": [
+        2096,
+        1006386
+      ],
+      "kind": "knowledge",
+      "new": ".research/knowledge/02-b-05-理论笔记-theory.md",
+      "old": "02-b/05-理论笔记/theory.md",
+      "stamp": "34588f2df5a48af4f18b2d7552b8c48e05afad60ac0f35682f121d1412839894"
+    },
+    {
+      "identity": [
+        2096,
+        1006390
+      ],
+      "kind": "literature-notes",
+      "new": ".research/outputs/literature-notes/02-b",
+      "old": "02-b/06-文献笔记",
+      "stamp": "64056c95ec5db701de3dbeda1f802fd0c8dc235dce8f99ea01c93c5115f41d66"
+    },
+    {
+      "identity": [
+        2096,
+        1006348
+      ],
+      "kind": "issue",
+      "new": ".research/ISSUES/ISSUE-001-topic.md",
+      "old": "01-a/04-问题排查/ISSUE-001-topic.md",
+      "stamp": "20797bf31fea07db1e6dbdcf08333fad9e3cbcfa8bb3a7f2ccdc3925db1c97c1"
+    },
+    {
+      "identity": [
+        2096,
+        1006388
+      ],
+      "kind": "issue",
+      "new": ".research/ISSUES/ISSUE-002-topic.md",
+      "old": "02-b/04-问题排查/ISSUE-001-topic.md",
+      "stamp": "593b134e7a9a7921ae126965fbbf8506df4bb03a7537177e363f0720d251209b"
+    },
+    {
+      "identity": [
+        2096,
+        1006394
+      ],
+      "kind": "data",
+      "new": "原始数据",
+      "old": "02原始数据",
+      "stamp": null
+    },
+    {
+      "identity": [
+        2096,
+        1006333
+      ],
+      "kind": "profile",
+      "new": ".research/software-profiles.md",
+      "old": "software-profiles.md",
+      "stamp": "9d1a221c66154a4166935272cb448ba951b54adf11ce0dbee72ef2748d8d6b70"
+    },
+    {
+      "identity": [
+        2096,
+        1006404
+      ],
+      "kind": "native",
+      "new": "@recovery/native/calculation-templates",
+      "old": "calculation_templates",
+      "stamp": "f7e5c395ec5bb095b454fd4ddd1028a1924f22b97857dce2bb3e5385ec9974ed"
+    }
+  ],
+  "path_map": [
+    {
+      "kind": "container",
+      "new": ".research/RQS",
+      "old": "01-a/01-rqs"
+    },
+    {
+      "kind": "container",
+      "new": ".research/RQS",
+      "old": "02-b/01-rqs"
+    },
+    {
+      "kind": "rq",
+      "new": ".research/RQS/RQ-001-topic",
+      "old": "01-a/01-rqs/RQ-001-topic"
+    },
+    {
+      "kind": "rq",
+      "new": ".research/RQS/RQ-002-topic",
+      "old": "02-b/01-rqs/RQ-001-topic"
+    },
+    {
+      "kind": "notes",
+      "new": ".research/notes/01-a",
+      "old": "01-a/03-计算笔记"
+    },
+    {
+      "kind": "container",
+      "new": ".research/ISSUES",
+      "old": "01-a/04-问题排查"
+    },
+    {
+      "kind": "container",
+      "new": ".research/knowledge",
+      "old": "01-a/05-理论笔记"
+    },
+    {
+      "kind": "knowledge",
+      "new": ".research/knowledge/01-a-05-理论笔记-theory.md",
+      "old": "01-a/05-理论笔记/theory.md"
+    },
+    {
+      "kind": "literature-notes",
+      "new": ".research/outputs/literature-notes/01-a",
+      "old": "01-a/06-文献笔记"
+    },
+    {
+      "kind": "notes",
+      "new": ".research/notes/02-b",
+      "old": "02-b/03-计算笔记"
+    },
+    {
+      "kind": "container",
+      "new": ".research/ISSUES",
+      "old": "02-b/04-问题排查"
+    },
+    {
+      "kind": "container",
+      "new": ".research/knowledge",
+      "old": "02-b/05-理论笔记"
+    },
+    {
+      "kind": "knowledge",
+      "new": ".research/knowledge/02-b-05-理论笔记-theory.md",
+      "old": "02-b/05-理论笔记/theory.md"
+    },
+    {
+      "kind": "literature-notes",
+      "new": ".research/outputs/literature-notes/02-b",
+      "old": "02-b/06-文献笔记"
+    },
+    {
+      "kind": "issue",
+      "new": ".research/ISSUES/ISSUE-001-topic.md",
+      "old": "01-a/04-问题排查/ISSUE-001-topic.md"
+    },
+    {
+      "kind": "issue",
+      "new": ".research/ISSUES/ISSUE-002-topic.md",
+      "old": "02-b/04-问题排查/ISSUE-001-topic.md"
+    },
+    {
+      "kind": "data",
+      "new": "原始数据",
+      "old": "02原始数据"
+    },
+    {
+      "kind": "profile",
+      "new": ".research/software-profiles.md",
+      "old": "software-profiles.md"
+    },
+    {
+      "bundle": true,
+      "guide": ".research/knowledge/migrated-calculation-templates.md",
+      "new": ".research/knowledge/migrated-calculation-templates.zip",
+      "old": "calculation_templates"
+    }
+  ],
+  "remove_empty": [
+    "01-a",
+    "01-a/01-rqs",
+    "01-a/04-问题排查",
+    "01-a/05-理论笔记",
+    "02-b",
+    "02-b/01-rqs",
+    "02-b/04-问题排查",
+    "02-b/05-理论笔记"
+  ],
+  "root": "<disposable-project>",
+  "rq_map": [
+    {
+      "new": ".research/RQS/RQ-001-topic",
+      "new_id": "RQ-001",
+      "old": "01-a/01-rqs/RQ-001-topic",
+      "old_id": "RQ-001"
+    },
+    {
+      "new": ".research/RQS/RQ-002-topic",
+      "new_id": "RQ-002",
+      "old": "02-b/01-rqs/RQ-001-topic",
+      "old_id": "RQ-001"
+    }
+  ],
+  "schema_version": 1,
+  "tracker_directories": [
+    ".research/RQS/RQ-001-topic",
+    ".research/RQS/RQ-002-topic"
+  ],
+  "warnings": [],
+  "example_notice": "Sanitized evidence only; regenerate the plan and hash for a fresh fixture."
+}

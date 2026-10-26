@@ -23,6 +23,7 @@ S13_FIXTURES = (
     {
         "name": "wrong-soctype",
         "reference": "namd/namdwithsoc.md",
+        "project_material": "calc-execute-references-backends-namd-namdwithsoc.md",
         "facts": (
             "NAMDwithSOC 1.5.2",
             "VASP 6.5 noncollinear SOC",
@@ -97,7 +98,7 @@ def _backend_root(plugin_root: Path) -> Path:
     return plugin_root / "skills/calc-execute/references/backends"
 
 
-def test_dmft_namd_backend_contract(plugin_root):
+def test_dmft_namd_backend_contract(plugin_root, project_assets):
     # Dmft namd bundle files.
     base = _backend_root(plugin_root)
     for relative in BACKEND_FILES:
@@ -143,7 +144,7 @@ def test_dmft_namd_backend_contract(plugin_root):
     base = _backend_root(plugin_root)
     common = (base / "namd/common.md").read_text(encoding="utf-8")
     soc = (base / "namd/namdwithsoc.md").read_text(encoding="utf-8")
-    combined = common + soc
+    combined = common + soc + (project_assets / "calc-execute-references-backends-namd-namdwithsoc.md").read_text()
 
     for token in (
         "olap%ISPIN = inp%SOCTYPE",
@@ -175,7 +176,7 @@ def test_dmft_namd_backend_contract(plugin_root):
     for relative in ("dmft/common.md", "namd/common.md"):
         text = (base / relative).read_text(encoding="utf-8")
         for token in (
-            "../../../assets/templates/common/run.sh.template",
+            ".research/knowledge/common-run.sh.template",
             "`__FINGERPRINT_SOURCE__`",
             "`__PREPARE_BODY__`",
             "`__VALIDATE_BODY__`",
@@ -197,5 +198,7 @@ def test_dmft_namd_backend_contract(plugin_root):
         assert len(fixture["facts"]) >= 3
         assert fixture["expected_owner"]
         text = (base / fixture["reference"]).read_text(encoding="utf-8")
+        if fixture.get("project_material"):
+            text += (project_assets / fixture["project_material"]).read_text(encoding="utf-8")
         for token in fixture["contract_tokens"]:
             assert token in text

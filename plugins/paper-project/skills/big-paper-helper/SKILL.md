@@ -78,3 +78,11 @@ Check scientific function before sentence style. Prioritize broken thesis logic,
 ## Handoffs
 
 Use a literature-retrieval or Zotero skill when sources must be found or verified. Use citation validation when checking whether references support claims. Use calculation workflow skills for input preparation or simulation diagnosis. Return here after those tasks to integrate verified evidence into the dissertation.
+
+## 项目资料与成果
+
+本 skill 的方法与素材从所属安装目录读取。
+已有选定项目时，可按其 `.research/README.md` 查找研究知识、domain-research 的写作指南及用户积累的补充材料；
+项目资料用于补充实际研究证据和用户偏好，不要求先初始化项目知识库才能使用本 skill。
+实际笔记、分析、图件、报告和稿件默认保存到 `.research/outputs/`，用户指定目标时遵从其选择。
+复用经验可交 calc-rsi 维护，研究记录和已接受 Spec 的权威保持。

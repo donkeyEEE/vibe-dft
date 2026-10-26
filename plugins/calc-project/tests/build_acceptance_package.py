@@ -17,6 +17,7 @@ import yaml
 SKILL_NAMES = (
     "ask-lyz",
     "calc-setup",
+    "calc-rsi",
     "calc-rq",
     "domain-research",
     "calc-to-spec",
@@ -30,32 +31,33 @@ SKILL_NAMES = (
 
 REQUIRED_DT005_ASSETS = (
     "skills/calc-setup/scripts/verify_cluster_profile.sh",
-    "skills/calc-execute/assets/templates/common/run.sh.template",
-    "skills/calc-execute/assets/templates/vasp/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/vasp/scf/run.pbs.template",
-    "skills/calc-execute/assets/templates/vasp/band/run.pbs.template",
-    "skills/calc-execute/assets/templates/vasp/wannier-prerun/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/vasp/wannier-prerun/run.pbs.template",
-    "skills/calc-execute/assets/templates/wannier90/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/wannier90/run.pbs.template",
-    "skills/calc-execute/assets/templates/wannier90/wannier-run.env.template",
-    "skills/calc-execute/assets/templates/tb2j/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/tb2j/run.pbs.template",
-    "skills/calc-execute/assets/templates/vampire/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/vampire/run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-scf-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-band-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-wannier-prerun-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-wannier-prerun-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-wannier-run.env.template",
+    "skills/calc-setup/assets/initial-library/knowledge/tb2j-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/tb2j-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-run.pbs.template",
     "skills/calc-execute/scripts/fingerprint_run.py",
+    "skills/calc-execute/scripts/materialize_project_input.py",
     "skills/calc-execute/scripts/calculation-monitor.py",
     "skills/calc-execute/references/remote-completion.md",
     "skills/calc-execute/references/calculation-troubleshooting.md",
     "skills/calc-execute/scripts/probe-run-environment.sh",
     "skills/calc-ssh/scripts/sync/sync_calc_data.py",
     "skills/calc-execute/scripts/vasp/compare_incar_parameters.sh",
-    "skills/calc-execute/scripts/vasp/plot_vasp_band.py",
-    "skills/calc-execute/scripts/wannier90/vest2.py",
-    "skills/calc-execute/scripts/wannier90/plot_wannier_fit_up.py",
-    "skills/calc-execute/scripts/wannier90/plot_wannier_fit_dn.py",
-    "skills/calc-execute/scripts/vampire/plot.py",
-    "skills/calc-execute/scripts/vampire/pack_magnetic_results.sh",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-plot_vasp_band.py",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-vest2.py",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-plot_wannier_fit_up.py",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-plot_wannier_fit_dn.py",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-plot.py",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-pack_magnetic_results.sh",
 )
 
 _PLUGIN_ENTRIES = {
@@ -101,6 +103,7 @@ _SCIENTIFIC_OUTPUT_NAMES = {
 }
 _SCIENTIFIC_OUTPUT_SUFFIXES = {".h5", ".hdf", ".hdf5", ".npy", ".npz"}
 _ABSOLUTE_PLUGIN_RESOURCE = re.compile(
+    rb"(?<![A-Za-z0-9_./:\\-])"
     rb"(?:[A-Za-z]:[\\/]|/)[^\s`\"'()<>\[\]]*calc-project[\\/]"
     rb"(?:\.codex-plugin|resources|scripts|skills)[\\/]"
 )
@@ -227,7 +230,7 @@ def runtime_files(plugin_root: Path) -> list[Path]:
         )
 
     resources_root = plugin_root / "resources"
-    required_resources = {"README.md", "progress-tracker.md", "progress-tracker-maintenance.md", "project-context.md"}
+    required_resources = {"README.md", "progress-tracker.md", "progress-tracker-maintenance.md", "project-context.md", "project-library.md"}
     if not resources_root.is_dir():
         raise ValueError("required shared resources directory is missing")
     _validate_exact_entries(resources_root, required_resources, "shared resources")

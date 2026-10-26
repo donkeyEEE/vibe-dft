@@ -1,0 +1,55 @@
+{
+  "kind": "actual local workflow on disposable legacy fixture",
+  "plan_hash": "e7cbb6b9818a2b39b1c55ead8972509d7c8bf19c60729f059bf7a5bb49467928",
+  "rq_map": [
+    {
+      "new": ".research/RQS/RQ-001-topic",
+      "new_id": "RQ-001",
+      "old": "01-a/01-rqs/RQ-001-topic",
+      "old_id": "RQ-001"
+    },
+    {
+      "new": ".research/RQS/RQ-002-topic",
+      "new_id": "RQ-002",
+      "old": "02-b/01-rqs/RQ-001-topic",
+      "old_id": "RQ-001"
+    }
+  ],
+  "issue_map": [
+    {
+      "new": ".research/ISSUES/ISSUE-001-topic.md",
+      "new_id": "ISSUE-001",
+      "old": "01-a/04-问题排查/ISSUE-001-topic.md",
+      "old_id": "ISSUE-001"
+    },
+    {
+      "new": ".research/ISSUES/ISSUE-002-topic.md",
+      "new_id": "ISSUE-002",
+      "old": "02-b/04-问题排查/ISSUE-001-topic.md",
+      "old_id": "ISSUE-001"
+    }
+  ],
+  "first_apply": "interrupted after three completed moves (deliberate API stop)",
+  "resume_cli_exit": 0,
+  "resume_status": "complete",
+  "native_member_cli_exit": 0,
+  "native_member_output": "original",
+  "rollback_cli_exit": 0,
+  "rollback_status": "rolled-back",
+  "preserved": {
+    "git_index_sha256": "90a199355b2607296d31938447c29d3b4a2e5242da35d11076bb8938c5afab20",
+    "data_root_inode": 1006394,
+    "historical_run_bytes": {
+      "chain/TASK-001/RUN-001/inputs/run.sh": "f4fc2481afac77dce7aab18f4619d8343e74386ed76e253e82c128c2b5265e1e",
+      "chain/TASK-001/RUN-001/outputs/result.txt": "8a59914372f2153e58e4853bf1eee0c621795e7a95f0d1b001f2ce4bded49833",
+      "chain/TASK-001/RUN-001/outputs/heavy.h5": "06377d1e0706c9eacb4e06201efc169e05910d57db18409e3b32a3dd79a235b2"
+    },
+    "new_study": true,
+    "new_data_result": true,
+    "newly_materialized_helper": true,
+    "independent_architecture_edit": true
+  },
+  "mapping_note_retained": true,
+  "remote_operations": false,
+  "limitations": "Synthetic files and local tools; no real project, scheduler, remote directory or large data transfer."
+}

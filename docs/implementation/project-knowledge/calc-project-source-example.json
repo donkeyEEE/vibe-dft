@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": ".research/knowledge/vasp-scf-run.pbs.template",
+  "source_sha256": "91314915a5b664b79434ee5dd5a9c75b55233694fad8a3ef96fe6bab50ed71bd",
+  "input_sha256": "97f79f87b673200f51b99cc1d523fae4f8a85a181fabaacc3da21cf89836dbac",
+  "destination": "<project>/原始数据/fixture/TASK-001/RUN-001/inputs/run.pbs",
+  "status": "created",
+  "primary_agent_read": [
+    "AGENTS.md",
+    "CONTEXT.md",
+    "ARCHITECTURE.md",
+    ".research/README.md",
+    ".research/knowledge/README.md",
+    ".research/knowledge/vasp-preparation.md",
+    ".research/knowledge/calc-to-spec-references-backends-vasp.md"
+  ],
+  "targeted_search": {
+    "path": ".research/knowledge/vasp-errors.md",
+    "kind": "keyword scan only; original linked sources not opened"
+  },
+  "syntax_exit": 0,
+  "purpose": "synthetic local materialization of project-edited SCF template; no scientific result or complete A05 workflow claimed"
+}

@@ -1,0 +1,2810 @@
+{
+  "date": "2026-10-26",
+  "reason": "user request: return all writing materials except domain-research to owning skills",
+  "removed_distribution_files": 173,
+  "restored_source_files": 214,
+  "retained_project_material": "writing-materials/research-writing.md",
+  "sources": {
+    "plugins/paper-project/skills/citation-validator/static/core/support-grading.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "grade enum、报告字段、提取/报告命令与输出模板保留在 citation-validator。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            135
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/citation-validator/static/core/support-grading.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b311ce845dfb190023e58bb04908b58b5b6906eb0695cfaa075b0bde35492a4a"
+    },
+    "plugins/paper-project/skills/citation-validator/references/judgment-guidelines.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            86
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/citation-validator/references/judgment-guidelines.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "20721044ec1c28f3a76ebf8ab80b4ec2ba7c356f281c762a5954b100cac67476"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-physical-review-data-availability.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-physical-review-data-availability.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "f827e17cfda08f8f893d0e791f37ebd654c58ae81783b948c348f6ec25624814"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/journal-physical-review-figure-preparation.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/journal-physical-review-figure-preparation.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8c2ac71df954828829c840f7e943ddd52dd2fb9a103153210dd443365a9ec55e"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-physical-review-reference-obligations.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-physical-review-reference-obligations.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "caeddcf27945d1910fe9a2f086160b19b1a21635bece6e210a89dcc453516825"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/journal-physical-review-supplemental-material.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/journal-physical-review-supplemental-material.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "484898411dc79ad8fb3268f08eb49f81b31f207404c5875608d72c1c8e2f704b"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-abstract.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-abstract.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "594b5a5136af3299637e20b405ee7cb1ea500eb10dec6bc2715fa2a4fba53012"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-letter-length.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-letter-length.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "aecf2388688e8b08f8d2bb7fc03051511e8869f101e01c6178f703e6eedcf007"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-run-in-headings.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-run-in-headings.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2d1ee99d9ac27371fc22666562fa452440acbe9f7e58474d8eb08de1efe8247e"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-title-style.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-title-style.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "5747b8f4d659630a4b64b8243145da289c8ad7c243a44a9bf78f3ea8470bc630"
+    },
+    "plugins/paper-project/skills/get-notes/references/研究笔记模板.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "成果 frontmatter 的必需字段、artifact 和附件覆盖合同保留在 get-notes；项目模板只负责正文组织。",
+      "selected_sections": [
+        {
+          "heading": "# {{title}}",
+          "lines": [
+            12,
+            44
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/get-notes/references/研究笔记模板.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "dfd415389320a56a76d55ad604e2cdeb31719c62f02194e8d3940c813e52d7a0"
+    },
+    "plugins/paper-project/skills/literature-review/assets/review_template.md": {
+      "changes": "project metadata and source; research workflow/authority clauses stay plugin-owned; research-writing link rebased",
+      "dependencies": [],
+      "source": "plugins/paper-project/skills/literature-review/assets/review_template.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e9db0f8e00f894fc55c474ca0355a86fd72eb9bb5456e1253e740d3c06e74208"
+    },
+    "plugins/paper-project/skills/literature-review/references/citation_styles.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            166
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/literature-review/references/citation_styles.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "a62f97c9f1c50da0627033187da5632f9fec00679fc5e8c0e97b217210c0c79b"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/meta-ai-writing-boundaries.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/meta-ai-writing-boundaries.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4169e77afa7109d88f9564f9b4d791dd87915ec231c66b56f9ef6b90844850f0"
+    },
+    "plugins/skill-incubator/skills/nature-response/references/chinese-author-alignment.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Common Chinese note conversions",
+          "lines": [
+            14,
+            27
+          ]
+        },
+        {
+          "heading": "## Tone correction examples",
+          "lines": [
+            48,
+            75
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/references/chinese-author-alignment.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "de210995ed9ff3969cdfff2298f7c81e672fc5d2b7f97e394df2ce32b36ec7ce"
+    },
+    "plugins/skill-incubator/skills/nature-response/references/comment-taxonomy.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            95
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/references/comment-taxonomy.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "70b701edd2a31d0e471c8ff6809173b8d8218671a91d2bc6cb9d8d28a6d82e84"
+    },
+    "plugins/skill-incubator/skills/nature-response/references/difficult-cases.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            131
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/references/difficult-cases.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b035fa62a5dded0150c495051f517a124371e5caf077d9be7fc47c81d82cea6a"
+    },
+    "plugins/skill-incubator/skills/nature-response/references/response-structure.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Point-by-point letter anatomy",
+          "lines": [
+            78,
+            106
+          ]
+        },
+        {
+          "heading": "## Revision cover letter anatomy",
+          "lines": [
+            107,
+            129
+          ]
+        },
+        {
+          "heading": "## Marked manuscript changes",
+          "lines": [
+            130,
+            135
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/references/response-structure.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d7fdfe5bf9a0e9a35863bbd7ceff55c75343a45012885859c54945cc304469dc"
+    },
+    "plugins/skill-incubator/skills/nature-response/references/source-basis.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Source hierarchy",
+          "lines": [
+            7,
+            15
+          ]
+        },
+        {
+          "heading": "## Sources and rules",
+          "lines": [
+            16,
+            25
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/references/source-basis.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2551be66c52b66ff6d280f8f6c953ca5f95206dbe2464a1af2cf269c68388b40"
+    },
+    "plugins/skill-incubator/skills/nature-response/references/tone-and-stance.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            95
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/references/tone-and-stance.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "71107dfaf710fb2beb0d74c75e01410d2463256716b9181c24afca3b653ce9f1"
+    },
+    "plugins/skill-incubator/skills/nature-response/templates/cover-letter.tex": {
+      "changes": "project metadata and source; research workflow/authority clauses stay plugin-owned; research-writing link rebased",
+      "dependencies": [],
+      "runtime_dependencies": [
+        "LaTeX packages declared in document"
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/templates/cover-letter.tex",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "6d3bb1dd4f207d929bb93416da7a61c83ac2dc36e64030b255d175c563d9fdc9"
+    },
+    "plugins/skill-incubator/skills/nature-response/templates/response-to-reviewers.tex": {
+      "changes": "project metadata and source; research workflow/authority clauses stay plugin-owned; research-writing link rebased",
+      "dependencies": [],
+      "runtime_dependencies": [
+        "LaTeX packages declared in document"
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/templates/response-to-reviewers.tex",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "28198c1fb60c37175c3608d85bb429a0cf9b88ed2806956bfbb7128699cd003c"
+    },
+    "plugins/skill-incubator/skills/nature-response/templates/revised-manuscript-redline.tex": {
+      "changes": "project metadata and source; research workflow/authority clauses stay plugin-owned; research-writing link rebased",
+      "dependencies": [],
+      "runtime_dependencies": [
+        "LaTeX packages declared in document"
+      ],
+      "source": "plugins/skill-incubator/skills/nature-response/templates/revised-manuscript-redline.tex",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "1df90868420eb385144a9e286f0b5d210b98b8197b8ece2276ea0e348696cf5c"
+    },
+    "plugins/paper-project/skills/pr-intro/references/writing/source-boundaries.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Claim boundaries",
+          "lines": [
+            14,
+            36
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/pr-intro/references/writing/source-boundaries.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0dec2ffae472dce89c54ea45d5b4a023fa82ee382ebef79ecc5ce709b7b9c91a"
+    },
+    "plugins/paper-project/skills/pr-intro/references/writing/pr-introduction-logic.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            44
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/pr-intro/references/writing/pr-introduction-logic.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4f8000dcc7956e470899c50395e0b4471b089c7a02c3990da4ca42470210576a"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-01-bar-charts.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-01-bar-charts.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-01-bar-charts.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-01-bar-charts.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4a0e3040bbdbfe5ec48b66515f719f83ad7304fadb2e56432cd3e8f7ccbabd65"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-02-line-trends.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-02-line-trends.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-02-line-trends.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-02-line-trends.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "9a8189149180a68679738bc4be152ee40b17d71261d71b3759d315a7169da0d9"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-03-heatmaps.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-03-heatmaps.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-03-heatmaps.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-03-heatmaps.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "40dd7c7c14c45b45cc22ee23e19f2dc1901f38b26a1fb4b0f26a30dbd10c0423"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-04-scatter-bubble.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-04-scatter-bubble.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-04-scatter-bubble.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-04-scatter-bubble.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "1bbfbc38a3f246e4fd7c59b9ed1003ddbc7280ee160b7c38abf8d410b27fe6f8"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-05-radar-polar.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-05-radar-polar.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-05-radar-polar.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-05-radar-polar.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e7fa7d98cd4f5263f5550d7ac8824e60071c20b2927aef52ac6d18d62fd29ffa"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-06-distributions.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-06-distributions.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-06-distributions.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-06-distributions.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "a1fe533d07dae36d11c997577ded61adb16bf5d4dd5c0dee2ff92ae570f0f01e"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-07-forest-interval.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-07-forest-interval.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-07-forest-interval.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-07-forest-interval.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "dc61a5257eae4748348c72c51f2e70e59979c6892f52dadf7bb4ba6f8b98b00b"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-08-area-stacked.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-08-area-stacked.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-08-area-stacked.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-08-area-stacked.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "350c25e427d945dee5fd98316eb6ebe307304b9d187d954a88c05852d664a60b"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-09-image-plates.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-09-image-plates.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-09-image-plates.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-09-image-plates.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "bbc8c0b8708d42465e57cb7c56b4d2ecfbaa63340a5a6dfefbcb51189cd1a995"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-10-network-matrix.png": {
+      "asset": "prl-figure-assets-chart-atlas-atlas-10-network-matrix.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-chart-atlas-atlas-10-network-matrix.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-10-network-matrix.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "cd384abe10aa86bd310c1288a42f33735cb555c267bddae1ecd262905a7a1de5"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/gallery/fig1-material-mechanism-rich.png": {
+      "asset": "prl-figure-assets-gallery-fig1-material-mechanism-rich.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-gallery-fig1-material-mechanism-rich.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/gallery/fig1-material-mechanism-rich.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2e0706fae3256e1de2388f8605f35b9b6ac23cfc397161a952f34cc5fa2f2192"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/gallery/fig2-spatial-imaging-rich.png": {
+      "asset": "prl-figure-assets-gallery-fig2-spatial-imaging-rich.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-gallery-fig2-spatial-imaging-rich.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/gallery/fig2-spatial-imaging-rich.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "90081b3f778b9ede2dba41c60b6abf0c28a239060c69428344539529cd7f3257"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/gallery/fig3-in-vivo-efficacy-rich.png": {
+      "asset": "prl-figure-assets-gallery-fig3-in-vivo-efficacy-rich.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-gallery-fig3-in-vivo-efficacy-rich.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/gallery/fig3-in-vivo-efficacy-rich.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "25d6fc50f5808104a7cb19f4795cea4229fbc6159fa7509f716a94f7c160a033"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/gallery/fig4-single-cell-systems-rich.png": {
+      "asset": "prl-figure-assets-gallery-fig4-single-cell-systems-rich.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-gallery-fig4-single-cell-systems-rich.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/gallery/fig4-single-cell-systems-rich.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "999edb06b942f988a51b11f947845e42e4c346b2f9e5d5a6425def9e43bb69d1"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/gallery/fig5-validation-perturbation-rich.png": {
+      "asset": "prl-figure-assets-gallery-fig5-validation-perturbation-rich.png",
+      "changes": "source bytes unchanged; companion metadata/reading guide added",
+      "dependencies": [
+        "prl-figure-assets-gallery-fig5-validation-perturbation-rich.png"
+      ],
+      "role": "material",
+      "source": "plugins/paper-project/skills/prl-figure/assets/gallery/fig5-validation-perturbation-rich.png",
+      "source_mode": "0o644",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "245ad31f97b2054628987444e44d6a007f352f65ae6254189f5ed8ba9b0301c6"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_motivation.png": {
+      "member": "Dispersion_motivation.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_motivation.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "04c2f6ab2bedf8e6a19449f0260ef36f8ab736a93dccf19458cdc80d4b593547"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation.png": {
+      "member": "Dispersion_observation.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "59846b700abcf89c2779abce27b5d667637f6429cf4a52ca1892c687359f2aa7"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation_distillation.png": {
+      "member": "Dispersion_observation_distillation.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation_distillation.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "134b0fcb07dbab1baa769854100fc9791b846f6f6c50591485564fc8492b6660"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_contrastive.png": {
+      "member": "ImmunoStruct_contrastive.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_contrastive.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "c2590ba1ecac5e1d0976df3be6e9fa4056dcdd78670201c6db461e3e4f18b0d0"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_CEDAR.png": {
+      "member": "ImmunoStruct_results_CEDAR.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_CEDAR.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "f1f564e0c7221f24f4bffe14cce5b5df6786c75f7dfcf1b6d2be7566820050ec"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_IEDB.png": {
+      "member": "ImmunoStruct_results_IEDB.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_IEDB.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2768b1a5ef0c501dc03c53c594a28e028df2cd57b51c4fd80c9a57906f6195c5"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_schematic.png": {
+      "member": "ImmunoStruct_schematic.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_schematic.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2d3ddf56ae63b34ead168cb95b484881f934e61204a8740c67d6dc1678bbaf7d"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/RNAGenScape_schematic.png": {
+      "member": "RNAGenScape_schematic.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/RNAGenScape_schematic.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "ef85b974a990b74c230dc1a80d3bb357f4f8a430d13c12c6120927c9fb797287"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/ablation.png": {
+      "member": "figures/ablation.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/ablation.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "3373085ababf07481a352fe542fd79a58701e0e052c5593ca56984008ddad027"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison.png": {
+      "member": "figures/comparison.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "49d4ebc7d1867918b9d0167d8e821d8ce7845459a9da55a6fefcef87eeb7024d"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_human.png": {
+      "member": "figures/comparison_human.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_human.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "131654637e894c12f441ad4a9cf5533999939971e3f051f81e46ba802f75d854"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_worm.png": {
+      "member": "figures/comparison_worm.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_worm.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "137841e62d5eaa48998a97246849b8ede08d2d165c8bb4ad3fd6a18d6b6c65e2"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_ablation.py": {
+      "member": "plot_ablation.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_ablation.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0d0959102afe26249199a60fb67d5c8bd282a6fdb9c7e024c51a9c42a6a58c7f"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison.py": {
+      "member": "plot_comparison.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4e888489587ca7d345893715cc8f34a9b92cc347ffe5b20291093df1c2f23bd6"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison_cross_species.py": {
+      "member": "plot_comparison_cross_species.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison_cross_species.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "9061cd3476a2923e557e34585803da8e0df31a01f7cb5dd0f468b83458eeae33"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/diffusion_swiss_roll.py": {
+      "member": "diffusion_swiss_roll.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/diffusion_swiss_roll.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2ecd52231b6f095d8471b94bcae58d6c844f14cc8494c6c1636887711cabe592"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/diffusion_swiss_roll.png": {
+      "member": "figures/diffusion_swiss_roll.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/diffusion_swiss_roll.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "9f02fa4603dae748e3745b95b0ed252f2ba386da6101dc1be6c4a2a886c78eb0"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.pdf": {
+      "member": "figures/fig2_comparison_GeneRegulatory.pdf",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.pdf",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "30b1efaf3293a240c6646f076a14f702bb3556fd10a1fb791c23deb90d3ff40e"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.png": {
+      "member": "figures/fig2_comparison_GeneRegulatory.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "96075eb70285f4f72869b99398c9a923336fbc3a5188883d9e8415e1cc027a46"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.pdf": {
+      "member": "figures/fig2_comparison_Trajectory.pdf",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.pdf",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "465050a8f8c8be85eb3e8d17c16eaef3df50acc41b2bd212d2b6176d97efc78c"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.png": {
+      "member": "figures/fig2_comparison_Trajectory.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "91b214f745a99f1f2b472ddae7661dfa2d9241791768767180219315b89047ec"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.pdf": {
+      "member": "figures/figX_comparison_Ablation.pdf",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.pdf",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d4c7b8013a24aa830a0f83b8cf5ffd917a932458e6a265f4b5f29e9a4389960a"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.png": {
+      "member": "figures/figX_comparison_Ablation.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4f7b7b4b01a1b498540850ddabc217fd964eb37142e99a6ee6b5c26cf12aba7f"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Ablation.py": {
+      "member": "plot_comparison_Ablation.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Ablation.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d5ab173adbf5be9486e8325f9904123fe7430c0c937e1eebd88dee38049cd787"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_GeneRegulatory.py": {
+      "member": "plot_comparison_GeneRegulatory.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_GeneRegulatory.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8659356aa5b92a7969dd8e46144c4c68fe97850cb58c2da6a5b011b7daf88129"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Trajectory.py": {
+      "member": "plot_comparison_Trajectory.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Trajectory.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "bc154c3e99fd4895ceefefeef81298055a8cd42e5795547e1fe1632edabe5b69"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/idea.png": {
+      "member": "figures/idea.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/idea.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e805fb0f7ccdf8aa3ae764e8156cf6b61b6d56ef7dded0fc7556566e316649a3"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/illustration.png": {
+      "member": "figures/illustration.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/illustration.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2528309a41ba6edab9c377a2304c144813c0e99565239a849c427ab00a14643b"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_idea.py": {
+      "member": "plot_idea.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_idea.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "c540a368c5a60b90fec950da8c5085d2ebfa47c367e3270fa3fb38176cf8134e"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_illustration.py": {
+      "member": "plot_illustration.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_illustration.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "7f9c451d336f718a2c4287130a45ec4597b9fad43746de314a018655c639ec98"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/figures/freq_prior.png": {
+      "member": "figures/freq_prior.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/figures/freq_prior.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0f8f77c4de67324cf7ddd7ee370a8ef39f10417b241142b9bacbc830677ff0fe"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/plot_freq_prior.py": {
+      "member": "plot_freq_prior.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/plot_freq_prior.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d9c5a53ff6c76e9545ea0d65292841765e849d1076afc6a92f2127041740d8bf"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_Cancer.png": {
+      "member": "figures/bars_ablation_Cancer.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_Cancer.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "46c9e05df9d7c941628791ac447c5d84a29d942896ce3a13d00432e9f5c720ef"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_IEDB.png": {
+      "member": "figures/bars_ablation_IEDB.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_IEDB.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "854fe931bde6ca6c50eda6b147907f00d8f10d74c3b40bad1714b903bf945f00"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_Cancer.png": {
+      "member": "figures/bars_comparison_Cancer.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_Cancer.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0c35bb8a1fb21d5e30e16be152fc92959af580d9e24f04ccc61444adba8c7aa2"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_IEDB.png": {
+      "member": "figures/bars_comparison_IEDB.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_IEDB.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "18a52f7a910fe9c9ff06015f5a1e63527458a86c847f573eb96ba254d4645ac1"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/plot_bars.py": {
+      "member": "plot_bars.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/plot_bars.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "1d028144e620d1cfac66ea5ab57004dfa286d80214480c76d046d9f346fda408"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/raw_data.py": {
+      "member": "raw_data.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/raw_data.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "837be4150b7419085caa84746734099ccc78e0f3fb4242e91b81ce1bde6009ca"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold.png": {
+      "member": "figures/manifold.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "83e55ca23d8aa2fa591a46d3fe4f9d6ac11e17cbc9657e2615d883ea6deb937c"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold_holes.png": {
+      "member": "figures/manifold_holes.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold_holes.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2ad2be6fa9c9165e800dba4d997850c9a426cbe9b441c78b76518335bcc3f948"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_optimization.png": {
+      "member": "figures/results_comparison_optimization.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_optimization.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4cf8539d0521b7268f0227b56cecddf2f70c1bb4bbcf9b5e3be886e95a54927a"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_speed.png": {
+      "member": "figures/results_comparison_speed.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_speed.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "cd1fec84f615a43dbe91cc94bfbb94fe07e086fdd5d8191fbff2ec990e38d4f5"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_sweep.png": {
+      "member": "figures/results_sweep.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_sweep.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4db30b32b65e6b7160ebe025993c2ffdaf6e240d836c253419e91649d3da8deb"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_comparison.py": {
+      "member": "plot_comparison.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_comparison.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b2b30a212d084ae5ba7b82aa1fd830cbfea82a4eef507edfa1757b1734b250e3"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_hole_manifold.py": {
+      "member": "plot_hole_manifold.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_hole_manifold.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "cc31a470f0364c19f094c1ef32ada4909fb53dab638f56a552fe55d44942ded1"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_manifold.py": {
+      "member": "plot_manifold.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_manifold.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "aa6461c85b1d03b30f7e12824821c1149f1a4beb56394a20304126a592cf8021"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_sweep.py": {
+      "member": "plot_sweep.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_sweep.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "123a14749450ef5895161b6823e7b8d217dbee181f39da954f5a8b2439be2961"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/ablation_curves.png": {
+      "member": "figures/ablation_curves.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/ablation_curves.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "302b8f53795653bf7ebe74ca508319c073325bdda1f106ca9eb3cd7c690da7c7"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_posttraining.png": {
+      "member": "figures/comparison_posttraining.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_posttraining.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "a6f2e75e7d8361754445d86ce04386b5764a46bf2cbc94e8df0c75ecf1bab142"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_radar.png": {
+      "member": "figures/comparison_radar.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_radar.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d6613715d9d4564fb0c7354430b227d43c9df04032e32b346601971381e5ba2d"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/concept.png": {
+      "member": "figures/concept.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/concept.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "3554b9af671886dfbbe985016440c5ba1633b4e8b08d50539d992982c5cc2bf5"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_ablation.py": {
+      "member": "plot_ablation.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_ablation.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b3c28343cfbb2f16e3e9c60735269d68098bcc7d16d5402f362354466fa272d7"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_comparison_radar.py": {
+      "member": "plot_comparison_radar.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_comparison_radar.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d30da4f6a14b33eb7e3350f6f9623caf58d178c099f961270a6e1c17aaaabbee"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_concept.py": {
+      "member": "plot_concept.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_concept.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b494343947cb33dd076924522a1a0ed910ded2f72b311525890f0e9e6f4a6030"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_posttraining.py": {
+      "member": "plot_posttraining.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_posttraining.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "bb1371ace0f1742eb99019c87e18ecc44588ff063141fed5775429e0e373dc1c"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/brute_force.png": {
+      "member": "figures/brute_force.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/brute_force.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "abb63055b0d49edbe9002e820294a622db1429d31b1d2446340036cf1db92607"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_category.png": {
+      "member": "figures/correctness_by_category.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_category.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "bc2cc547f15430bc9af2ebdfba0b8cf1c73702e8fbea35d8b2953cc960da117b"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_subcategory.png": {
+      "member": "figures/correctness_by_subcategory.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_subcategory.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b6639239da2fa9f2bec3eb096ec0db3942965ed38e57446de4b8a240a77c02c6"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/rewriting.png": {
+      "member": "figures/rewriting.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/rewriting.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0460f09210bc23c272602ecb8b3fcf3984f42fc055df3b0e4982eab50303607f"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/selfcorrection_math.png": {
+      "member": "figures/selfcorrection_math.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/selfcorrection_math.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "71133ed59cc16f8c36a4e8b2325575d185f36a8534c29579d2eff177544e9e53"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_brute_force.py": {
+      "member": "plot_brute_force.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_brute_force.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "46906a9de2e8a069a2d3022a78087b2933e2cd898a38800242d005ceec40057f"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_category.py": {
+      "member": "plot_correctness_by_category.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_category.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e84d87bf9cf8b7d8a184f558c02de91874215754075526aaa54586e68d931c1a"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_subcategory.py": {
+      "member": "plot_correctness_by_subcategory.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_subcategory.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "fc9c20eaf00c7106b4752ad9638a6593c639721a12bfd42a748a6d439366d4af"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_rewriting.py": {
+      "member": "plot_rewriting.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_rewriting.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "01939d1cc3807852ac4751ec143d5472193f1511381eae03bf0c01b33a367501"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_selfcorrection_math.py": {
+      "member": "plot_selfcorrection_math.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_selfcorrection_math.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "7656335018d67ecaaae362e63669f22c709e51644681dc801f298356fb7fef7c"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/composition_heatmap.png": {
+      "member": "figures/composition_heatmap.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/composition_heatmap.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "38a9c4e8fd691cbd7dcb4f5b5abb69398b4974d32cad19a4a33819db1cb34f3a"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/trend_by_month.png": {
+      "member": "figures/trend_by_month.png",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/trend_by_month.png",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "66fe0f27f44697547b6cb219ff90696f54a6fef48984c9578ace258e0ebce4d4"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_composition.py": {
+      "member": "plot_composition.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_composition.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8fb5469cc22f13a68a71ab462abd876856b30c93d1f616fe1bd3569da5aee427"
+    },
+    "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_trend.py": {
+      "member": "plot_trend.py",
+      "mode": "0o644",
+      "source": "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_trend.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0a66624628f6e1da4f2da697e86ac79d46576d4bd552f5d585b2ceff05204811"
+    },
+    "plugins/paper-project/skills/prl-figure/references/asset-adaptation.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            71
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/asset-adaptation.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "fa8064e52b12a72f040776b551225d073f6ce455abda97749d6af36b5952092b"
+    },
+    "plugins/paper-project/skills/prl-figure/references/backend-selection.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Quick decision table",
+          "lines": [
+            21,
+            33
+          ]
+        },
+        {
+          "heading": "## Default stacks",
+          "lines": [
+            59,
+            80
+          ]
+        },
+        {
+          "heading": "## Recommendation language",
+          "lines": [
+            93,
+            107
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/backend-selection.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "a5cf3e36799ef2ecf1e045ca163fdd42fe24d591a74ee3d49086037000b80482"
+    },
+    "plugins/paper-project/skills/prl-figure/references/chart-types.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            335
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/chart-types.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0cc8196bf9b24fc9cd0d0c59e7736285d77fb0a9f17d2b5272c1214934194bdd"
+    },
+    "plugins/paper-project/skills/prl-figure/references/common-patterns.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            350
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/common-patterns.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "c8f5cd326038c784c63dc7f96c59f07d3559de69d50225ecbb46d76e03baf416"
+    },
+    "plugins/paper-project/skills/prl-figure/references/demos.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Pattern routing",
+          "lines": [
+            36,
+            54
+          ]
+        },
+        {
+          "heading": "## External source",
+          "lines": [
+            67,
+            70
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/demos.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "78facc895f05ec52ca32f940262959f1d980c8cbe3fc6436ccef798f57aae706"
+    },
+    "plugins/paper-project/skills/prl-figure/references/design-theory.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            436
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/design-theory.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0a7b3a8a964635fa1c7a59d82640e0adb31a6e9845beae77bc6e87503f8597c1"
+    },
+    "plugins/paper-project/skills/prl-figure/references/figure-contract.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [
+        "prl-figure-static-core-prl-evidence-logic.md"
+      ],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Core conclusion rules",
+          "lines": [
+            39,
+            50
+          ]
+        },
+        {
+          "heading": "## Archetype selection",
+          "lines": [
+            51,
+            59
+          ]
+        },
+        {
+          "heading": "## Panel logic",
+          "lines": [
+            60,
+            75
+          ]
+        },
+        {
+          "heading": "## Aesthetic integration",
+          "lines": [
+            76,
+            85
+          ]
+        },
+        {
+          "heading": "## Reviewer-risk prompts",
+          "lines": [
+            86,
+            95
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/figure-contract.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "11a0c78adb5902c13bb42004275067111e4efdb65ef0801104ad6c851f1ec985"
+    },
+    "plugins/paper-project/skills/prl-figure/references/figure-legend-conventions.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            71
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/figure-legend-conventions.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e9591ac3b21dfc26c75f9ab8ca2950e5c1e222e807b3645df7039c12e40c33c4"
+    },
+    "plugins/paper-project/skills/prl-figure/references/nature-2026-observations.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            112
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/nature-2026-observations.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e4f7800316740297ae3573b2f1830a2d150e3e306546144f6c0547806431c307"
+    },
+    "plugins/paper-project/skills/prl-figure/references/openrouter-image-generation.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Prompt contract",
+          "lines": [
+            25,
+            44
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/openrouter-image-generation.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4ff42a79952ee418cdd17a4f6e79a2d64e9fa9f29b5b7ffda40a4e249f2b6b26"
+    },
+    "plugins/paper-project/skills/prl-figure/references/qa-contract.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Current official references to verify",
+          "lines": [
+            8,
+            17
+          ]
+        },
+        {
+          "heading": "## Pre-submission checklist",
+          "lines": [
+            18,
+            44
+          ]
+        },
+        {
+          "heading": "## Statistics legend minimum",
+          "lines": [
+            45,
+            70
+          ]
+        },
+        {
+          "heading": "## Image-integrity minimum",
+          "lines": [
+            71,
+            90
+          ]
+        },
+        {
+          "heading": "## Export checks",
+          "lines": [
+            111,
+            145
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/qa-contract.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "39e94ae87fc9707183f10653f41785dc01506f49f89bf54e7fc190a57ddec404"
+    },
+    "plugins/paper-project/skills/prl-figure/references/r-template-index.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Generic search strategy",
+          "lines": [
+            20,
+            31
+          ]
+        },
+        {
+          "heading": "## Chart-family map",
+          "lines": [
+            32,
+            51
+          ]
+        },
+        {
+          "heading": "## Adaptation checklist",
+          "lines": [
+            52,
+            66
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/r-template-index.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0ebbbd4171896b61639d7969a010401d0aa257bafb99783026a1ba32c91ce19e"
+    },
+    "plugins/paper-project/skills/prl-figure/references/r-workflow.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Required packages by task",
+          "lines": [
+            20,
+            30
+          ]
+        },
+        {
+          "heading": "## Contract scaffold",
+          "lines": [
+            31,
+            81
+          ]
+        },
+        {
+          "heading": "## Panel labels in R",
+          "lines": [
+            82,
+            94
+          ]
+        },
+        {
+          "heading": "## Patchwork layout patterns",
+          "lines": [
+            95,
+            132
+          ]
+        },
+        {
+          "heading": "## ComplexHeatmap export",
+          "lines": [
+            133,
+            150
+          ]
+        },
+        {
+          "heading": "## Template reuse rule",
+          "lines": [
+            151,
+            161
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/r-workflow.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "67ca5126e54b22373a6646c7f7c23c892ef237174092a2b5c94edbd9b25ead5e"
+    },
+    "plugins/paper-project/skills/prl-figure/references/tutorials.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [
+        "prl-figure-references-common-patterns.md",
+        "prl-figure-references-demos.md"
+      ],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            251
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/references/tutorials.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "920ba75294c09ac5a7c7df9ac1807060737b8331149d105b3d0f0da041e50445"
+    },
+    "plugins/paper-project/skills/prl-figure/static/core/prl-evidence-logic.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            63
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/static/core/prl-evidence-logic.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "befefaa1c6144f00ec240e9ba179fbd1b36a6af79d455fa5fc6a9f4081944cb6"
+    },
+    "plugins/paper-project/skills/prl-figure/static/fragments/backend/python.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Python quick-start",
+          "lines": [
+            5,
+            30
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/static/fragments/backend/python.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "62095dac36e328aae6850bd801abfc5dc44573fb112d04996372b90d15be9a6b"
+    },
+    "plugins/paper-project/skills/prl-figure/static/fragments/backend/r.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## R quick-start",
+          "lines": [
+            5,
+            38
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/prl-figure/static/fragments/backend/r.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b2098096b77e69028d0840e71daa9e1b7f03caa425e5dcc0f914570c4d495285"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/latex-layout.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            198
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/latex-layout.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "336d9cc36d340c0e1eb892e6c82cb36e4c8e3fffc7ffeb24eb5a969bb7b99e71"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/nat-comms-2025-diction.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            73
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/nat-comms-2025-diction.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "eda03a75aa51e735d0343346543f6043544bc626c8520ce137783b4c81625598"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/phrasebank-playbook.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            162
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/phrasebank-playbook.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "03b1640264ef18ac95e362d73f9ca9dd60042c85d2ef17a2660ace34ffc525f9"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/published-article-patterns.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            114
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/published-article-patterns.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "05112a23691d94748fc1f8539d7f63c8dabd3a2c484f3f93947b6f974b819ba2"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/section-moves.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            240
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/section-moves.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "77c259d570ec130889a6ea03b84e454955bbf890db1a0cafec14c2962dd33365"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/style-guardrails.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            94
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/style-guardrails.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "f909c7adfc46b96c1b8a80fb8da86bee5786d2eda13062ba4dc3dbeb38bbc509"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/writing-strategy.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            148
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/writing-strategy.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "03a5eee892df1083ad94b5b0aa9be6f96f43592c0e4dead3935318f06d379dd1"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/core/failure-modes.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [
+        "write-terminology-ledger.md"
+      ],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            26
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/core/failure-modes.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "79104fa6a797afb4d5bcd1d3ed4e9060eca407536cfd77f8d0fd61262d5ea66a"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/core/prl-argument-logic.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            45
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/core/prl-argument-logic.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "902ce68a9ce343542b38d11199ef86e150ccc8fd1d0784bd9083939642a35e90"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/core/stance.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [
+        "write-reader-question-sequence.md"
+      ],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## Reader workflow",
+          "lines": [
+            12,
+            15
+          ]
+        },
+        {
+          "heading": "## Protect the core argument",
+          "lines": [
+            16,
+            26
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/core/stance.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "6c9285ce373b2e3b8d13ebce899d2812a7436cd6690c261932bd4846095d83e5"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/generic.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            15
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/generic.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "6b410da672014d5140c8e251c2c2ad4aa3e90cdfe5be7c6d1e3bb76b17822b2e"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/nat-comms.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            38
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/nat-comms.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "fd0035d15a99c844e46ac0bfdea0e02fff21cf6f8b339766b684c6d0cdbdf5a3"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/nature.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            19
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/nature.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "f7961aeaff118a518806e839470e78dc378defc180278a870f3b5cea95908b21"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/prl.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            24
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/prl.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2975accf35a95e4354cf33b647a3fd2d199148b635a411e68f4ee1d379184b8f"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/language/en.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            19
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/language/en.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "296620f652317599c1bd66e572993087f7abad57b6e8133904f994462db128e4"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/language/zh-to-en.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [
+        "prl-polishing-static-fragments-language-en.md"
+      ],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            19
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/language/zh-to-en.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "ec618943ea631e168cc5d2dd7d9ddb98cb75347c524122ceddf2ff0b36cf35f1"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/algorithmic.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            18
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/algorithmic.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "fa915d8eb8e1e84ee991d5cedc8027978eb5e4a8246f9e8649e2267016f1ea35"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/hypothesis.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            17
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/hypothesis.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2927fdefd79958ac8280a0a1d870d066136bfdfe277372f2389928c3ba8f332c"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/methods.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            35
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/methods.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "3b00b801a733694772c78db1f8d2df19f12ab49b7cd395183d1b1075a0a4ea2e"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/research.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            37
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/research.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0b68d70207e1e88b609225991eea6be454ead543b5941031eb40830007156fb5"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/review.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            17
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/review.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "639c478596ba59434f94a7436021ae0ef208c4118a491be1a7779960f984acc6"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/abstract.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            22
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/abstract.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "886590c770a2bcb6075a837afaa76efa40d5ed21159a9bd2da7e0c3a5643ee18"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/conclusion.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            17
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/conclusion.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d8224ccef126a63496fb8ceb0e0ce26943651fe3aeaee7e2780fc903c559ee84"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/discussion.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            33
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/discussion.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "aaf7fee6253232025b6e5969ce8a6d2b859b44c28825b7aab80a97650357dbc4"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/intro.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            22
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/intro.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "55b8df66aa2b723ce88e32c01eb11b7f9f2a3ecd5ad11c27666162b4c3ea53ae"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/methods.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            26
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/methods.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "5bc11e0a67f855ef26fc53d7857f380f1592723ad0e2fa5b565bf5b6072dbca3"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/results.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            30
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/results.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8197c88b5c1d26bc394d85d7f1c73916618c1c487c2bce8c3c590089dada2c50"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/title.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            17
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/title.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "699e514c4e88ce05d7577d358b76d31dfe337a25e2a8169e99d778c7e7636911"
+    },
+    "plugins/skill-incubator/skills/scholar-evaluation/references/evaluation_framework.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "calculate_scores 的维度键、合法数值范围、输入/输出字段留插件；可调整解释与权重的方法进入项目。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            663
+          ]
+        }
+      ],
+      "source": "plugins/skill-incubator/skills/scholar-evaluation/references/evaluation_framework.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0f771d994c048869a0b9fd33354d1e5fafa29e18108986137ec946ad37fea906"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-attribute-intellectual-debt.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-attribute-intellectual-debt.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "99285ba5e74ce603e1a2f68ecf30be4a6209d8db198d3a5d48b987d70aef8115"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-ballistic-performance-as-upper-bound.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-ballistic-performance-as-upper-bound.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2a6378c6ec3fe36e5b2ef02dbbb16b16fde54a4ff20b846da5f45e1d12731011"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-citation-scope.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-citation-scope.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "90bd6c4a9b4a93531c84102f01c6ef15b44e9de68cf7243d68fd147fead81531"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-cite-primary-source.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-cite-primary-source.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "bf5b7000d41420cff099f362307079da75a6377fccc97e9350b2dc1b4b25dc25"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-conditional-technical-terms.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-conditional-technical-terms.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "41707176293deffa1cbaef4cbc98bc4ef27757e479414d3bb10214fb5d746477"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-controls-matched-to-claim.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-controls-matched-to-claim.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "af23447933b406ca024bde0b0ab2e6ecc4fb192940f4237ec42f11b425c4c6d6"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-feasibility-gate-before-performance.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-feasibility-gate-before-performance.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "c8767aceea01fd1e5993291ab52b03e954ffe23b8f582325b3ae05f3bd00ab2f"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-figure-question-trend-mechanism-consequence.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-figure-question-trend-mechanism-consequence.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "84fa6b88a605a521d99fc04fe5dcf9a2fb4ee781b25bd0c7769b7039402935ba"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-innovation-claim-observable-scope.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-innovation-claim-observable-scope.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "5df1ba30b1c99542bb95a864dd329c540e7f143f76c263a0015f13542f070146"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-mechanism-by-observable-triangulation.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-mechanism-by-observable-triangulation.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0c78a3555225928f76cb92489cce90a853d834c17ad4dd005dd784ee2700bc28"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-ml-potential-accuracy-domain.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-ml-potential-accuracy-domain.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "fccdc7b0b2e368b9c9e8b7a4832923f79e5a8b37137e81b9c0dede2d16dda1b9"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-outlook-from-declared-model-boundaries.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-outlook-from-declared-model-boundaries.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "30043bcb83cf267b78f245f5cde996cd162539c62fb430d291e3c2975a5f4415"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-paper-type-taxonomy.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-paper-type-taxonomy.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "46b1942854422d19c04c00afec74693f1a374d98b510a5721b347a7319982d0d"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-parameter-observable-mechanism-consequence-chain.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-parameter-observable-mechanism-consequence-chain.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "93afbfc4e5c7bee1690b8e7d6b94fa5e5398c13465f51f41e849829af22e4940"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-claim-evidence-consequence-sequence.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-claim-evidence-consequence-sequence.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b0339eb97559a2d30053253a6d42a28334ca39c39634cb71f9b6bbf7526ec415"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-computational-sensitivity-as-result.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-computational-sensitivity-as-result.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "87a1bcdf62a5e52c43df50cb6f5eb5f535c01997dfb96995b4afd23c9d2d1307"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-computational-sensitivity-as-result.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-computational-sensitivity-as-result.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4ae4c9f870fb8be6b913cd1a7d5ac3d0ec72384711651123d1e191d69c432d57"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-effective-model-assumption-boundary.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-effective-model-assumption-boundary.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "39f32aea5708552b4720d83a027373a8c38a4574ef30eddcfd248d677651b9b3"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-figure-prerequisite-signature-consequence.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-figure-prerequisite-signature-consequence.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "13e7d88403c6c397ae37eebf4c0dc09d9222ccbaa9d6991b335b770fa0537118"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-figure-prerequisite-signature-consequence.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-figure-prerequisite-signature-consequence.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "74d92dc7f1d30c18003f7760bd69f12c2bcd6da48e89c7e122083e6014e556c1"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-main-text-supplement-evidence-allocation.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-main-text-supplement-evidence-allocation.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "a2cf5725a864fa372c63117d02e1cdd312595c8fb25fe6c4a2dcb3191027b1bf"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-main-text-supplement-evidence-allocation.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-main-text-supplement-evidence-allocation.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "92638e3c2af7b8234b21cb8148456c775abde42f2bfd67a59074011d25f374b3"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-mechanism-control-comparator.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-mechanism-control-comparator.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "9c34749e53619c7752ba24fa3cee206b886db7321825672168761082f67679e9"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-mechanism-control-comparator.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-mechanism-control-comparator.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "054182c84869d53ac01d12d91502a75d8d315f57cf297d12a356994a57229016"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-model-to-validation-pairing.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-model-to-validation-pairing.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "12e90d6407c28924a1163a4346712ebfa20b9317fee670f5100878834d48f8dd"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-model-to-validation-pairing.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-model-to-validation-pairing.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "aef55e0a151120d64906bd259848c249ef1e60e3f58da71d18bcbbcfa1aa8a68"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-prediction-condition-observable-bridge.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-prediction-condition-observable-bridge.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "08bc30ca1bc0a8eeb6c846276152623a322e9cdbc2ccd91f5b1d1f84429ab93c"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-prediction-condition-observable-bridge.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-prediction-condition-observable-bridge.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8cb2ad3a6d4dc3a753a806dbd6aed08d2a7661713352448f92bf9765a299a78e"
+    },
+    "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-quantitative-claim-with-criterion.md": {
+      "source": "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-quantitative-claim-with-criterion.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "7b47bc0450f817762d5ebb25484ef3d027c4e78873a8044d9dc9b509ebf9b2be"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-quantitative-claim-with-criterion.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-quantitative-claim-with-criterion.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "851f2b093c94736825750a6598d496854f7926feda57d50f1f5b3826145fe6e2"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-reader-question-sequence.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-reader-question-sequence.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "be0f4028a17c33c6a6cfda257bb668f62d6642d6630356a8d8839b2d6dba85b0"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-separate-result-mechanism-and-application.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-separate-result-mechanism-and-application.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "ae033a6c68863d52c0121c2723867434bdb16416ada3494d1d8a1272a54791a4"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-staged-screening-funnel.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-staged-screening-funnel.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "32b335c4bc6f742f6361d867ce8e217b84516e10f07dffb37cceb2c9939cf50b"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-static-prerequisite-before-dynamics.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-static-prerequisite-before-dynamics.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "ffd1ed2aaa154d1cff4a37ee2ed85f06449a8eaebbe9d7d9ddc1b243f95fda11"
+    },
+    "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-terminology-ledger.md": {
+      "source": "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-terminology-ledger.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "fb77302d6ceb4c1ecbd3a7dae7ef2119aceecaebf9cc1f9b649db2cca9705f89"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-theoretical-feasibility-not-realization.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-theoretical-feasibility-not-realization.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "6959038bcebefb0e59b7095c4d2e7b2837234de2917b7b8ccdee128e74a16f58"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-chapter-correspondence.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-chapter-correspondence.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "6ff61483941898f78607a03db87924db80bfe29900af1b02e3afd589207ee28b"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-contribution-tuple.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-contribution-tuple.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "7ba1db5db877e676cf80416cc34b65bf6a65eede281993ff386acf6f906de289"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-problem-method-contribution-sequence.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-problem-method-contribution-sequence.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "0c7e84f9ef265fab001272beb276a385126028416aa01aa2461d517a3cd132ca"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-closing-bridge.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-closing-bridge.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "9a51617a6452b8be43fb78c11bf17a7d8dd0b6ede280815c1aa10802e7590402"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-inheritance-and-increment.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-inheritance-and-increment.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "04114dce107eadc5a168230f72d4f100ba8c1eaa329bcff11216954283b60319"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-opening-contract.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-opening-contract.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "179619a710cb9e3ae4059dc2d8ab02d38714d377718158c6d28802bb7e1299c7"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-summary-result-mechanism-boundary.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-summary-result-mechanism-boundary.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "1a5884505e85e7e05b03c7670780ee4bdf0f6adac329840d02f4f8928dd48609"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-conclusion-by-question-not-chronology.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-conclusion-by-question-not-chronology.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e1f131561ace6ccea5f5c11014d26effd51fedae04cce6cee7ab030d57d50c3e"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-cross-chapter-comparability-ledger.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-cross-chapter-comparability-ledger.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "800dbc2dd6c9ecebfe44caa9a0d8d8db9aeb646d01b1ecfab0eac72fbe68f86d"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-final-research-chapter-integrative-upgrade.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-final-research-chapter-integrative-upgrade.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2b9ba77bd01a08ab38b2ae052c42292776cdfc9ba68b287e29d08f7322a1e957"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-gap-as-unanswered-observable.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-gap-as-unanswered-observable.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "62a643c87f7c5468450df0ec207d9192337dbe3b0ee58ab993379bc7bdba62c6"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-gap-chapter-innovation-map.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-gap-chapter-innovation-map.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d6c553912834b17cf62014c1200bf5ea663b4e71d68cb58efde9f5a921263173"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-global-local-method-split.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-global-local-method-split.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "149125a899f66fb750bb5cc1ef821c3ddceeed99f66bbb3f4b31754cf62cd6e2"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-introduction-funnel.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-introduction-funnel.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8b9adc421e12a2798fa2396bcc9343b5756b27a8b55185e2e505adc429e70a0f"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-method-escalation-from-scale-gap.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-method-escalation-from-scale-gap.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "277e09a3f60a73168ecb24b685f566b8268baa53f7908c8bab36501e93977b3b"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-operational-research-question.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-operational-research-question.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "ff5912a99e548cb400db917e1535b6dfc4197f8064461c2056bc8c5e533f6482"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-roadmap-state-chapter-role.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-roadmap-state-chapter-role.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "03de914c4adb920618aafdf2b86c228d2d486561acd65c8e26132e24add82115"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-shared-evidence-spine.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-shared-evidence-spine.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "dff8a592d88573d37bac265fdf2a9f7241c638dad5a3b1ab27f2e77fa2ffe8d7"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-task-local-reproducibility-contract.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-task-local-reproducibility-contract.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "1fef3e74ba5876c13c04fd8ea50f1413f3bd9346704a2a834e43148d610af4d9"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-thematic-literature-synthesis.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-thematic-literature-synthesis.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "3aea15ada52452f2c2c47ac871b45e955d7ca451a46f4a10eb9d81176a268c1d"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-tradeoff-before-optimum.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-tradeoff-before-optimum.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "6b1f2570ddfefdf4eb1295d023b0df097f875427c230d1ac1af67dbdc8a7b477"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-universality-only-after-domain-test.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-universality-only-after-domain-test.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "55f57c43b34064f0cbaf092d090b49bd831e23520527eb9d0863b7fd8bcb5830"
+    },
+    "plugins/paper-project/skills/big-paper-helper/references/atoms/write-validate-method-on-target-observables.md": {
+      "source": "plugins/paper-project/skills/big-paper-helper/references/atoms/write-validate-method-on-target-observables.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4b809d5c2531942508e785a755f0c65fc29f7a7fbe0a14b7993c7bb4c68760e2"
+    }
+  },
+  "distribution_to_origins": {
+    "writing-materials/citation-support-method.md": [
+      "plugins/paper-project/skills/citation-validator/static/core/support-grading.md"
+    ],
+    "writing-materials/citation-validator-references-judgment-guidelines.md": [
+      "plugins/paper-project/skills/citation-validator/references/judgment-guidelines.md"
+    ],
+    "writing-materials/journal-physical-review-data-availability.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-physical-review-data-availability.md"
+    ],
+    "writing-materials/journal-physical-review-figure-preparation.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/journal-physical-review-figure-preparation.md"
+    ],
+    "writing-materials/journal-physical-review-reference-obligations.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-physical-review-reference-obligations.md"
+    ],
+    "writing-materials/journal-physical-review-supplemental-material.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/journal-physical-review-supplemental-material.md"
+    ],
+    "writing-materials/journal-prl-abstract.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-abstract.md"
+    ],
+    "writing-materials/journal-prl-letter-length.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-letter-length.md"
+    ],
+    "writing-materials/journal-prl-run-in-headings.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-run-in-headings.md"
+    ],
+    "writing-materials/journal-prl-title-style.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/journal-prl-title-style.md"
+    ],
+    "writing-materials/literature-note-template.md": [
+      "plugins/paper-project/skills/get-notes/references/研究笔记模板.md"
+    ],
+    "writing-materials/literature-review-assets-review_template.md": [
+      "plugins/paper-project/skills/literature-review/assets/review_template.md"
+    ],
+    "writing-materials/literature-review-references-citation_styles.md": [
+      "plugins/paper-project/skills/literature-review/references/citation_styles.md"
+    ],
+    "writing-materials/meta-ai-writing-boundaries.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/meta-ai-writing-boundaries.md"
+    ],
+    "writing-materials/nature-response-references-chinese-author-alignment.md": [
+      "plugins/skill-incubator/skills/nature-response/references/chinese-author-alignment.md"
+    ],
+    "writing-materials/nature-response-references-comment-taxonomy.md": [
+      "plugins/skill-incubator/skills/nature-response/references/comment-taxonomy.md"
+    ],
+    "writing-materials/nature-response-references-difficult-cases.md": [
+      "plugins/skill-incubator/skills/nature-response/references/difficult-cases.md"
+    ],
+    "writing-materials/nature-response-references-response-structure.md": [
+      "plugins/skill-incubator/skills/nature-response/references/response-structure.md"
+    ],
+    "writing-materials/nature-response-references-source-basis.md": [
+      "plugins/skill-incubator/skills/nature-response/references/source-basis.md"
+    ],
+    "writing-materials/nature-response-references-tone-and-stance.md": [
+      "plugins/skill-incubator/skills/nature-response/references/tone-and-stance.md"
+    ],
+    "writing-materials/nature-response-templates-cover-letter.tex": [
+      "plugins/skill-incubator/skills/nature-response/templates/cover-letter.tex"
+    ],
+    "writing-materials/nature-response-templates-response-to-reviewers.tex": [
+      "plugins/skill-incubator/skills/nature-response/templates/response-to-reviewers.tex"
+    ],
+    "writing-materials/nature-response-templates-revised-manuscript-redline.tex": [
+      "plugins/skill-incubator/skills/nature-response/templates/revised-manuscript-redline.tex"
+    ],
+    "writing-materials/pr-intro-references-writing-source-boundaries.md": [
+      "plugins/paper-project/skills/pr-intro/references/writing/source-boundaries.md"
+    ],
+    "writing-materials/pr-introduction-logic.md": [
+      "plugins/paper-project/skills/pr-intro/references/writing/pr-introduction-logic.md"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-01-bar-charts.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-01-bar-charts.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-01-bar-charts.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-01-bar-charts.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-02-line-trends.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-02-line-trends.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-02-line-trends.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-02-line-trends.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-03-heatmaps.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-03-heatmaps.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-03-heatmaps.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-03-heatmaps.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-04-scatter-bubble.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-04-scatter-bubble.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-04-scatter-bubble.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-04-scatter-bubble.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-05-radar-polar.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-05-radar-polar.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-05-radar-polar.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-05-radar-polar.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-06-distributions.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-06-distributions.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-06-distributions.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-06-distributions.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-07-forest-interval.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-07-forest-interval.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-07-forest-interval.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-07-forest-interval.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-08-area-stacked.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-08-area-stacked.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-08-area-stacked.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-08-area-stacked.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-09-image-plates.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-09-image-plates.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-09-image-plates.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-09-image-plates.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-10-network-matrix.png": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-10-network-matrix.png"
+    ],
+    "writing-materials/prl-figure-assets-chart-atlas-atlas-10-network-matrix.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/chart-atlas/atlas-10-network-matrix.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig1-material-mechanism-rich.png": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig1-material-mechanism-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig1-material-mechanism-rich.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig1-material-mechanism-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig2-spatial-imaging-rich.png": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig2-spatial-imaging-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig2-spatial-imaging-rich.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig2-spatial-imaging-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig3-in-vivo-efficacy-rich.png": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig3-in-vivo-efficacy-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig3-in-vivo-efficacy-rich.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig3-in-vivo-efficacy-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig4-single-cell-systems-rich.png": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig4-single-cell-systems-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig4-single-cell-systems-rich.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig4-single-cell-systems-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig5-validation-perturbation-rich.png": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig5-validation-perturbation-rich.png"
+    ],
+    "writing-materials/prl-figure-assets-gallery-fig5-validation-perturbation-rich.png.md": [
+      "plugins/paper-project/skills/prl-figure/assets/gallery/fig5-validation-perturbation-rich.png"
+    ],
+    "writing-materials/prl-figure-example-assets.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_motivation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation_distillation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_contrastive.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_CEDAR.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_IEDB.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_schematic.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/RNAGenScape_schematic.png"
+    ],
+    "writing-materials/prl-figure-example-assets.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_motivation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/Dispersion_observation_distillation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_contrastive.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_CEDAR.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_results_IEDB.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/ImmunoStruct_schematic.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/assets/RNAGenScape_schematic.png"
+    ],
+    "writing-materials/prl-figure-example-figure_CellSpliceNet.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/ablation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_human.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_worm.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_ablation.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison_cross_species.py"
+    ],
+    "writing-materials/prl-figure-example-figure_CellSpliceNet.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/ablation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_human.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_worm.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_ablation.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison_cross_species.py"
+    ],
+    "writing-materials/prl-figure-example-figure_Cflows.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/diffusion_swiss_roll.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/diffusion_swiss_roll.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.pdf",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.pdf",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.pdf",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Ablation.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_GeneRegulatory.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Trajectory.py"
+    ],
+    "writing-materials/prl-figure-example-figure_Cflows.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/diffusion_swiss_roll.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/diffusion_swiss_roll.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.pdf",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.pdf",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.pdf",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Ablation.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_GeneRegulatory.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Cflows/plot_comparison_Trajectory.py"
+    ],
+    "writing-materials/prl-figure-example-figure_Dispersion.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/idea.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/illustration.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_idea.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_illustration.py"
+    ],
+    "writing-materials/prl-figure-example-figure_Dispersion.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/idea.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/figures/illustration.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_idea.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_Dispersion/plot_illustration.py"
+    ],
+    "writing-materials/prl-figure-example-figure_FPGM.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/figures/freq_prior.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/plot_freq_prior.py"
+    ],
+    "writing-materials/prl-figure-example-figure_FPGM.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/figures/freq_prior.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_FPGM/plot_freq_prior.py"
+    ],
+    "writing-materials/prl-figure-example-figure_ImmunoStruct.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_Cancer.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_IEDB.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_Cancer.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_IEDB.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/plot_bars.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/raw_data.py"
+    ],
+    "writing-materials/prl-figure-example-figure_ImmunoStruct.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_Cancer.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_IEDB.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_Cancer.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_IEDB.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/plot_bars.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ImmunoStruct/raw_data.py"
+    ],
+    "writing-materials/prl-figure-example-figure_RNAGenScape.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold_holes.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_optimization.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_speed.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_sweep.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_comparison.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_hole_manifold.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_manifold.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_sweep.py"
+    ],
+    "writing-materials/prl-figure-example-figure_RNAGenScape.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold_holes.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_optimization.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_speed.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/figures/results_sweep.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_comparison.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_hole_manifold.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_manifold.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_RNAGenScape/plot_sweep.py"
+    ],
+    "writing-materials/prl-figure-example-figure_VIGIL.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/ablation_curves.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_posttraining.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_radar.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/concept.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_ablation.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_comparison_radar.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_concept.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_posttraining.py"
+    ],
+    "writing-materials/prl-figure-example-figure_VIGIL.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/ablation_curves.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_posttraining.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/comparison_radar.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/figures/concept.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_ablation.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_comparison_radar.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_concept.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_VIGIL/plot_posttraining.py"
+    ],
+    "writing-materials/prl-figure-example-figure_brainteaser.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/brute_force.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_category.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_subcategory.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/rewriting.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/selfcorrection_math.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_brute_force.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_category.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_subcategory.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_rewriting.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_selfcorrection_math.py"
+    ],
+    "writing-materials/prl-figure-example-figure_brainteaser.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/brute_force.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_category.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_subcategory.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/rewriting.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/figures/selfcorrection_math.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_brute_force.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_category.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_subcategory.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_rewriting.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_brainteaser/plot_selfcorrection_math.py"
+    ],
+    "writing-materials/prl-figure-example-figure_ophthal_review.md": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/composition_heatmap.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/trend_by_month.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_composition.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_trend.py"
+    ],
+    "writing-materials/prl-figure-example-figure_ophthal_review.zip": [
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/composition_heatmap.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/figures/trend_by_month.png",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_composition.py",
+      "plugins/paper-project/skills/prl-figure/assets/figures4papers/figure_ophthal_review/plot_trend.py"
+    ],
+    "writing-materials/prl-figure-references-asset-adaptation.md": [
+      "plugins/paper-project/skills/prl-figure/references/asset-adaptation.md"
+    ],
+    "writing-materials/prl-figure-references-backend-selection.md": [
+      "plugins/paper-project/skills/prl-figure/references/backend-selection.md"
+    ],
+    "writing-materials/prl-figure-references-chart-types.md": [
+      "plugins/paper-project/skills/prl-figure/references/chart-types.md"
+    ],
+    "writing-materials/prl-figure-references-common-patterns.md": [
+      "plugins/paper-project/skills/prl-figure/references/common-patterns.md"
+    ],
+    "writing-materials/prl-figure-references-demos.md": [
+      "plugins/paper-project/skills/prl-figure/references/demos.md"
+    ],
+    "writing-materials/prl-figure-references-design-theory.md": [
+      "plugins/paper-project/skills/prl-figure/references/design-theory.md"
+    ],
+    "writing-materials/prl-figure-references-figure-contract.md": [
+      "plugins/paper-project/skills/prl-figure/references/figure-contract.md"
+    ],
+    "writing-materials/prl-figure-references-figure-legend-conventions.md": [
+      "plugins/paper-project/skills/prl-figure/references/figure-legend-conventions.md"
+    ],
+    "writing-materials/prl-figure-references-nature-2026-observations.md": [
+      "plugins/paper-project/skills/prl-figure/references/nature-2026-observations.md"
+    ],
+    "writing-materials/prl-figure-references-openrouter-image-generation.md": [
+      "plugins/paper-project/skills/prl-figure/references/openrouter-image-generation.md"
+    ],
+    "writing-materials/prl-figure-references-qa-contract.md": [
+      "plugins/paper-project/skills/prl-figure/references/qa-contract.md"
+    ],
+    "writing-materials/prl-figure-references-r-template-index.md": [
+      "plugins/paper-project/skills/prl-figure/references/r-template-index.md"
+    ],
+    "writing-materials/prl-figure-references-r-workflow.md": [
+      "plugins/paper-project/skills/prl-figure/references/r-workflow.md"
+    ],
+    "writing-materials/prl-figure-references-tutorials.md": [
+      "plugins/paper-project/skills/prl-figure/references/tutorials.md"
+    ],
+    "writing-materials/prl-figure-static-core-prl-evidence-logic.md": [
+      "plugins/paper-project/skills/prl-figure/static/core/prl-evidence-logic.md"
+    ],
+    "writing-materials/prl-figure-static-fragments-backend-python.md": [
+      "plugins/paper-project/skills/prl-figure/static/fragments/backend/python.md"
+    ],
+    "writing-materials/prl-figure-static-fragments-backend-r.md": [
+      "plugins/paper-project/skills/prl-figure/static/fragments/backend/r.md"
+    ],
+    "writing-materials/prl-polishing-references-latex-layout.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/latex-layout.md"
+    ],
+    "writing-materials/prl-polishing-references-nat-comms-2025-diction.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/nat-comms-2025-diction.md"
+    ],
+    "writing-materials/prl-polishing-references-phrasebank-playbook.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/phrasebank-playbook.md"
+    ],
+    "writing-materials/prl-polishing-references-published-article-patterns.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/published-article-patterns.md"
+    ],
+    "writing-materials/prl-polishing-references-section-moves.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/section-moves.md"
+    ],
+    "writing-materials/prl-polishing-references-style-guardrails.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/style-guardrails.md"
+    ],
+    "writing-materials/prl-polishing-references-writing-strategy.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/writing-strategy.md"
+    ],
+    "writing-materials/prl-polishing-static-core-failure-modes.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/core/failure-modes.md"
+    ],
+    "writing-materials/prl-polishing-static-core-prl-argument-logic.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/core/prl-argument-logic.md"
+    ],
+    "writing-materials/prl-polishing-static-core-stance.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/core/stance.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-journal-generic.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/generic.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-journal-nat-comms.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/nat-comms.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-journal-nature.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/nature.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-journal-prl.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/journal/prl.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-language-en.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/language/en.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-language-zh-to-en.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/language/zh-to-en.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-paper_type-algorithmic.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/algorithmic.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-paper_type-hypothesis.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/hypothesis.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-paper_type-methods.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/methods.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-paper_type-research.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/research.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-paper_type-review.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/paper_type/review.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-section-abstract.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/abstract.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-section-conclusion.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/conclusion.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-section-discussion.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/discussion.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-section-intro.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/intro.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-section-methods.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/methods.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-section-results.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/results.md"
+    ],
+    "writing-materials/prl-polishing-static-fragments-section-title.md": [
+      "plugins/skill-incubator/skills/prl-polishing/static/fragments/section/title.md"
+    ],
+    "writing-materials/scholar-evaluation-references-evaluation_framework.md": [
+      "plugins/skill-incubator/skills/scholar-evaluation/references/evaluation_framework.md"
+    ],
+    "writing-materials/write-attribute-intellectual-debt.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-attribute-intellectual-debt.md"
+    ],
+    "writing-materials/write-ballistic-performance-as-upper-bound.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-ballistic-performance-as-upper-bound.md"
+    ],
+    "writing-materials/write-citation-scope.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-citation-scope.md"
+    ],
+    "writing-materials/write-cite-primary-source.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-cite-primary-source.md"
+    ],
+    "writing-materials/write-conditional-technical-terms.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-conditional-technical-terms.md"
+    ],
+    "writing-materials/write-controls-matched-to-claim.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-controls-matched-to-claim.md"
+    ],
+    "writing-materials/write-feasibility-gate-before-performance.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-feasibility-gate-before-performance.md"
+    ],
+    "writing-materials/write-figure-question-trend-mechanism-consequence.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-figure-question-trend-mechanism-consequence.md"
+    ],
+    "writing-materials/write-innovation-claim-observable-scope.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-innovation-claim-observable-scope.md"
+    ],
+    "writing-materials/write-mechanism-by-observable-triangulation.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-mechanism-by-observable-triangulation.md"
+    ],
+    "writing-materials/write-ml-potential-accuracy-domain.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-ml-potential-accuracy-domain.md"
+    ],
+    "writing-materials/write-outlook-from-declared-model-boundaries.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-outlook-from-declared-model-boundaries.md"
+    ],
+    "writing-materials/write-paper-type-taxonomy.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-paper-type-taxonomy.md"
+    ],
+    "writing-materials/write-parameter-observable-mechanism-consequence-chain.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-parameter-observable-mechanism-consequence-chain.md"
+    ],
+    "writing-materials/write-prl-claim-evidence-consequence-sequence.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-claim-evidence-consequence-sequence.md"
+    ],
+    "writing-materials/write-prl-computational-sensitivity-as-result.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-computational-sensitivity-as-result.md",
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-computational-sensitivity-as-result.md"
+    ],
+    "writing-materials/write-prl-effective-model-assumption-boundary.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-effective-model-assumption-boundary.md"
+    ],
+    "writing-materials/write-prl-figure-prerequisite-signature-consequence.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-figure-prerequisite-signature-consequence.md",
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-figure-prerequisite-signature-consequence.md"
+    ],
+    "writing-materials/write-prl-main-text-supplement-evidence-allocation.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-main-text-supplement-evidence-allocation.md",
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-main-text-supplement-evidence-allocation.md"
+    ],
+    "writing-materials/write-prl-mechanism-control-comparator.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-mechanism-control-comparator.md",
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-mechanism-control-comparator.md"
+    ],
+    "writing-materials/write-prl-model-to-validation-pairing.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-model-to-validation-pairing.md",
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-model-to-validation-pairing.md"
+    ],
+    "writing-materials/write-prl-prediction-condition-observable-bridge.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-prediction-condition-observable-bridge.md",
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-prediction-condition-observable-bridge.md"
+    ],
+    "writing-materials/write-prl-quantitative-claim-with-criterion.md": [
+      "plugins/paper-project/skills/prl-figure/references/paper-writing/write-prl-quantitative-claim-with-criterion.md",
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-prl-quantitative-claim-with-criterion.md"
+    ],
+    "writing-materials/write-reader-question-sequence.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-reader-question-sequence.md"
+    ],
+    "writing-materials/write-separate-result-mechanism-and-application.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-separate-result-mechanism-and-application.md"
+    ],
+    "writing-materials/write-staged-screening-funnel.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-staged-screening-funnel.md"
+    ],
+    "writing-materials/write-static-prerequisite-before-dynamics.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-static-prerequisite-before-dynamics.md"
+    ],
+    "writing-materials/write-terminology-ledger.md": [
+      "plugins/skill-incubator/skills/prl-polishing/references/paper-writing/write-terminology-ledger.md"
+    ],
+    "writing-materials/write-theoretical-feasibility-not-realization.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-theoretical-feasibility-not-realization.md"
+    ],
+    "writing-materials/write-thesis-abstract-chapter-correspondence.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-chapter-correspondence.md"
+    ],
+    "writing-materials/write-thesis-abstract-contribution-tuple.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-contribution-tuple.md"
+    ],
+    "writing-materials/write-thesis-abstract-problem-method-contribution-sequence.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-abstract-problem-method-contribution-sequence.md"
+    ],
+    "writing-materials/write-thesis-chapter-closing-bridge.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-closing-bridge.md"
+    ],
+    "writing-materials/write-thesis-chapter-inheritance-and-increment.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-inheritance-and-increment.md"
+    ],
+    "writing-materials/write-thesis-chapter-opening-contract.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-opening-contract.md"
+    ],
+    "writing-materials/write-thesis-chapter-summary-result-mechanism-boundary.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-chapter-summary-result-mechanism-boundary.md"
+    ],
+    "writing-materials/write-thesis-conclusion-by-question-not-chronology.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-conclusion-by-question-not-chronology.md"
+    ],
+    "writing-materials/write-thesis-cross-chapter-comparability-ledger.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-cross-chapter-comparability-ledger.md"
+    ],
+    "writing-materials/write-thesis-final-research-chapter-integrative-upgrade.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-final-research-chapter-integrative-upgrade.md"
+    ],
+    "writing-materials/write-thesis-gap-as-unanswered-observable.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-gap-as-unanswered-observable.md"
+    ],
+    "writing-materials/write-thesis-gap-chapter-innovation-map.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-gap-chapter-innovation-map.md"
+    ],
+    "writing-materials/write-thesis-global-local-method-split.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-global-local-method-split.md"
+    ],
+    "writing-materials/write-thesis-introduction-funnel.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-introduction-funnel.md"
+    ],
+    "writing-materials/write-thesis-method-escalation-from-scale-gap.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-method-escalation-from-scale-gap.md"
+    ],
+    "writing-materials/write-thesis-operational-research-question.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-operational-research-question.md"
+    ],
+    "writing-materials/write-thesis-roadmap-state-chapter-role.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-roadmap-state-chapter-role.md"
+    ],
+    "writing-materials/write-thesis-shared-evidence-spine.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-shared-evidence-spine.md"
+    ],
+    "writing-materials/write-thesis-task-local-reproducibility-contract.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-task-local-reproducibility-contract.md"
+    ],
+    "writing-materials/write-thesis-thematic-literature-synthesis.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-thesis-thematic-literature-synthesis.md"
+    ],
+    "writing-materials/write-tradeoff-before-optimum.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-tradeoff-before-optimum.md"
+    ],
+    "writing-materials/write-universality-only-after-domain-test.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-universality-only-after-domain-test.md"
+    ],
+    "writing-materials/write-validate-method-on-target-observables.md": [
+      "plugins/paper-project/skills/big-paper-helper/references/atoms/write-validate-method-on-target-observables.md"
+    ]
+  }
+}

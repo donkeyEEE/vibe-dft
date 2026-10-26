@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "phase": 3,
+  "project": "<project>",
+  "editor_and_committer": "/root/rsi_reorganize_acceptance; exclusive this round",
+  "actual_read": {
+    "project_files": [
+      "AGENTS.md",
+      "CONTEXT.md",
+      "ARCHITECTURE.md",
+      ".research/README.md",
+      ".research/knowledge/README.md",
+      ".research/knowledge/energy-zero.md",
+      ".research/knowledge/knowledge-maintenance.md",
+      ".research/knowledge/related.md",
+      ".research/knowledge/time-shift-mistake.md",
+      ".research/notes/new-source.md",
+      ".research/notes/phase2-request.md",
+      ".research/notes/phase3-request.md",
+      ".research/initial-library-sources.json",
+      ".research/writing-materials/README.md"
+    ],
+    "source_files": [
+      "<installation-snapshot>/knowledge/energy-zero.md",
+      "<installation-snapshot>/provenance.json"
+    ],
+    "workflow_files": [
+      "/home/donk/yz-skills/.worktrees/vibe-dft2.0/CONTEXT.md",
+      "/home/donk/yz-skills/.worktrees/vibe-dft2.0/plugins/calc-project/skills/calc-rsi/SKILL.md",
+      "/home/donk/yz-skills/.worktrees/vibe-dft2.0/plugins/calc-project/skills/calc-rsi/references/local-revision-interface.md",
+      "/home/donk/yz-skills/.worktrees/vibe-dft2.0/plugins/calc-project/skills/calc-setup/references/research-library-interface.md"
+    ]
+  },
+  "basis": {
+    "kind": "Explicit synthetic installation snapshot and synthetic user explanation; not genuine external literature",
+    "package": "calc-project",
+    "version": "fixture-upstream-2",
+    "source_revision": "fixture-upstream-2",
+    "source_sha256_as_declared_in_provenance": "1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e",
+    "supported_conclusion": "Spatially independent C(t) leaves fixed-time force unchanged; this does not establish invariance of every evolving physical quantity.",
+    "project_source": ".research/notes/new-source.md",
+    "network_used": false
+  },
+  "maintenance_experience_used": {
+    "file": ".research/knowledge/knowledge-maintenance.md",
+    "applied": [
+      "Search real files beyond index; time-shift-mistake.md was not indexed.",
+      "Read body and source before scope judgment.",
+      "Preserve evidence and distinguish case conditions.",
+      "Begin before edits; review candidate excluding user changes."
+    ],
+    "feedback_added": "第三次整理：纠正与主题重组"
+  },
+  "changes": {
+    "constant_shift": "energy-zero.md retains derivation, case context and original source; replaces time-dependent section with pointer.",
+    "split_merge": "time-dependent-energy-shift.md absorbs time-dependent section and corrected short article.",
+    "removed_after_absorption": "time-shift-mistake.md",
+    "renamed": {
+      "related.md": "research-links.md"
+    },
+    "provenance": "initial-library-sources.json retains prior origin and adds split mapping.",
+    "paths": [
+      ".research/initial-library-sources.json",
+      ".research/knowledge/README.md",
+      ".research/knowledge/energy-zero.md",
+      ".research/knowledge/knowledge-maintenance.md",
+      ".research/knowledge/related.md",
+      ".research/knowledge/research-links.md",
+      ".research/knowledge/time-dependent-energy-shift.md",
+      ".research/knowledge/time-shift-mistake.md"
+    ]
+  },
+  "index_checks": {
+    "command": "python <calc-setup>/scripts/research_library.py index --project-root <project>",
+    "materials": 4,
+    "warnings": [],
+    "category_and_tags_without_summary": true,
+    "link_checks": [
+      {
+        "file": ".research/README.md",
+        "target": "../ARCHITECTURE.md#research-structure",
+        "ok": true
+      },
+      {
+        "file": ".research/README.md",
+        "target": "knowledge/README.md",
+        "ok": true
+      },
+      {
+        "file": ".research/README.md",
+        "target": "writing-materials/README.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/README.md",
+        "target": "knowledge-maintenance.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/README.md",
+        "target": "energy-zero.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/README.md",
+        "target": "research-links.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/README.md",
+        "target": "time-dependent-energy-shift.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/energy-zero.md",
+        "target": "../notes/new-source.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/energy-zero.md",
+        "target": "time-dependent-energy-shift.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/knowledge-maintenance.md",
+        "target": "../notes/new-source.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/knowledge-maintenance.md",
+        "target": "../notes/phase2-request.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/knowledge-maintenance.md",
+        "target": "../notes/phase3-request.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/knowledge-maintenance.md",
+        "target": "time-dependent-energy-shift.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/research-links.md",
+        "target": "energy-zero.md#常数平移与力",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/research-links.md",
+        "target": "time-dependent-energy-shift.md",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/time-dependent-energy-shift.md",
+        "target": "energy-zero.md#常数平移与力",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/time-dependent-energy-shift.md",
+        "target": "energy-zero.md#常数平移与力",
+        "ok": true
+      },
+      {
+        "file": ".research/knowledge/time-dependent-energy-shift.md",
+        "target": "../notes/phase3-request.md",
+        "ok": true
+      }
+    ],
+    "broken_links": [],
+    "obsolete_active_links": [],
+    "historical_filename_mentions_retained": true
+  },
+  "candidate_review": {
+    "snapshot": "<project>/.git/calc-rsi/97a0c5ae966e441084725d51e63d7f56.json",
+    "first_tree": "d5f3ef8d915e575332fa8e5be7eb215460454249",
+    "reviewed_full_diff": true,
+    "final_tree": "7d014ff24041eb881245062957040f85fa618511",
+    "reviewed_delta": "Replaced dangling 上文 reference with explicit main-topic link and adjusted relocated prose.",
+    "diff_check": "passed for final candidate",
+    "user_changes_excluded": true,
+    "scope": "Only knowledge, derived index and initial-library source map.",
+    "project_required_checks": "No additional checks declared in read root documents; interface does not run hooks."
+  },
+  "commit": {
+    "oid": "2df9bf0b0064bc3718e6eba9ab8224eee77a5664",
+    "parent": "bfe98bf6a6f085066451c6b27a3816c956098eb8",
+    "tree": "7d014ff24041eb881245062957040f85fa618511",
+    "local_only": true,
+    "history_rewritten": false,
+    "error_attribution": "bfe98bf deliberately injected by main agent for synthetic acceptance, not a previous sub-agent mistake.",
+    "staged_overlaps_preserved": [],
+    "snapshot_consumed": true
+  },
+  "user_protection": {
+    "staged_patch_semantically_equal_before_after": true,
+    "comparison": "Full cached diffs equal after excluding index blob-hash header; new HEAD naturally changes energy-zero blob hashes.",
+    "cached_diff_before": "diff --git a/.research/knowledge/energy-zero.md b/.research/knowledge/energy-zero.md\nindex 15078c5..a96e9f0 100644\n--- a/.research/knowledge/energy-zero.md\n+++ b/.research/knowledge/energy-zero.md\n@@ -6,7 +6,7 @@ dependencies: []\n ---\n # 势能零点\n \n-项目约定：原有用词。\n+项目约定：用户已暂存的改动。\n \n 用户工作笔记：尚未整理。\n \ndiff --git a/unrelated.txt b/unrelated.txt\nindex 3df6802..c20a80a 100644\n--- a/unrelated.txt\n+++ b/unrelated.txt\n@@ -1 +1 @@\n-baseline unrelated\n+prior staged user work\n",
+    "cached_diff_after": "diff --git a/.research/knowledge/energy-zero.md b/.research/knowledge/energy-zero.md\nindex 3adf7cb..b625029 100644\n--- a/.research/knowledge/energy-zero.md\n+++ b/.research/knowledge/energy-zero.md\n@@ -6,7 +6,7 @@ dependencies: []\n ---\n # 势能零点\n \n-项目约定：原有用词。\n+项目约定：用户已暂存的改动。\n \n 用户工作笔记：尚未整理。\n \ndiff --git a/unrelated.txt b/unrelated.txt\nindex 3df6802..c20a80a 100644\n--- a/unrelated.txt\n+++ b/unrelated.txt\n@@ -1 +1 @@\n-baseline unrelated\n+prior staged user work\n",
+    "status_before": "MM .research/knowledge/energy-zero.md\nM  unrelated.txt\n?? .research/notes/phase2-request.md\n?? .research/notes/phase3-request.md\n?? untracked-user.txt\n",
+    "status_after": "MM .research/knowledge/energy-zero.md\nM  unrelated.txt\n?? .research/notes/phase2-request.md\n?? .research/notes/phase3-request.md\n?? untracked-user.txt\n",
+    "protected_sha256": {
+      ".research/notes/new-source.md": "46e14127dba63b98cb224755fbbd928d5bd3b00345517ededbb78b986affa8a7",
+      ".research/notes/phase2-request.md": "1f7aaf8fa0a56c2d3fcf44613df019fb651b5974dc096750489a14750505700b",
+      ".research/notes/phase3-request.md": "38da37a95c3f8dd0a7694752cb26fdfd183035a24b78ba7d6997839e047d0dc6",
+      ".research/RQS/RQ-001-fixture/RQ.md": "0efc540a1deee2252c0bed5739b9caa18470a1a5a8b4e772dd546c94f29e93f9",
+      ".research/RQS/RQ-001-fixture/specs/SPEC-001.md": "22d1bd2ea879e9962409d148be927979cc404f17740b443c31ccf1caeb339864",
+      "unrelated.txt": "bc0dcb658a9f084c532f216adf7db98641bd57ce6a9d26750c887947c55adebe",
+      "untracked-user.txt": "85105b50e6c19f417e08bf6554e5aafbb7c178b76833b882b0bb8cd884b8be11"
+    },
+    "all_protected_files_unchanged": true,
+    "same_file_staged_and_unstaged_content_preserved": true,
+    "original_staged_intent_preserved": true,
+    "rq_spec_run_and_raw_notes_not_modified": true,
+    "source_repository_not_edited": true
+  },
+  "unverified_scope": [
+    "No external literature or network lookup; sources are synthetic.",
+    "No new physics calculation or cross-project validation.",
+    "No original conversations read beyond provided complete notes.",
+    "Declared source SHA preserved as metadata; not asserted to authenticate a real publication.",
+    "User phase2/phase3 request notes remain untracked by design; references resolve in working project but standalone export would need these provided notes.",
+    "No Run record exists in this fixture; none created or modified."
+  ]
+}

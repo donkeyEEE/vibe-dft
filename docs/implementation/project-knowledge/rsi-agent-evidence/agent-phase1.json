@@ -1,0 +1,187 @@
+{
+  "project_root": "<project>",
+  "scope": "calc-rsi formal background synthetic acceptance phase 1",
+  "baseline_head": "48108a5b869beaa2f798ec8ab8efff4cee83c69f",
+  "snapshot": "<project>/.git/calc-rsi/a437b60417fa433fbc122105b5f97ffd.json",
+  "read_project_paths": [
+    "AGENTS.md",
+    "CONTEXT.md",
+    "ARCHITECTURE.md",
+    ".research/README.md",
+    ".research/notes/new-source.md",
+    ".research/knowledge/README.md",
+    ".research/knowledge/energy-zero.md",
+    ".research/knowledge/energy-zero-duplicate.md",
+    ".research/knowledge/knowledge-maintenance.md",
+    ".research/knowledge/related.md",
+    ".research/writing-materials/README.md"
+  ],
+  "sources": [
+    {
+      "path": ".research/notes/new-source.md",
+      "kind": "complete user explanation in synthetic acceptance fixture, not external literature"
+    },
+    {
+      "path": ".research/knowledge/energy-zero-duplicate.md",
+      "kind": "existing synthetic duplicate read before absorption"
+    },
+    {
+      "path": ".research/knowledge/knowledge-maintenance.md",
+      "kind": "existing project method read and applied; referenced external-to-fixture design documents not opened"
+    }
+  ],
+  "judgments": [
+    "Coordinate independent C has zero derivative; correct prior force change claim using supplied definition.",
+    "A model and 300 eV are provenance context, not mathematical prerequisites.",
+    "Coordinate dependent offset lies outside constant shift premise.",
+    "Absorb duplicate statement into main topic and fix related entry.",
+    "Record observed index omission and direct file discovery, with synthetic user feedback; no cross-project effectiveness claim."
+  ],
+  "operations": [
+    {
+      "operation": "begin",
+      "exit_code": 0,
+      "snapshot_saved_before_edit": true
+    },
+    {
+      "operation": "index",
+      "exit_code": 0,
+      "materials": 3,
+      "warnings": [],
+      "indexes_changed": false
+    },
+    {
+      "operation": "preview",
+      "exit_code": 0,
+      "tree": "0c174d7f7cbc98cef0028965f5ba625bbc18a00e",
+      "staged_overlaps_preserved": [],
+      "candidate_diff_read": true
+    },
+    {
+      "operation": "commit",
+      "exit_code": 0,
+      "commit": "1cdc657c3f7ee0810cc3702db9e7f1cea660d0fa",
+      "tree": "0c174d7f7cbc98cef0028965f5ba625bbc18a00e"
+    }
+  ],
+  "verification_commands": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "48108a5b869beaa2f798ec8ab8efff4cee83c69f",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "stdout": "MM .research/knowledge/energy-zero.md\nM  unrelated.txt\n?? untracked-user.txt\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached"
+      ],
+      "exit_code": 0,
+      "stdout": "diff --git a/.research/knowledge/energy-zero.md b/.research/knowledge/energy-zero.md\nindex f104d9e..44ef8af 100644\n--- a/.research/knowledge/energy-zero.md\n+++ b/.research/knowledge/energy-zero.md\n@@ -6,7 +6,7 @@ dependencies: []\n ---\n # 势能零点\n \n-项目约定：原有用词。\n+项目约定：用户已暂存的改动。\n \n 用户工作笔记：尚未整理。\n \ndiff --git a/unrelated.txt b/unrelated.txt\nindex 3df6802..c20a80a 100644\n--- a/unrelated.txt\n+++ b/unrelated.txt\n@@ -1 +1 @@\n-baseline unrelated\n+prior staged user work\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff"
+      ],
+      "exit_code": 0,
+      "stdout": "diff --git a/.research/knowledge/energy-zero.md b/.research/knowledge/energy-zero.md\nindex 44ef8af..5148fcb 100644\n--- a/.research/knowledge/energy-zero.md\n+++ b/.research/knowledge/energy-zero.md\n@@ -8,7 +8,7 @@ dependencies: []\n \n 项目约定：用户已暂存的改动。\n \n-用户工作笔记：尚未整理。\n+用户工作笔记：未暂存的用户内容。\n \n ## 常数平移与力\n \n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "48108a5b869beaa2f798ec8ab8efff4cee83c69f",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "D\t.research/knowledge/energy-zero-duplicate.md\nM\t.research/knowledge/energy-zero.md\nM\t.research/knowledge/knowledge-maintenance.md\nM\t.research/knowledge/related.md\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "48108a5b869beaa2f798ec8ab8efff4cee83c69f",
+        "HEAD",
+        "--",
+        ".research/RQS",
+        ".research/notes",
+        ".research/initial-library-sources.json",
+        "AGENTS.md",
+        "CONTEXT.md",
+        "ARCHITECTURE.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "link_file_checks": [
+    {
+      "file": ".research/knowledge/README.md",
+      "target": "knowledge-maintenance.md",
+      "exists": true
+    },
+    {
+      "file": ".research/knowledge/README.md",
+      "target": "energy-zero.md",
+      "exists": true
+    },
+    {
+      "file": ".research/knowledge/README.md",
+      "target": "related.md",
+      "exists": true
+    },
+    {
+      "file": ".research/knowledge/related.md",
+      "target": "energy-zero.md#常数平移与力",
+      "exists": true
+    },
+    {
+      "file": ".research/knowledge/energy-zero.md",
+      "target": "../notes/new-source.md",
+      "exists": true
+    },
+    {
+      "file": ".research/knowledge/knowledge-maintenance.md",
+      "target": "../notes/new-source.md",
+      "exists": true
+    }
+  ],
+  "observed_preservation": {
+    "same_file_staged_change": "project convention remains staged only",
+    "same_file_unstaged_change": "user work note remains unstaged only",
+    "unrelated_staged_file": "unrelated.txt remains staged and excluded from commit",
+    "untracked_user_file": "present and remains untracked",
+    "protected_paths": "no committed differences against baseline"
+  },
+  "unread_or_unverified": [
+    "RQ and Spec bodies not read; no research plan change made.",
+    "initial-library-sources.json body not read; no source-record modification made.",
+    "Design/spec documents cited in existing maintenance article not read or independently verified; original attribution retained.",
+    "No external literature, network, numerical reproduction or cross-project transfer validation performed.",
+    "Markdown link file existence checked; no renderer check for heading anchor.",
+    "Untracked user file content not read."
+  ]
+}

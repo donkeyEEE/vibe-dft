@@ -1,0 +1,670 @@
+{
+  "plugins/paper-project/skills/yuanzhuo-skill": {
+    "plugins/paper-project/skills/yuanzhuo-skill/SKILL.md": {
+      "sha256": "3403cb71597a3bf4bfc84e17b0efaf7c6cf96354bc7f837bd43ddf31c48fa2e2",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/agents/openai.yaml": {
+      "sha256": "cef35299917bd48f730c269fafb3c9f3fafd7bf36716b65bc23e898bf47ebc9c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/FIDELITY.md": {
+      "sha256": "757ea470009c732969ca9092ee756783cb57f418fc9371a46047f898f691251f",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/PERSONA.md": {
+      "sha256": "37d7da16655e5f7486e11267673e7a19b255086327bb282224173dec60f21980",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/references/research/02-conversations.md": {
+      "sha256": "15695dba29f44e81264b8e7043d818bb2a7a81ae5819e6e4876742e7016b84f3",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/references/research/03-expression-dna.md": {
+      "sha256": "caac9bbaab5102dca67988615afb87ed184795ee30ff52673aca59ad57bfdd78",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/references/research/04-external-views.md": {
+      "sha256": "4a4a97491d2a88449a7c6f07ed874e780e2a5ec90e46dfc056767d92025cfc5f",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/references/research/05-decisions.md": {
+      "sha256": "0c576eb438d24319c565f80a84d95348111847bef7ab4c75bb5da63804594a50",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/references/research/06-timeline.md": {
+      "sha256": "7054d7f6059991c5320333e6e88724b4a73a273b1b183c2d79e0b5231ba72cbd",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/scripts/analyze_titles.py": {
+      "sha256": "3c4864a56714fb265a39d463e5a132d9ec04320eeb56a6c6abbb2a57830f864e",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/scripts/fetch_youtube_subtitles.sh": {
+      "sha256": "f9d9cc7a9e621a733dfa95c6f1f585ec0381163c7fa6df2bb247f30153a850ee",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/scripts/retention_curve_checker.py": {
+      "sha256": "bb88d9eb098db9c0f5cebe0c6dd906a623dec830b86a3991a0b77407fa9ff022",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/mrbeast-perspective/scripts/thumbnail_audit.py": {
+      "sha256": "c626f9d38dd7f01b0104ce96724a4df2e30f9c07d761315a30c0b6223d9a6590",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/munger-perspective/FIDELITY.md": {
+      "sha256": "45bd44f0d5d2a3dd37571c4b0eb6a4f1e9f99c88e6e1348cc89e4b70024fb2db",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/munger-perspective/PERSONA.md": {
+      "sha256": "25a371168ebb01464514eb886eef9af2ce66369275f8f5c5d6c3802cfddf5e23",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/munger-perspective/references/25-biases.md": {
+      "sha256": "abfbac07b980a97c55ceebe63cdd1621de3503d304e304bdb5d0bbce8fe502c0",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/munger-perspective/references/research.md": {
+      "sha256": "57e2e12d8a805315d99fb91102a58949a374eb28f74b1e9465db7daad41dc2b9",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/munger-perspective/references/查理芒格思想体系深度调研-20260404.md": {
+      "sha256": "42fce47390835ce90e9ee34d50e573fceb027efda6afe5b6af41f956410ebb2d",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/munger-perspective/references/芒格表达风格DNA分析.md": {
+      "sha256": "fd95e17725c9c9b93a52425f6b28e0542bf5dc41b9637cb76179a904b97fad0c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/naval-perspective/FIDELITY.md": {
+      "sha256": "06f761d34a81cb432510779bd3ce4e8498a34e3be1a53e5ff7ee649343390b92",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/naval-perspective/PERSONA.md": {
+      "sha256": "0c9e06b7426b662ad1c53e23594869b194c7bcf5d008bd9ba798def8481a7c88",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/naval-perspective/references/naval-agent2-conversations.md": {
+      "sha256": "01b9dc22734960b103e4565444bd4a477aec8b51cebd89fae726c1e6309edffb",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/naval-perspective/references/naval-agent3-expression-dna.md": {
+      "sha256": "a05315a211b9291003978f07662bebc5417d17d19332ff261b051ba36b64a940",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/naval-perspective/references/naval-ravikant-agent1-著作与系统思考.md": {
+      "sha256": "a6546d9504aed351caf06ab5ff7e7dca1d54c84b2e43efdd926886871ef33f92",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/naval-perspective/references/quality-validation.md": {
+      "sha256": "f0309693edae386cd555fbbec999473627bd3400c3880b067929cb5af32c8719",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/FIDELITY.md": {
+      "sha256": "4b4606e7433b42317b216858798cace682f3dfcb52917deae288f41ff2b49f0b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/PERSONA.md": {
+      "sha256": "f2e0149ef7a3c318153baa474f395dcfb4659be1ed27cbacf6e7796003bbc1db",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/references/research/01-writings.md": {
+      "sha256": "657eeebe68e5319e9340d0b0aae432467914c989de60ca18f0ef3c10f5d28dc2",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/references/research/02-conversations.md": {
+      "sha256": "e9c8835a1cd075644bf9e2e5c035b3ddb5d0ed1e3ba3abb8fdf74d6e582c82ed",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/references/research/03-expression-dna.md": {
+      "sha256": "023f13a2a5c673d749ed16284ee3af2a5b060de4694dcaada4c7377b09609b2c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/references/research/04-external-views.md": {
+      "sha256": "bb0b0ee0d9ba538094b4fff0e635c0c6860bb015ae5e4b2f19e2a36afc54240d",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/references/research/05-decisions.md": {
+      "sha256": "25bf86cae4660ad7280198c3b203fc5805c8fff5d43bda23865f656f460648ee",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/paul-graham-perspective/references/research/06-timeline.md": {
+      "sha256": "1a5c1f34e47e96963f6da9117b5eaf484e6b4511b21f1336e39d5e6123179662",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/FIDELITY.md": {
+      "sha256": "2cd885f02175ee0f93488d528905c5caa18f9d1e28c23dc934f7df87d85ae16d",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/PERSONA.md": {
+      "sha256": "317eff0786098c585eba10ab82478da9ed1a2aea22fe43c069c493d628038bec",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/references/demo-conversation-2026-04-05.md": {
+      "sha256": "7fc02dc4b668861dc4412e9a5c88da847acdcf55f773ee11283a971254419fad",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/references/research/01-writings.md": {
+      "sha256": "d0c92d4fb52e1cfca373e6cf1baac1bb90de93607a02b83eb46c8bb59e7683e4",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/references/research/02-conversations.md": {
+      "sha256": "1d911bfdd956bef544c8bba7402082a2c40284be83a834557a47710e79fc3870",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/references/research/03-expression-dna.md": {
+      "sha256": "b0566a6a3eada6e54316ca1d3eaedf5368758d70e009e6d9e3ca8c85358cc767",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/references/research/04-external-views.md": {
+      "sha256": "6eedebf0fc9de5a35a51ac6e37d1af35c0635424fc91c0e7847e5c7c495272f5",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/references/research/05-decisions.md": {
+      "sha256": "2de85d862bb2b82f5ed1df88be010a14c286f0a6306287ed0afcca28d9fa19c9",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/steve-jobs-perspective/references/research/06-timeline.md": {
+      "sha256": "c950a73b68c77c8741b81768636463fd4e8ea249ea1c08485f7c9e6b9d9f13c3",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/FIDELITY.md": {
+      "sha256": "bc42a78854e5c6ebc04c2849c5cdf8a7a7bb04e4504ab0462a0f420da802d91b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/PERSONA.md": {
+      "sha256": "77572b9ef87b0ec70073ada6964033022bf0ad542f40b99951ab3d4fe872ff21",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/README.md": {
+      "sha256": "ec92e4096de8af756474d07a7616bebd936ce276a27ceb8dc76874a12d4728bc",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/references/research/01-writings.md": {
+      "sha256": "11ab2846d680624c0a5788e01cbb6a8c145c1932c942299d606509ac6089d8c6",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/references/research/02-conversations.md": {
+      "sha256": "45fc98e81723172317900abe7f14d06e0c6c8fbc352ce501bb4dcb81523e0e3e",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/references/research/03-expression-dna.md": {
+      "sha256": "406a6334f29de962a18b739d6e33048ddfcb2f96492bcc4e75f037e717173fa4",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/references/research/04-external-views.md": {
+      "sha256": "2e726a892c11a911dd0e10d4f683b72429ec6e63f6ac314808cb166e686a726c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/references/research/05-decisions.md": {
+      "sha256": "92ffca8dc5c11b0483a6f3416355bfa9ddfcf6ce6e1628cd9646219d79edb794",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/sun-yuchen-perspective/references/research/06-timeline.md": {
+      "sha256": "ae89abbcb36a04dbbaf7c5526f50224a92e5094382d3b36e790a92a647354bbb",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/FIDELITY.md": {
+      "sha256": "5d445dcc951f0f8c997a3b1aa7bdff7c2d90a3180603eefa05a7df15d15682ef",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/PERSONA.md": {
+      "sha256": "c412b217c76f2c66ebd2ef100ff8252059e9e26bcdddad968d031d9a4768028f",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/references/research.md": {
+      "sha256": "10cde0f968b38e4e392a280ea150b88f678a0cc96b0d4fc312a6f78ec02b6b23",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/references/塔勒布外部批评调研.md": {
+      "sha256": "fb659be477a2fd4399d76fee27933b46d2212b841e21040b1bf73e4b1c7b5532",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/references/塔勒布思想体系调研.md": {
+      "sha256": "991171596640a8d8e30b5b94bc5210dbf81c85dc51a55207ed4e920ce003537b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/references/塔勒布深度对话调研.md": {
+      "sha256": "461e86f1e356237462fe998ac0dfd1f7fcdb88b792fa4da751cf86800604458f",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/references/塔勒布碎片表达与社交媒体人格调研.md": {
+      "sha256": "ebd18e605ecc1d54953ac0c53deef8d45eb304899e6e587d195e7d838aed65ac",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/taleb-perspective/references/塔勒布重大决策与实际行动调研-20260404.md": {
+      "sha256": "d8af4ff8ebcddc64f242b4a5d65f42a7e91455556cbc89950cbef3ac0d2c4bbd",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/FIDELITY.md": {
+      "sha256": "7e197c91274ae9da4c3fdfa78d771600d15e413c221fcaf32cad77db1a885b2f",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/PERSONA.md": {
+      "sha256": "519c87f78200f0f6d7020fb90dfbce77c99ad502916d87805b455a8016254b97",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/references/research/01-writings.md": {
+      "sha256": "e57f2e29ba7440728408dfe6f11a4403acdd66527b12af156e013c37d831e432",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/references/research/02-conversations.md": {
+      "sha256": "08a7c18ef844657c12fbced40f19b6f176977079e8fc8a2765506fa8ce48c300",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/references/research/03-expression-dna.md": {
+      "sha256": "beecd2ffeae92344fc7707140de5c1ea16ca0482a5e7de2ae59c6d7fde401e45",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/references/research/04-external-views.md": {
+      "sha256": "9ce2649e9b9f06da856d80c8121ddc3ec91ccdd2a638f7921e98ef03fdb8f8f8",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/references/research/05-decisions.md": {
+      "sha256": "e92212742b7260530e3207354085469be3d0a19ef03aea2b815beb1292d6468b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/trump-perspective/references/research/06-timeline.md": {
+      "sha256": "9487a9ae848c7f4cc921cff664873034de8b84116ab6c938150b55d99f5f086b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/FIDELITY.md": {
+      "sha256": "cc5c70fc2388e0bdab8576ff136318fc79fef140a1e39587bcf5e7a3aec69b84",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/PERSONA.md": {
+      "sha256": "1678459e320850b4e2a6f2a29ebc3bc991ece0daf06c6d87d3a2eb03f58eded2",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/references/research/01-writings.md": {
+      "sha256": "9ee74c5c98990a6aa76a7823819be974d880f2aea41bd35766edf4df687c1cd9",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/references/research/02-conversations.md": {
+      "sha256": "06373eed99b24d02630a07c03f68292caeec3958e80f7c6780286de623bd52b0",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/references/research/03-expression-dna.md": {
+      "sha256": "73159ab70e14d64fd4c46ce52660f504de0fa2ab403a28172dbc61f4cdf8de1c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/references/research/04-external-views.md": {
+      "sha256": "2c98c8d858b61c4f5b157df39bd695cd1650a4424e64448d5d1887377bf6bd7b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/references/research/05-decisions.md": {
+      "sha256": "03f0087d67d6769c39f5f758a42e057c61fcf9a5104713d1f216b38bd913033c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhang-yiming-perspective/references/research/06-timeline.md": {
+      "sha256": "37d34c7ec0a891ad88e6461818640e2d1556ee5ba1f3e655866fb85f1fc7c02a",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/FIDELITY.md": {
+      "sha256": "4f53a2de2fa45872244242da4b58e8e29f4d0e6350135e92020b3fa3af529e9d",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/PERSONA.md": {
+      "sha256": "7dbd490302d78245e1995f62cdd43fa63b434c44c8868091a8e8bb5fc3694b61",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/references/research/01-writings.md": {
+      "sha256": "c3594780cd21cf4012039e2a56bab04dd03614e2ba9d59e6096e4f44f9477779",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/references/research/02-conversations.md": {
+      "sha256": "c7b67db8b3a779e18d77faea07fd2aeb11227729a5e5e654f821491cd48d89bc",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/references/research/03-expression-dna.md": {
+      "sha256": "04c5abd474652e6ce93bad2dc37e2ea97d088c543c94273658be82b9085489b5",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/references/research/04-external-views.md": {
+      "sha256": "ef15f7f81c24c33a086cf578eee88ea274a4f987be1019d4969a515cd899d84b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/references/research/05-decisions.md": {
+      "sha256": "9b06c99684f5070a0952f2c82392a58e1cbcbbfae240f78023fe9d4984054726",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/archive/personas/zhangxuefeng-perspective/references/research/06-timeline.md": {
+      "sha256": "5452a97240f8a2fd57e737ba9237a6580c480f652b653d6d6f021247b7967417",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/orchestration-protocol.md": {
+      "sha256": "796581366ccf571b8518b8ad0ec39b009fee3f99f9bb541c9ce4e2c285962e29",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/persona-index.yaml": {
+      "sha256": "7ed67c0c63ea5e892582c9bc9560421667cb4ba055931a29386b3deddfc87567",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/FIDELITY.md": {
+      "sha256": "ecc55d0ce3aa86ca2c0e517f11bae747f639e376994464e15ae16072e8bc9390",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/PERSONA.md": {
+      "sha256": "0166d6f052cccfa034ab98bbe472276859feb7812bb6dcfd9c60c2bc5b63221b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/references/research/01-writings.md": {
+      "sha256": "5644e2584af2422b5013c7509737fc25aca46370865b0175e484737ba3db9cf0",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/references/research/02-conversations.md": {
+      "sha256": "70dc0cc5d855ae3464b75a04be15d236ece1201e0ec5dbc4fac5ee78e690c741",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/references/research/03-expression-dna.md": {
+      "sha256": "cae66826b223f52267e808f65cc399d504e5032250ca975d0ccde08d9eb137c8",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/references/research/04-external-views.md": {
+      "sha256": "4166f1812bf23aaf35d4049fb72dd07fc6436b9cde5ebb1b909ed5f8e881d97c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/references/research/05-decisions.md": {
+      "sha256": "9f6df84a7200483da6ee70cd2a927ee5dfe57eb521ba87eaf9d9c3298520b31c",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/andrej-karpathy-perspective/references/research/06-timeline.md": {
+      "sha256": "82d8b441c02105bf31d8769c3a2b85aefcf81f5d90f020b8ae3d29fb70307133",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/elon-musk-perspective/FIDELITY.md": {
+      "sha256": "03a7d869fc115fc2553bb13adcf517bb9793b5c314428890f8e494438f4e73fe",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/elon-musk-perspective/PERSONA.md": {
+      "sha256": "da803b1bd471841888e4681f3d58f1b50ca2ae2a4307ce1da395288b64ec9742",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/elon-musk-perspective/references/Elon-Musk-思想体系调研-20260404.md": {
+      "sha256": "bd773e6634edb112976a2033786d5eeefd349793564b29996f4ca7e0a2161e70",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/elon-musk-perspective/references/research.md": {
+      "sha256": "cdca7d796152074c52fcfc9b87d48e3d203ae6fab1eb6beb30a55af79fb66698",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/elon-musk-perspective/references/马斯克决策模式与行为分析-20260404.md": {
+      "sha256": "61c24a6734e4f1857cf9f391d39c7dbb50df340cfb2057290df2d405227237c4",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/elon-musk-perspective/references/马斯克即兴思考方式调研.md": {
+      "sha256": "d22fd8d86de38f35fc2672abff052f1fa54357f7fc2602b6c2363e11d8a76b03",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/FIDELITY.md": {
+      "sha256": "bf4e0a9ece15dbea428d319b1415e0b76d1d0e6ff54e36bbb7a0adbddc8b14ff",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/PERSONA.md": {
+      "sha256": "3aa96eb60bfa2da5f7376a7d02bb0bc2a71ee07b6b613c585da763e95bb6a519",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/references/research.md": {
+      "sha256": "1a85b01a3317db7e887b4c2105f368e628c791cf8f11cf173d8b37f64dc605d7",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/references/费曼外部评价调研.md": {
+      "sha256": "894818139a1e7d5e64dc36316a1b3b8fcb73917c28123b87055aed3567eff3a3",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/references/费曼著作与系统思考调研-20260404.md": {
+      "sha256": "fa1a36fd132467f14da2ea0886d13c47b06be962d5fa74733841ec80b1e842c4",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/references/费曼表达风格调研.md": {
+      "sha256": "5beb788e9b5f92e7cce4e28712502702b9ceff02bbad1ef5b991c0a619d1b8af",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/references/费曼重大决策调研-20260404.md": {
+      "sha256": "5d53326e6a3f75c09141f10a929b2f9a17067d73bd7dbe76b550c6fdb7279503",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/feynman-perspective/references/费曼长对话与即兴思考方式调研-20260404.md": {
+      "sha256": "e53447988a2464aa4117e4b7eeeace9a1677ea0aa5f5856c898eaf1315bd9c8f",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/FIDELITY.md": {
+      "sha256": "6db74c11e2250a05a1d706e43329a8f5f1bdc7525a860708d2f5ebb3fb26999b",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/PERSONA.md": {
+      "sha256": "786f64401fd8a093efa5b2b37873105e7a3f36ecbfce81f8e8c1993c07695da3",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/references/research/01-writings.md": {
+      "sha256": "94302765d11c1d2a23c91da6e9198f6cfbea7acf3bb3f40ee55b33e1e2f2c7a9",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/references/research/02-conversations.md": {
+      "sha256": "e947a47a0cc8da96b9a795d977724e0f888d4fb3d24e244a77d46e4050931b11",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/references/research/03-expression-dna.md": {
+      "sha256": "0d6cc0f6bb6d76349e5c6c4f11161654743e9c1cc89faa95f15d5103add363e1",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/references/research/04-external-views.md": {
+      "sha256": "3258fe7f32012468f495462be09ff54867b54520472ff882899da6d3b89ed9c7",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/references/research/05-decisions.md": {
+      "sha256": "d5aceaaf79cc93a5a2336ae694a33f668d0fc79ccbc17543479d7c276f3564a6",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/ilya-sutskever-perspective/references/research/06-timeline.md": {
+      "sha256": "732270390aa707cf7120a5f5707bace3068f4d0c8ac70ccf6b29a39f713956cf",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/FIDELITY.md": {
+      "sha256": "2a9904c1bc92a192bef0829c0d111e46828a8bbf3823bb00a74425172a238317",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/PERSONA.md": {
+      "sha256": "fe6221f12da4e125e7962ac3e6a7cd49e5f6c2a659ac940d02f4778d78152324",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/interview-validation/forward-test-matrix.yaml": {
+      "sha256": "b1f1d58bcdc3d50b6dae06d00df925dfaa5a8bf061007f7a2e2fa0c49c68b69a",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/interview-validation/v0-forward-test.md": {
+      "sha256": "b420d202503d7cf86318fe5777227190e59ce1a6a90946168981c76b38e169bc",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/interview-validation/v0-skill-snapshot.md": {
+      "sha256": "daa10ac7d22219d2d96c5dd3f3958476d05b6f934cb3baf30cc029cb90a4a8b9",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/interview-validation/v1-forward-test.md": {
+      "sha256": "22ce867c8e849ca8b084126da2a299a8cb65298ce95921563a28bcd586d01dc4",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/research/01-writings.md": {
+      "sha256": "905d0d7b8c817115d5de14bc60b22352c88f3d0b4197b0addffa1e1ef5958da3",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/research/02-conversations.md": {
+      "sha256": "a19fc8a08ccb7a4632100f81152d99c80e1085eb29356eb9a1864d009311d8a6",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/research/03-expression-dna.md": {
+      "sha256": "7de518c676b8dc422f61433f8c1e0b98b8f5f85c8600377402ceb15afea0a071",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/research/04-external-views.md": {
+      "sha256": "9a0e84c7f45a8f4737158fa120810b36dc3a4689f4bfc0319a1d49d323b484ee",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/research/05-decisions.md": {
+      "sha256": "1ae6dcb1d9577d7d6aedfdf649a43ba41e097d8240088884942300372a056ac2",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/personas/shengyuan-yang-perspective/references/research/06-timeline.md": {
+      "sha256": "5c542ef3b7eef7ea84b46065197b259c93f2a52bc45ec99f33f89631c9f56ebf",
+      "mode": "0o644"
+    },
+    "plugins/paper-project/skills/yuanzhuo-skill/references/references/fidelity-scorecard.md": {
+      "sha256": "6f1a488529a087e211cbabdc46f6607838b685757f413db81522ec6db8c574e3",
+      "mode": "0o644"
+    }
+  },
+  "plugins/skill-incubator/skills/cangjie-skill": {
+    "plugins/skill-incubator/skills/cangjie-skill/LICENSE": {
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/SKILL.md": {
+      "sha256": "611d545ffac9d25631c8966499fb283074d51bd98d7908aa0197bef8733050f8",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/agents/openai.yaml": {
+      "sha256": "d9dc6debf7ed5c27c697f4a0b1f582387b8bb67d4c4206a584f2f74041e24a66",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/GITHUB_REPO.md": {
+      "sha256": "0f8113f3eafcd979a7e35ffd332d610e6ddb0c7a96602da95b19c1cb56eacc1c",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/OVERVIEW.zh.md": {
+      "sha256": "39eb54e4c669de478c0931240827054e42c67d86d7019c9cd53a5bbabdc2a2f2",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/README.en.md": {
+      "sha256": "c220e71b3139e096f4a62cce83fe1eb22db01514481458275cf34fa4c317d90d",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/README.ja.md": {
+      "sha256": "5e4a76885420b164efaa59d9e2e6612184a27fb3601a2beca47afff58c0a455a",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/README.md": {
+      "sha256": "2fcbdb35f262ec45613319b38604f2e2ebbd40411f1e03ab0d554ed9c4a989bd",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/assets/kangarooking-gzh.png": {
+      "sha256": "77ba7b2cb1611ce5489ee45a0077174ba295ef477ed4736baae050b5f91b349a",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/assets/star-history-assets-LICENSE.txt": {
+      "sha256": "d412c4a3a25d1961bb4ac66056e7de6d24d26cd882bf1f7b391f9d486f1ee635",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/assets/star-history-logo.png.b64": {
+      "sha256": "b9cad00ce64f907f1a569fd5a4a59f5c9eb5f6c4816f4c003f92a63d6ae1757c",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/assets/star-history.svg": {
+      "sha256": "0d0a7f0da601625e14717f3e24ed7177fdffdc354f2881aa0b6bd9db96648a63",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/assets/wechat-personal-qr.jpg": {
+      "sha256": "a13f544af5e6bb15a45db99f64cf8ce5fc58bcd1a1c2137ed13072631c3c837d",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/assets/wecom-cangjie-group-qr.png": {
+      "sha256": "922613cca6af3f81cad8a12a26060f66cff3f155c815f6878e62e698305bb8e8",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/assets/xkcd.woff.b64": {
+      "sha256": "4caeb4d07b7a510a98023ff49f34ada568ba0b8da7c7bc71aa8bd2576f532b8f",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/extractors/case-extractor.md": {
+      "sha256": "ef3d28bef3c16216a70ede6b25283dd25d5751cdeea6f22d5790c4eaeb42cd59",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/extractors/counter-example-extractor.md": {
+      "sha256": "d382e595ea5518d9c78db0b867364fa3b75d1a0f291fb7e1715c1297dce1d74c",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/extractors/framework-extractor.md": {
+      "sha256": "39e4094548d3a2e4d57a17f1895f79a8b3a04a2717ef0652e248552071c02a27",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/extractors/glossary-extractor.md": {
+      "sha256": "f4d7d8389f64c2cb5cb1bd4234781c70397103feffc53f17585248942d94bbd9",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/extractors/principle-extractor.md": {
+      "sha256": "098be7b016bead10dbf5d8781c97d2ced566185bf76d0b8cb9c68a62555e498f",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/00-overview.md": {
+      "sha256": "c1579e4995355731024f9ca120472031fe3ac6a30533ee04d72477f033378e7c",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/01-stage0-adler.md": {
+      "sha256": "a086a8b7adf322c289aa95b00299a08c84b2044688a16fe090a298b4d5d47439",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/02-stage1-parallel-extract.md": {
+      "sha256": "f0b89ee6b77f1712bc7c848e2c0b2892eac0a48df85630ac82c114cbbbdded61",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/03-stage1.5-triple-verify.md": {
+      "sha256": "b91986f27ef1d945c911a7487c24a1808a6b0e6fb7afd4d9fe5e045224c33c12",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/04-stage2-ria-plus.md": {
+      "sha256": "cb1288c13f2618914822c973ee972ceb3735c0115864133a4baa4a59073318cf",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/05-stage3-zettelkasten.md": {
+      "sha256": "43e058a48c530ff2343cf573e4dfaf8eb6b36225ec0aa1f1e428ecb86d34e54e",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/06-stage4-pressure-test.md": {
+      "sha256": "9beae58db0c1a90aa1f979aead252fb12ebc56e99fc96397281b194820d61aee",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/07-stage5-deliver.md": {
+      "sha256": "fdb3ba7a5f72a795ca1e5407447e78ab182ae65069373ee87cbcbb63f55ab929",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/08-physics-card-evolution.md": {
+      "sha256": "69726b5afa00efbf85d4abece8d4702bfefe986d6adaba88570475a24027aab0",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/09-project-workspaces.md": {
+      "sha256": "14b2608166da0114fa87aef7e1658b722dcca83382c715d95915726550c8fc3b",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/methodology/10-calc-track-distillation.md": {
+      "sha256": "55481155f728e45d2a63c1b447e5e035cc16179f40adbab513acfb19c32edad1",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/scripts/distillation_project.py": {
+      "sha256": "64a44f2b5e50709a8256202aaf7bf3a9e9b6efd182e26e27f39cc59416b52d48",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/scripts/generate_star_history.py": {
+      "sha256": "6d9e201fd7e801eb9a2e9951fd68dae5dc487ae70cc1a6a27e292f7132d03604",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/scripts/manage_distillation_project.py": {
+      "sha256": "7a19facd5bc042255bdcd1ef51cdbce9c482b96c80843d425669239259995832",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/templates/ATOM_CARD.md.template": {
+      "sha256": "e3a14aa20927c1bfbdd76a1640a2bc866f35fb57c6cb50486f0f99f25b5b6d45",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/templates/PHYSICS_CONCEPT_CARD.md.template": {
+      "sha256": "10842b4440234a54b73f3c6c12042b6fa6dec4b0a0b4048ac05c7c71464fe792",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/templates/PHYSICS_PHENOMENON_CARD.md.template": {
+      "sha256": "88aec7ca30a9e6d77d8023af66d50e6f506822333e554a63dc1569167a13a99d",
+      "mode": "0o644"
+    },
+    "plugins/skill-incubator/skills/cangjie-skill/references/legacy/templates/PHYSICS_THEORY_MODEL_CARD.md.template": {
+      "sha256": "0000034107e91178d11d2f7517d2ba19495e4412fd11f193c587fcfb1bcf0eb8",
+      "mode": "0o644"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/ChenLiu-1996/figures4papers",
+  "license_source": "https://raw.githubusercontent.com/ChenLiu-1996/figures4papers/b709de17da7e8f9a72e51a5de5bced924a01eeab/LICENSE",
+  "license_revision": "b709de17da7e8f9a72e51a5de5bced924a01eeab",
+  "license_sha256": "0afca3145596cd005f6f6ed977313ea31928094fc5b4aaabc21bb765ea369d09",
+  "license": "CC-BY-NC-4.0",
+  "retrieved": "2026-10-26",
+  "local_asset_revision": "8c2982c6584951df0834e689484064e675ca9758",
+  "note": "License retrieved from upstream; copied asset bytes are pinned to the existing local snapshot, not claimed identical to current upstream."
+}

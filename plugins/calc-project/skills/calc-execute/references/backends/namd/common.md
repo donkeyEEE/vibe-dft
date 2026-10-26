@@ -6,7 +6,7 @@
 
 1. 阅读 Spec、已安装实现及版本证据、准确的当前来源 Runs、代表性来源记录和维护中的软件配置。表示方式或窗口信息缺失，或存在相互竞争的诊断时，停止并转交 `$calc-to-spec`；不得根据错误信息猜测补丁。
 2. 按 Spec 指定的已批准来源说明选择输入和 PBS 的渲染方法。NAMD 没有通用 backend 模板。根据这些来源说明、准确的快照集合和已配置的可执行文件，渲染具体的 `inputs/run.pbs`。
-3. 按照[通用 Run 模板](../../../assets/templates/common/run.sh.template)渲染 `inputs/run.sh`。将 `__FINGERPRINT_SOURCE__` 替换为准确的服务器可见来源路径，并将 `__PREPARE_BODY__` 和 `__VALIDATE_BODY__` 各替换一次。
+3. 按照通用 Run 模板 `.research/knowledge/common-run.sh.template`渲染 `inputs/run.sh`。将 `__FINGERPRINT_SOURCE__` 替换为准确的服务器可见来源路径，并将 `__PREPARE_BODY__` 和 `__VALIDATE_BODY__` 各替换一次。
 4. 在 `__PREPARE_BODY__` 中，于服务器上使用 `copy_immutable SOURCE DESTINATION || return 1` 分别暂存每个声明文件。使用 shell 引号包住 Run 的 `inputs/` 下准确路径；不得使用通配符或推导来源 Run。WAVECAR 和 CHGCAR 只保留在服务器上，并排除在本地同步之外。
 5. 保留所有来源 VASP Run，并按约定将其文件视为只读。准备过程可以把已声明的来源字节复制到新的不可变 Run 快照中；不得移动、重命名、编辑或删除来源 `WAVECAR`、`CHGCAR` 或 `POTCAR`。准备时记录并检查指定来源的身份，提交前立即再次核对。
 

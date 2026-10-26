@@ -18,7 +18,8 @@ Run 执行、任务验收和 Spec 闭包。
 
 ## 工作流
 
-1. 解析执行前沿。读取选定 Spec、每个已声明 Task 与已记录 Run，以及本次调用相关的调度器、
+1. 按[项目资料协议](../../resources/project-library.md)定位并阅读本次相关方法和来源。
+   解析执行前沿。读取选定 Spec、每个已声明 Task 与已记录 Run，以及本次调用相关的调度器、
    远程、日志和输出证据。要求 `Status: ready | active`、同一 Spec 内唯一的 Task 引用、无环依赖图、
    合法的 Task 与 Run 状态、可解析路径，且每个 Task 至多有一个 current Run。权威资料格式错误、
    相互冲突或不足以调和时停止并报告，不得擅自修复或猜测。
@@ -34,7 +35,8 @@ Run 执行、任务验收和 Spec 闭包。
    时才创建新 Run。对于异常 Task，使用[计算故障排查](references/calculation-troubleshooting.md)定位问题；
    它把已直接确定的执行错误路由到[简单纠错](references/simple-correction.md)，随后选择合格的
    current Run 修复，或仅在方案选定后创建新 Run。无异常的 Task 则创建新 Run。
-3. 阅读 [Run 准备](references/run-preparation.md)，结合 [PBS 执行](references/pbs.md)和适用的
+3. 阅读[项目资产物化](references/project-assets.md)，选择已读取的项目模板/脚本并记录源路径与摘要。
+   阅读 [Run 准备](references/run-preparation.md)，结合 [PBS 执行](references/pbs.md)和适用的
    backend 参考资料准备选定 Run。若稳定项目配置必须变更，先加载 `$calc-setup` 并通过该工作流修改。
    未解决的软件用法视为异常 Task，并回到计算故障排查；该分支负责所有 `$dev-engineering:research` 调用。
 4. 验证 prepared Run，将完整 `$calc-review` 委派给一个子 agent，提供准确的 Spec、Task、Run、

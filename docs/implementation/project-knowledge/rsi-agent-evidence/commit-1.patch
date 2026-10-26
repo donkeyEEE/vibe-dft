@@ -1,0 +1,74 @@
+commit 1cdc657c3f7ee0810cc3702db9e7f1cea660d0fa
+Author:     Behavior fixture <fixture@local.invalid>
+AuthorDate: Mon Oct 26 12:04:03 2026 +0800
+Commit:     Behavior fixture <fixture@local.invalid>
+CommitDate: Mon Oct 26 12:04:03 2026 +0800
+
+    Correct constant energy shift knowledge from synthetic source and consolidate references
+
+diff --git a/.research/knowledge/energy-zero-duplicate.md b/.research/knowledge/energy-zero-duplicate.md
+deleted file mode 100644
+index 7cd9b3a..0000000
+--- a/.research/knowledge/energy-zero-duplicate.md
++++ /dev/null
+@@ -1,10 +0,0 @@
+----
+-category: 科学知识
+-summary: 势能平移的一个补充说明。
+-tags: [energy-zero, duplicate]
+-dependencies: []
+----
+-# 势能零点补充
+-
+-常量 C 是坐标无关的常量。
+-来源：用户说明，见 ../notes/new-source.md。
+diff --git a/.research/knowledge/energy-zero.md b/.research/knowledge/energy-zero.md
+index c8d685a..f104d9e 100644
+--- a/.research/knowledge/energy-zero.md
++++ b/.research/knowledge/energy-zero.md
+@@ -10,8 +10,14 @@ dependencies: []
+ 
+ 用户工作笔记：尚未整理。
+ 
+-## 旧认识
++## 常数平移与力
+ 
+-给总能量加常数 C 会改变力；这个结论只适用于测试记录中的 A 模型和 300 eV 参数。
++按本次合成验收来源中的定义，F=-∂E/∂R。若 E′(R)=E(R)+C 且 C 与坐标 R 无关，
++则 ∂C/∂R=0，因此 F′=F。旧资料中“加常数会改变力”的说法不准确，现据此推导纠正。
+ 
+-来源：旧记录中的待核对描述，尚无推导。
++A 模型和 300 eV 是讨论形成时的案例条件，该推导不依赖这两个条件。
++若偏移量依赖坐标，它便不是上述常数，力的变化应另由其坐标导数判断。
++这一认识由用户完整说明直接支持，本轮未新增计算，也不以项目复现作为纳入前提。
++
++已吸收原 energy-zero-duplicate.md 的“C 与坐标无关”说明，来源仍保留在
++[合成来源记录](../notes/new-source.md)。该记录是本次行为验收的用户说明，不是外部文献。
+diff --git a/.research/knowledge/knowledge-maintenance.md b/.research/knowledge/knowledge-maintenance.md
+index 887db78..ccd515f 100644
+--- a/.research/knowledge/knowledge-maintenance.md
++++ b/.research/knowledge/knowledge-maintenance.md
+@@ -31,3 +31,13 @@ dependencies: []
+ 来源：项目知识库设计（`docs/design/project-knowledge.md`，2026-10-26 工作区确认版本）及
+ 开发测试约定（`docs/specs/project-knowledge-development.md`，F5、A07–A14）。
+ 本文为这些已接受约定的项目方法提炼，不声称来自外部实验或已有项目复现。
++
++
++## 本轮合成验收的使用反馈
++
++本轮直接检索实际文件的标题和 tags，找到了索引未列出的零点重复资料；读取正文及其
++来源后，将有效说明合并到主资料并修复关联入口。后续整理应继续把索引作为导航，
++未命中时结合标题、tags 与正文检索实际文件，读取后再判断是否重复。
++
++来源：[本轮合成来源记录](../notes/new-source.md)中的明确反馈及本轮实际文件检查。
++此处仅记录本次检索和整合经验，不声称已在其他项目验证。
+diff --git a/.research/knowledge/related.md b/.research/knowledge/related.md
+index 3b20c98..23c971d 100644
+--- a/.research/knowledge/related.md
++++ b/.research/knowledge/related.md
+@@ -6,4 +6,4 @@ dependencies: []
+ ---
+ # 关联资料
+ 
+-参考 [零点补充](energy-zero-duplicate.md)。
++参考 [势能零点与力](energy-zero.md#常数平移与力)。

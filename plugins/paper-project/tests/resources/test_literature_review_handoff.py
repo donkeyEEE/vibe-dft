@@ -14,5 +14,5 @@ def test_literature_review_has_scoped_calc_to_spec_handoff() -> None:
     assert policy["policy"]["allow_implicit_invocation"] is False
     assert "独立使用时仅接受用户显式调用" in body
     assert "`$calc-project:calc-to-spec`" in body
-    assert "`06-文献笔记/`" in body
+    assert "`.research/outputs/`" in body
     assert "不覆盖或续写" in body

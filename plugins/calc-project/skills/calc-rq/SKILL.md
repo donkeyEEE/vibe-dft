@@ -5,6 +5,8 @@ description: 创建、检查、修订或推导一个计算研究问题，并记�
 
 # Calc RQ
 
+需要方法、参数、模板、排障或写作参考时，按[项目资料协议](../../resources/project-library.md)读取选定项目实际资料。
+
 负责 RQ 生命周期及其已接受决策。RQ配置只定义存储约定；`RQ.md` 是 RQ 问题、决策及状态的唯一权威。
 涉及 Calc Project 稳定术语或对象边界时，读取[共享领域术语](../../resources/project-context.md)。
 开始工作时先加载 `$domain-research`，在讨论、起草和修订中使用其研究推理指引、术语与文档表达规则；
@@ -12,9 +14,9 @@ description: 创建、检查、修订或推导一个计算研究问题，并记�
 
 1. 解析唯一计算项目。读取其 `ARCHITECTURE.md` 的 `## Calculation Configuration`，再解析配置的
    `Data root:`、`Tracker adapter:` 与 `RQ location:`。要求使用 `local-markdown` adapter。
-   创建时解析唯一父主线；否则以稳定 ID 或路径解析唯一目标 RQ。无匹配或多匹配时请用户选择。
+   创建时定位项目 `.research/RQS/`；否则以项目内稳定 ID 或路径解析唯一目标 RQ。无匹配或多匹配时请用户选择。
    缺失或无效配置会停止本动作，并应交由 `$calc-setup`。
-2. 创建时读取已解析主线下的 sibling RQ 目录以避免 ID 冲突。既有 RQ 工作时读取所选 `RQ.md`；
+2. 创建时枚举项目 `.research/RQS/` 全部 sibling RQ 目录，使用项目统一且未复用的编号。既有 RQ 工作时读取所选 `RQ.md`；
    意图涉及 concluded Spec 影响时还读取相关已发布 Spec。将这些文件视为权威，而非对话摘要。
    RQ 问题与已接受决策只保存在 `RQ.md`；进度记录按项目 `AGENTS.md` 的进度记录约定维护。
    本技能继续负责问题推敲、已接受决策及 RQ 写入。
@@ -29,7 +31,7 @@ description: 创建、检查、修订或推导一个计算研究问题，并记�
    解决未回答问题。用户回答后，在 `RQ.md` `## Decisions` 下提出准确新增或替换；不得单独
    持久化 RQ 访谈待答问题。执行发现的 Issue 由 `$calc-issue` 独立维护。
    来自 Issue 的新 RQ 提案读取其证据，沿用本流程批准；获批后回传实际 RQ 路径供 Issue 关联。
-4. 创建时用[RQ 模板](references/rq-template.md)起草 RQ。`RQ-NNN` ID 在其父主线内稳定且未使用。
+4. 创建时用[RQ 模板](references/rq-template.md)起草 RQ。`RQ-NNN` ID 在整个项目内稳定且未使用。
    用户的具体验证要求记录在成功判据或已接受决策中。
 5. 展示批准前按 `$domain-research` 检查完整 RQ 草稿或修订后的全文，清理冗余表达并核对原意；
    研究逻辑由 `$domain-research` 指导，本技能负责问题、边界、成功判据及决策的批准与记录。

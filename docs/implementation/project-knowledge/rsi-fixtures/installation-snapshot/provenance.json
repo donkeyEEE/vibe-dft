@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "package": "calc-project",
+  "package_version": "fixture-upstream-2",
+  "sources": {
+    "knowledge/energy-zero.md": {
+      "source": "synthetic-user-explanation-in-installation-snapshot",
+      "source_revision": "fixture-upstream-2",
+      "source_sha256": "1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e",
+      "dependencies": []
+    }
+  }
+}

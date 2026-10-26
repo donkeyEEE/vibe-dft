@@ -1,6 +1,6 @@
 # Wannier90 执行
 
-使用 `assets/templates/wannier90/{cluster-env.sh.template,run.pbs.template,wannier-run.env.template}`。评审前，复制准确且已接受的预计算 Run 中两个自旋的 `.amn`、`.mmn`、`.eig` 和 `.win` 文件。每个具名的 `copy_immutable SOURCE DESTINATION` 调用都以 `|| return 1` 结束；不得使用通配符或猜测目录。
+使用 `.research/knowledge/wannier90-{cluster-env.sh.template,run.pbs.template,wannier-run.env.template}`。评审前，复制准确且已接受的预计算 Run 中两个自旋的 `.amn`、`.mmn`、`.eig` 和 `.win` 文件。每个具名的 `copy_immutable SOURCE DESTINATION` 调用都以 `|| return 1` 结束；不得使用通配符或猜测目录。
 
 将已批准 Spec 中上下自旋各自的四个外窗和冻结窗值逐项渲染到 `wannier-run.env`。值发生变化、两边共享、缺失或顺序错误都会阻止流程，并转交 `$calc-to-spec`；绘图范围不能代替窗口值。评审会检查 `NUM_WANN`、投影、冻结态最大数，以及已批准的窗口证据，然后才能提交。
 

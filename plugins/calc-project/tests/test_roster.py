@@ -4,6 +4,7 @@ import yaml
 EXPECTED = {
     "ask-lyz",
     "calc-setup",
+    "calc-rsi",
     "calc-rq",
     "domain-research",
     "calc-to-spec",

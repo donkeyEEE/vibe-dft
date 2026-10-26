@@ -1,0 +1,361 @@
+[
+  {
+    "source": "plugins/calc-project/skills/calc-to-spec/references/backends/dmft.md",
+    "target": ".research/knowledge/calc-to-spec-references-backends-dmft.md",
+    "category": "科学知识",
+    "summary": "DFT+DMFT 子空间、方法可比性与收敛诊断",
+    "tags": [
+      "DMFT",
+      "关联子空间",
+      "收敛"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "include": [
+      "## 设计证据",
+      "## 方法条件与诊断"
+    ],
+    "replace": [
+      [
+        "依据已接受 RQ、既有结果与可核对证据自主确定；关键科学缺口才访谈。",
+        "根据研究目标、既有结果与可核对证据确定。"
+      ],
+      [
+        "关键科学缺口仍未解决时才访谈；通用模板不能提供缺失科学数值。",
+        "通用模板不能提供缺失科学数值。"
+      ]
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-to-spec/references/backends/energy-mapping.md",
+    "target": ".research/knowledge/calc-to-spec-references-backends-energy-mapping.md",
+    "category": "科学知识",
+    "summary": "交换参数能量映射的模型、键计数与拟合诊断",
+    "tags": [
+      "磁性",
+      "交换参数",
+      "能量映射"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "include": [
+      "## 设计证据",
+      "## 模型承诺与诊断选项"
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-to-spec/references/backends/magnetic.md",
+    "target": ".research/knowledge/calc-to-spec-references-backends-magnetic.md",
+    "category": "科学知识",
+    "summary": "VASP、Wannier90、TB2J、VAMPIRE 磁性链的证据关联",
+    "tags": [
+      "磁性",
+      "VASP",
+      "Wannier90",
+      "TB2J",
+      "VAMPIRE"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "include": [
+      "## 设计证据",
+      "## 候选 DAG 与证据",
+      "## 磁序边界"
+    ],
+    "replace": [
+      [
+        "映射未明时先调研；物理含义仍未确定时才访谈。",
+        "映射未明时先查明结构与磁序含义。"
+      ],
+      [
+        "由 `$domain-research` 根据可能影响研究结论的不确定性选择敏感性证据。",
+        "根据可能影响研究结论的不确定性选择敏感性证据。"
+      ],
+      [
+        "选择最终逐自旋窗口时，加载独立的 Wannier90 设计参考资料。",
+        "选择最终逐自旋窗口时，参考 [Wannier90 窗口方法](calc-to-spec-references-backends-wannier90.md)。"
+      ]
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-to-spec/references/backends/namd.md",
+    "target": ".research/knowledge/calc-to-spec-references-backends-namd.md",
+    "category": "科学知识",
+    "summary": "NAMDwithSOC 1.5.2 自旋表象及能带字段的来源约定",
+    "tags": [
+      "NAMDwithSOC",
+      "SOC",
+      "能带窗口"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "include": [
+      "## 表象承诺"
+    ],
+    "replace": [
+      [
+        "由 `$domain-research` 根据轨迹和可观测量选择证据。",
+        "根据轨迹和可观测量选择证据。"
+      ]
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-to-spec/references/backends/vasp-mae.md",
+    "target": ".research/knowledge/calc-to-spec-references-backends-vasp-mae.md",
+    "category": "科学知识",
+    "summary": "固定电荷方向 SOC-MAE 比较及磁矩基底",
+    "tags": [
+      "VASP",
+      "SOC",
+      "MAE",
+      "SAXIS"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "include": [
+      "## 设计证据",
+      "## 固定电荷可比对的承诺"
+    ],
+    "replace": [
+      [
+        "未决选择先调研，主要判断仍未确定时才访谈。",
+        "未决选择先调研并保留相应证据。"
+      ]
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-to-spec/references/backends/vasp.md",
+    "target": ".research/knowledge/calc-to-spec-references-backends-vasp.md",
+    "category": "科学知识",
+    "summary": "VASP 科学设置、数值参数与下游产物的作用区分",
+    "tags": [
+      "VASP",
+      "DFT+U",
+      "SOC",
+      "参数选择"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "include": [
+      "## 设计证据",
+      "## 需记录的承诺"
+    ],
+    "replace": [
+      [
+        "由 `$calc-execute` 按 Task 指定产物及下游需要确定",
+        "按研究任务指定产物及下游需要确定"
+      ],
+      [
+        "由 `$domain-research` 按 Task Purpose 选择收敛或质量证据",
+        "按研究任务目的选择收敛或质量证据"
+      ],
+      [
+        "物理设置缺失或冲突时先调研；关键科学选择仍未解决时才访谈。",
+        "物理设置缺失或冲突时先调研。"
+      ]
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-to-spec/references/backends/wannier90.md",
+    "target": ".research/knowledge/calc-to-spec-references-backends-wannier90.md",
+    "category": "科学知识",
+    "summary": "自旋分辨 Wannier 外窗、冻结窗与子空间诊断",
+    "tags": [
+      "Wannier90",
+      "冻结窗口",
+      "NUM_WANN"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "include": [
+      "## 设计证据",
+      "## 承诺与验收"
+    ],
+    "replace": [
+      [
+        "由 `$domain-research` 选择所需证据。",
+        "根据目标子空间和研究用途选择所需证据。"
+      ],
+      [
+        "不得擅自缩小、扩大或跨自旋共用窗口。",
+        "窗口改变或跨自旋共用需保留其物理依据。"
+      ],
+      [
+        "被替换的尝试保留为 Runs，不另设 Spec 修订历史章节。",
+        ""
+      ]
+    ]
+  },
+  {
+    "source": "plugins/paper-project/skills/get-zotero/references/pdf-evidence-strategy.md",
+    "target": ".research/knowledge/pdf-evidence-strategy.md",
+    "category": "工具知识",
+    "summary": "根据文字层、页内位置与图表证据选择 PDF 读取方式",
+    "tags": [
+      "PDF",
+      "OCR",
+      "证据",
+      "LiteParse"
+    ],
+    "retained": "附件枚举、原件只读、路径保护、source_coverage 枚举和 artifact 合同保留在 get-zotero。",
+    "include": [
+      "## Routing order",
+      "## LiteParse modes"
+    ]
+  },
+  {
+    "source": "plugins/paper-project/skills/get-zotero/references/troubleshooting.md",
+    "target": ".research/knowledge/get-zotero-references-troubleshooting.md",
+    "category": "工具知识",
+    "summary": "Zotero 连通性与附件可读性的操作诊断",
+    "tags": [
+      "Zotero",
+      "网络",
+      "附件",
+      "WSL"
+    ],
+    "retained": "doctor 命令、host 回退规则、配置 schema、授权和隐私要求保留在 get-zotero。",
+    "include": [
+      "## Zotero 不可达",
+      "## PDF 附件不可访问"
+    ],
+    "replace": [
+      [
+        "Get Zotero 不创建用户配置文件或修改网络设置。",
+        ""
+      ],
+      [
+        "- 非标准挂载无法自动解析时返回结构化限制，不在 Get Zotero 流程中创建路径映射配置。\n",
+        ""
+      ],
+      [
+        "- 不扫描磁盘寻找附件，不在普通回复或笔记中暴露完整本地路径。",
+        ""
+      ]
+    ]
+  },
+  {
+    "source": "plugins/paper-project/skills/liteparse/references/choosing_a_parser.md",
+    "target": ".research/knowledge/liteparse-references-choosing_a_parser.md",
+    "category": "工具知识",
+    "summary": "按坐标、Markdown、文件操作与版面需求选择解析工具",
+    "tags": [
+      "PDF",
+      "LiteParse",
+      "解析器"
+    ],
+    "retained": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+    "replace": [
+      [
+        "Use this guide to pick the right tool in the scientific-agent-skills repo (or LlamaParse for cloud escalation).",
+        "Compare available parser capabilities against the reading task; availability is determined by the current environment."
+      ]
+    ]
+  },
+  {
+    "source": "plugins/paper-project/skills/liteparse/references/ocr_and_formats.md",
+    "target": ".research/knowledge/liteparse-references-ocr_and_formats.md",
+    "category": "工具知识",
+    "summary": "OCR 语言、离线字库和 Office/图像格式转换经验",
+    "tags": [
+      "OCR",
+      "Tesseract",
+      "LibreOffice",
+      "ImageMagick"
+    ],
+    "retained": "HTTP OCR API、CLI/API 参数及 batch wrapper 合同留插件。",
+    "include": [
+      "## Built-in OCR (Tesseract)",
+      "## Supported input formats",
+      "## Conversion pipeline"
+    ]
+  },
+  {
+    "source": "plugins/paper-project/skills/literature-review/references/database_strategies.md",
+    "target": ".research/knowledge/literature-review-references-database_strategies.md",
+    "category": "工具知识",
+    "summary": "文献数据库覆盖、检索词构造与引文追踪方法",
+    "tags": [
+      "检索",
+      "数据库",
+      "文献综述"
+    ],
+    "retained": "当前轻量综述的来源模式、证据门槛、显式调用和 Markdown 交付留插件；未激活旧 PRISMA/PDF 流程。",
+    "include": [
+      "## Available Databases and Skills",
+      "## Search Strategy Framework",
+      "## Advanced Search Techniques",
+      "## Common Pitfalls to Avoid",
+      "## Resources"
+    ],
+    "drop": [
+      "### Prioritizing High-Impact Papers (CRITICAL)"
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-execute/references/backends/namd/namdwithsoc.md",
+    "target": ".research/knowledge/calc-execute-references-backends-namd-namdwithsoc.md",
+    "category": "工具知识",
+    "summary": "NAMDwithSOC 1.5.2 表象、快照命名和错误类别",
+    "tags": [
+      "NAMDwithSOC",
+      "1.5.2",
+      "表象",
+      "快照"
+    ],
+    "retained": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+    "lines": [
+      [
+        5,
+        13
+      ],
+      [
+        17,
+        19
+      ],
+      [
+        25,
+        26
+      ]
+    ],
+    "replace": [
+      [
+        "若已批准的 Spec 给出其他设置，或 WAVECAR 表示方式尚未确定，阻止 Run 并将冲突交回 `$calc-to-spec`。",
+        "不同设置或未定的 WAVECAR 表示方式需要对应版本和文件证据。"
+      ],
+      [
+        "缺少信息或存在相互竞争的诊断时，进入计算故障排查。",
+        "缺少信息或存在相互竞争的诊断时，需要进一步定位根因。"
+      ]
+    ]
+  },
+  {
+    "source": "plugins/calc-project/skills/calc-execute/references/backends/vasp/common.md",
+    "target": ".research/knowledge/vasp-preparation.md",
+    "category": "科学知识",
+    "summary": "VASP 参数作用与按原子身份建立磁矩映射",
+    "tags": [
+      "VASP",
+      "MAGMOM",
+      "参数选择"
+    ],
+    "retained": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+    "lines": [
+      [
+        3,
+        3
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "replace": [
+      [
+        "由 `$calc-execute` 依据 Task 用途",
+        "依据研究任务用途"
+      ],
+      [
+        "转交 `$calc-to-spec`",
+        "回到当前科学设计核对"
+      ],
+      [
+        "若预期的物理顺序尚未确定，自动修复渲染缺陷后仍须停止。",
+        "物理顺序尚未确定时，修复渲染缺陷不能替代物理含义的确定。"
+      ]
+    ]
+  }
+]

@@ -11,7 +11,7 @@ import pytest
 
 
 SCRIPT = "skills/calc-execute/scripts/fingerprint_run.py"
-TEMPLATE = "skills/calc-execute/assets/templates/common/run.sh.template"
+TEMPLATE = "common-run.sh.template"
 PROBE = "skills/calc-execute/scripts/probe-run-environment.sh"
 REMOTE_COMPLETION_REFERENCE = "skills/calc-execute/references/remote-completion.md"
 TROUBLESHOOTING_REFERENCE = "skills/calc-execute/references/calculation-troubleshooting.md"
@@ -80,7 +80,7 @@ test ! -e "$2" && cp -- "$1" "$2"
     }
 
 
-def _render_run(plugin_root: Path, tmp_path: Path, stage: str) -> tuple[Path, Path]:
+def _render_run(plugin_root: Path, project_assets: Path, tmp_path: Path, stage: str) -> tuple[Path, Path]:
     task = tmp_path / f"TASK-{stage.upper()}"
     run = task / "RUN-002"
     inputs = run / "inputs"
@@ -100,7 +100,7 @@ def _render_run(plugin_root: Path, tmp_path: Path, stage: str) -> tuple[Path, Pa
         f'touch "$LOGS_DIR/{stage}.prepared"'
     )
     validate_body = f"command -v {command} >/dev/null 2>&1 || exit 1"
-    rendered = (plugin_root / TEMPLATE).read_text(encoding="utf-8")
+    rendered = (project_assets / TEMPLATE).read_text(encoding="utf-8")
     rendered = rendered.replace("__FINGERPRINT_SOURCE__", str(fingerprint_source))
     rendered = rendered.replace("__PREPARE_BODY__", prepare_body)
     rendered = rendered.replace("__VALIDATE_BODY__", validate_body)
@@ -296,13 +296,13 @@ def test_run_fingerprint_identity_read_only_behavior_and_errors(load_script, plu
     assert result.stdout == _expected_fingerprint({"run.sh": b"run\n"}) + "\n"
 
 
-def test_run_preparation_preserves_sources_and_validation_covers_complete_inputs(plugin_root, tmp_path, monkeypatch):
+def test_run_preparation_preserves_sources_and_validation_covers_complete_inputs(plugin_root, project_assets, tmp_path, monkeypatch):
     for stage in ("scf", "band"):
         case = tmp_path / stage
         case.mkdir()
         with monkeypatch.context() as patch:
             commands = _fake_commands(case, patch)
-            run, source = _render_run(plugin_root, case, stage)
+            run, source = _render_run(plugin_root, project_assets, case, stage)
             old = run.parent / "RUN-001/inputs/preserved"
             old.parent.mkdir(parents=True)
             old.write_bytes(b"old run bytes\n")
@@ -327,7 +327,7 @@ def test_run_preparation_preserves_sources_and_validation_covers_complete_inputs
     case.mkdir()
     with monkeypatch.context() as patch:
         _fake_commands(case, patch)
-        run, source = _render_run(plugin_root, case, "band")
+        run, source = _render_run(plugin_root, project_assets, case, "band")
         destination = run / "inputs/BAND-HANDOFF"
         destination.write_bytes(b"different prior snapshot\n")
         before = source.read_bytes()
@@ -338,7 +338,7 @@ def test_run_preparation_preserves_sources_and_validation_covers_complete_inputs
         assert source.read_bytes() == before
 
 
-def test_run_submission_digest_environment_and_exact_remote_probe(plugin_root, tmp_path, monkeypatch):
+def test_run_submission_digest_environment_and_exact_remote_probe(plugin_root, project_assets, tmp_path, monkeypatch):
     # The digest checks byte identity; this fixture does not authenticate approval.
     for scenario in ("local-environment", "environment-mutation", "missing-or-stale-digest", "unchanged"):
         case = tmp_path / scenario
@@ -346,7 +346,7 @@ def test_run_submission_digest_environment_and_exact_remote_probe(plugin_root, t
         with monkeypatch.context() as patch:
             commands = _fake_commands(case, patch)
             stage = "band" if scenario == "missing-or-stale-digest" else "scf"
-            run, _ = _render_run(plugin_root, case, stage)
+            run, _ = _render_run(plugin_root, project_assets, case, stage)
             assert _run_action(run, "prepare").returncode == 0
             if scenario == "local-environment":
                 scheduler = case / "scheduler-commands"

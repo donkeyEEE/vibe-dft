@@ -1,0 +1,10 @@
+# Development checks for seed materials, synthetic figures and package tools.
+# These are test-environment dependencies, not automatically installed by setup.
+pytest
+PyYAML
+numpy
+matplotlib
+pandas
+scipy
+python-dateutil
+seaborn==0.13.2

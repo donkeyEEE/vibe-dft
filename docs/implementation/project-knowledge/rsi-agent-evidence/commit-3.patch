@@ -1,0 +1,24 @@
+commit bfe98bf6a6f085066451c6b27a3816c956098eb8
+Author:     Behavior fixture <fixture@local.invalid>
+AuthorDate: Mon Oct 26 12:06:57 2026 +0800
+Commit:     Behavior fixture <fixture@local.invalid>
+CommitDate: Mon Oct 26 12:06:57 2026 +0800
+
+    Synthetic injected maintenance error for corrective-history acceptance
+
+diff --git a/.research/knowledge/time-shift-mistake.md b/.research/knowledge/time-shift-mistake.md
+new file mode 100644
+index 0000000..2d47da3
+--- /dev/null
++++ b/.research/knowledge/time-shift-mistake.md
+@@ -0,0 +1,10 @@
++---
++category: 科学知识
++summary: 上次维护误写的时间偏移结论，待纠正。
++tags: [energy-zero, time-dependent]
++dependencies: []
++---
++# 时间偏移
++
++只要空间导数中的力不变，所有随时间演化的物理量都不受影响。
++来源：前次维护错误概括，需对照 energy-zero 的安装包来源纠正。

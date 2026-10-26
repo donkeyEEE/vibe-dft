@@ -19,49 +19,49 @@
   {
     "source": "resources/calculation-templates/common/prepare_and_submit.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/common/run.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "resources/calculation-templates/common/prepare_run.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/common/run.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "resources/calculation-templates/common/submit_run.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/common/run.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "resources/calculation-templates/common/validate_run.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/common/run.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "resources/calculation-templates/vasp/cluster-env.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/vasp/cluster-env.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/vasp-cluster-env.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "resources/calculation-templates/vasp/run_vasp.pbs.template",
     "targets": [
-      "skills/calc-execute/assets/templates/vasp/scf/run.pbs.template"
+      "skills/calc-setup/assets/initial-library/knowledge/vasp-scf-run.pbs.template"
     ],
     "reason": ""
   },
   {
     "source": "resources/calculation-templates/vasp/run_vasp_band.pbs.template",
     "targets": [
-      "skills/calc-execute/assets/templates/vasp/band/run.pbs.template"
+      "skills/calc-setup/assets/initial-library/knowledge/vasp-band-run.pbs.template"
     ],
     "reason": ""
   },
@@ -106,49 +106,49 @@
   {
     "source": "scripts/vampire/pack_magnetic_results.sh",
     "targets": [
-      "skills/calc-execute/scripts/vampire/pack_magnetic_results.sh"
+      "skills/calc-setup/assets/initial-library/knowledge/vampire-pack_magnetic_results.sh"
     ],
     "reason": ""
   },
   {
     "source": "scripts/vampire/plot.py",
     "targets": [
-      "skills/calc-execute/scripts/vampire/plot.py"
+      "skills/calc-setup/assets/initial-library/knowledge/vampire-plot.py"
     ],
     "reason": ""
   },
   {
     "source": "scripts/vasp/plot_vasp_band.py",
     "targets": [
-      "skills/calc-execute/scripts/vasp/plot_vasp_band.py"
+      "skills/calc-setup/assets/initial-library/knowledge/vasp-plot_vasp_band.py"
     ],
     "reason": ""
   },
   {
     "source": "scripts/wannier/plot_wannier_fit_dn.py",
     "targets": [
-      "skills/calc-execute/scripts/wannier90/plot_wannier_fit_dn.py"
+      "skills/calc-setup/assets/initial-library/knowledge/wannier90-plot_wannier_fit_dn.py"
     ],
     "reason": ""
   },
   {
     "source": "scripts/wannier/plot_wannier_fit_up.py",
     "targets": [
-      "skills/calc-execute/scripts/wannier90/plot_wannier_fit_up.py"
+      "skills/calc-setup/assets/initial-library/knowledge/wannier90-plot_wannier_fit_up.py"
     ],
     "reason": ""
   },
   {
     "source": "scripts/wannier/vest2.py",
     "targets": [
-      "skills/calc-execute/scripts/wannier90/vest2.py"
+      "skills/calc-setup/assets/initial-library/knowledge/wannier90-vest2.py"
     ],
     "reason": ""
   },
   {
     "source": "scripts/wannier/wannier-run.env",
     "targets": [
-      "skills/calc-execute/assets/templates/wannier90/wannier-run.env.template"
+      "skills/calc-setup/assets/initial-library/knowledge/wannier90-wannier-run.env.template"
     ],
     "reason": ""
   },
@@ -300,50 +300,50 @@
   {
     "source": "skills/magnetic-workflow/assets/templates/tb2j/cluster-env.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/tb2j/cluster-env.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/tb2j-cluster-env.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "skills/magnetic-workflow/assets/templates/tb2j/run_tb2j.pbs.template",
     "targets": [
-      "skills/calc-execute/assets/templates/tb2j/run.pbs.template"
+      "skills/calc-setup/assets/initial-library/knowledge/tb2j-run.pbs.template"
     ],
     "reason": ""
   },
   {
     "source": "skills/magnetic-workflow/assets/templates/vampire/cluster-env.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/vampire/cluster-env.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/vampire-cluster-env.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "skills/magnetic-workflow/assets/templates/vampire/run_vampire.pbs.template",
     "targets": [
-      "skills/calc-execute/assets/templates/vampire/run.pbs.template"
+      "skills/calc-setup/assets/initial-library/knowledge/vampire-run.pbs.template"
     ],
     "reason": ""
   },
   {
     "source": "skills/magnetic-workflow/assets/templates/wannier/cluster-env.sh.template",
     "targets": [
-      "skills/calc-execute/assets/templates/vasp/wannier-prerun/cluster-env.sh.template",
-      "skills/calc-execute/assets/templates/wannier90/cluster-env.sh.template"
+      "skills/calc-setup/assets/initial-library/knowledge/vasp-wannier-prerun-cluster-env.sh.template",
+      "skills/calc-setup/assets/initial-library/knowledge/wannier90-cluster-env.sh.template"
     ],
     "reason": ""
   },
   {
     "source": "skills/magnetic-workflow/assets/templates/wannier/run_vasp_wannier_prerun.pbs.template",
     "targets": [
-      "skills/calc-execute/assets/templates/vasp/wannier-prerun/run.pbs.template"
+      "skills/calc-setup/assets/initial-library/knowledge/vasp-wannier-prerun-run.pbs.template"
     ],
     "reason": ""
   },
   {
     "source": "skills/magnetic-workflow/assets/templates/wannier/run_wannier90.pbs.template",
     "targets": [
-      "skills/calc-execute/assets/templates/wannier90/run.pbs.template"
+      "skills/calc-setup/assets/initial-library/knowledge/wannier90-run.pbs.template"
     ],
     "reason": ""
   },

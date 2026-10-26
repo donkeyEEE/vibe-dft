@@ -4,7 +4,7 @@
 
 ## 插件导航
 
-- [calc-project](plugins/calc-project/)：管理科研计算项目配置、RQ、Spec、整份 Spec 执行、prepared Run 瞬时评审、Issue 调研和计算汇报；`domain-research` 维护 RQ 上下文，`ask-lyz` 提供显式插件使用说明与路由辅助，`show-cot` 提供从既有权威记录派生的显式只读执行总览。稳定术语见[插件共享领域词汇](plugins/calc-project/resources/project-context.md)，Run 输入、执行模板和同步工具由 `calc-execute` 所有。
+- [calc-project](plugins/calc-project/)：管理科研计算项目配置、RQ、Spec、整份 Spec 执行、prepared Run 瞬时评审、Issue 调研和计算汇报；`calc-rsi` 整理项目知识、写作素材和本地修订，`domain-research` 维护 RQ 上下文，`ask-lyz` 提供显式插件使用说明与路由辅助，`show-cot` 提供从既有权威记录派生的显式只读执行总览。稳定术语见[插件共享领域词汇](plugins/calc-project/resources/project-context.md)，Run 输入、执行模板和同步工具由 `calc-execute` 所有。
 - [paper-project](plugins/paper-project/)：文献整理、论文与学位论文写作、引用核验和科学图件。研究证据与学术表达任务进入此插件。
 - [osm-project](plugins/osm-project/)：将当前对话中的项目进展整理为草稿，经确认后写入 Obsidian Daily Note。用户要求记录项目日志时进入此插件。
 - [skill-incubator](plugins/skill-incubator/)：维护尚未形成独立插件边界的可安装 skill，包括通用物理论文润色与演示文稿工作流。
@@ -24,7 +24,7 @@
 - 修改 skill 的隐式调用能力时，更新其 `agents/openai.yaml`；默认允许隐式调用，只有仅限用户显式调用的入口才声明 `allow_implicit_invocation: false`。
 - 新增或删除 skill 时，直接修改所属插件的 `skills/` 目录并按普通代码审查验证；仓库不维护 skill 生命周期状态或独立 roster 清单。
 - 修改 skill 所属资源、插件共享资源、计算模板或其消费路径时，读取 `CONTEXT.md` 的 Paper Project、Calc Project 和 Plugin Resources 章节。
-- Paper Project 的写作资源全部与 consuming skill 共置于 `references/`，不使用插件级 `resources/`。
+- Paper Project 的写作方法、模板、图件素材、协议与工具说明与 consuming skill 共置，不使用 Paper 插件级 `resources/`。项目 `writing-materials/` 保留 domain-research 写作指南及用户自行积累的补充材料；计算与工具 knowledge 的项目归属保持。PPT 专用素材留所属 skill。
 
 ## 仓库规则
 

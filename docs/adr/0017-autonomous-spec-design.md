@@ -6,6 +6,8 @@ status: amended by ADR-0019
 
 相关研究推理职责、Spec 目标与证据档位规则已由 [ADR-0021](0021-guide-spec-reasoning-with-domain-research.md) 修订；以下保留原决策记录。
 
+项目文档和文献成果的旧目录引用按 [ADR-0023](0023-maintain-reusable-knowledge-in-projects.md) 的目标布局迁移；现有设计和执行授权不因此改变。
+
 ## Decision
 
 - For an accepted RQ, `calc-to-spec` may publish a new Spec without a separate approval.

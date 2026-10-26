@@ -4,6 +4,8 @@ description: 在本次自动或协作设计模式下渐进发布完整的单份 
 ---
 # Calc to Spec
 
+需要方法、参数、模板、排障或写作参考时，按[项目资料协议](../../resources/project-library.md)读取选定项目实际资料。
+
 围绕一个已接受 RQ 接下来要回答的具体问题设计并发布 Spec；研究推进时可逐份发布，
 无需预先穷尽该 RQ 的全部 Spec。每份 Spec 自身必须完整。也可替换一个既有、尚未闭合
 Spec 的当前科学设计。自动设计可自主发布；协作设计须在具体方案获批后发布。
@@ -29,7 +31,7 @@ Spec 的当前科学设计。自动设计可自主发布；协作设计须在具
  [能量映射](references/backends/energy-mapping.md)或[Wannier90](references/backends/wannier90.md)。
  模板提供实现基线，不提供科学数值。证据不足时自主选择 `$dev-engineering:research`
  （定向 Markdown 暂存独立 `/tmp` 路径）或 `$paper-project:literature-review`
- （保存至当前研究主线 `06-文献笔记/` 下唯一 Markdown 路径）。Spec 引用实际采用的可核对原始来源。
+ （保存至项目 `.research/outputs/` 下唯一 Markdown 路径）。Spec 引用实际采用的可核对原始来源。
 2. **选择设计模式。** 定位目标后，在开始设计时询问本次模式；已明确回答的事项沿用，不重复询问。
  选择只用于本次设计，不写入 `RQ.md`、Spec 或其他持久记录；下一份 Spec 重新选择，
  除非用户明确将同一选择用于整个连续委托：

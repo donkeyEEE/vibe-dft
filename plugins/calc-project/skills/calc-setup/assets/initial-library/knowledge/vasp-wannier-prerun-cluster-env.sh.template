@@ -1,0 +1,11 @@
+#!/bin/bash
+# category: "模板和脚本"
+# summary: "项目可适配的 vasp-wannier-prerun-cluster-env.sh.template"
+# tags: ["计算模板", "wannier-prerun"]
+# dependencies: []
+# Source: plugins/calc-project/skills/calc-execute/assets/templates/vasp/wannier-prerun/cluster-env.sh.template
+# Render exact executable paths from the verified project profile.
+source /etc/profile || return 1
+export VASP_EXE="<verified-vasp-executable>"
+export VASPKIT_EXE="<verified-vaspkit-executable>"
+export WANNIER90_EXE="<verified-wannier90-executable>"

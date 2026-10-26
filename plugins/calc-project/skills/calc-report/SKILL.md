@@ -5,8 +5,10 @@ description: 从 Calc Project 的 RQ、Spec、Run 和相关结果生成可追溯
 
 # Calc Report
 
+需要方法、参数、模板、排障或写作参考时，按[项目资料协议](../../resources/project-library.md)读取选定项目实际资料。
+
 围绕一个汇报主题组织已有计算证据，并在
-`<project-root>/.calc-project/results-<tag>/` 生成一份 HTML 计算汇报。
+`<project-root>/.research/outputs/results-<tag>/` 生成一份 HTML 计算汇报。
 涉及 Calc Project 稳定术语或对象边界时，读取[共享领域术语](../../resources/project-context.md)。
 
 1. 解析唯一计算项目。入口可以是一个或多个 RQ、可选的 Spec 限定，或自然语言汇报主题。

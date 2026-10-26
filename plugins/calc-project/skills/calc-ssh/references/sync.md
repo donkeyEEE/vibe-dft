@@ -5,7 +5,7 @@
 选定 Task 根目录保存 `calc-sync.yaml`：
 
 ```yaml
-local: 02原始数据/example/TASK-001
+local: 原始数据/example/TASK-001
 server: cluster:/absolute/calculation/path/TASK-001
 exclude:
   - "*.tmp"

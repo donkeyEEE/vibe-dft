@@ -4,12 +4,9 @@
 
 ## 选择已声明的操作
 
-只使用下列匹配的项目批准来源：
-
-- `calculation_templates/dmft-postprocessing/impurity_spectral_function/`：杂质谱函数的 MaxEnt 延拓及其图像；
-- `calculation_templates/dmft-postprocessing/self_energy/maxent/`：自能 MaxEnt 延拓及其图像；
-- `calculation_templates/dmft-postprocessing/self_energy/pade/`：自能 Pade 延拓及其图像；
-- Spec 指定的已批准收敛绘图来源：绘制已同步的轻量收敛表格。
+从项目 `.research/knowledge/` 读取 Spec 指定的实际后处理资料与脚本：杂质谱函数的 MaxEnt、自能 MaxEnt、自能 Pade 或收敛绘图。
+资料可以是原生脚本及依赖，或带元数据说明的多文件原生资料包。
+在本次 Run 私有工作树物化明确的实际文件，保持已声明内部相对路径；不以旧 calculation_templates 目录推断来源。
 
 来源缺失、方法未确定或解析延拓选择发生变化时，停止设计并转交 `$calc-to-spec`。不得改用相邻目录或推断参数。
 

@@ -16,32 +16,33 @@ import pytest
 
 REQUIRED_DT005_ASSETS = {
     "skills/calc-setup/scripts/verify_cluster_profile.sh",
-    "skills/calc-execute/assets/templates/common/run.sh.template",
-    "skills/calc-execute/assets/templates/vasp/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/vasp/scf/run.pbs.template",
-    "skills/calc-execute/assets/templates/vasp/band/run.pbs.template",
-    "skills/calc-execute/assets/templates/vasp/wannier-prerun/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/vasp/wannier-prerun/run.pbs.template",
-    "skills/calc-execute/assets/templates/wannier90/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/wannier90/run.pbs.template",
-    "skills/calc-execute/assets/templates/wannier90/wannier-run.env.template",
-    "skills/calc-execute/assets/templates/tb2j/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/tb2j/run.pbs.template",
-    "skills/calc-execute/assets/templates/vampire/cluster-env.sh.template",
-    "skills/calc-execute/assets/templates/vampire/run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-scf-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-band-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-wannier-prerun-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-wannier-prerun-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-wannier-run.env.template",
+    "skills/calc-setup/assets/initial-library/knowledge/tb2j-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/tb2j-run.pbs.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-cluster-env.sh.template",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-run.pbs.template",
     "skills/calc-execute/scripts/fingerprint_run.py",
+    "skills/calc-execute/scripts/materialize_project_input.py",
     "skills/calc-execute/scripts/calculation-monitor.py",
     "skills/calc-execute/references/remote-completion.md",
     "skills/calc-execute/references/calculation-troubleshooting.md",
     "skills/calc-execute/scripts/probe-run-environment.sh",
     "skills/calc-ssh/scripts/sync/sync_calc_data.py",
     "skills/calc-execute/scripts/vasp/compare_incar_parameters.sh",
-    "skills/calc-execute/scripts/vasp/plot_vasp_band.py",
-    "skills/calc-execute/scripts/wannier90/vest2.py",
-    "skills/calc-execute/scripts/wannier90/plot_wannier_fit_up.py",
-    "skills/calc-execute/scripts/wannier90/plot_wannier_fit_dn.py",
-    "skills/calc-execute/scripts/vampire/plot.py",
-    "skills/calc-execute/scripts/vampire/pack_magnetic_results.sh",
+    "skills/calc-setup/assets/initial-library/knowledge/vasp-plot_vasp_band.py",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-vest2.py",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-plot_wannier_fit_up.py",
+    "skills/calc-setup/assets/initial-library/knowledge/wannier90-plot_wannier_fit_dn.py",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-plot.py",
+    "skills/calc-setup/assets/initial-library/knowledge/vampire-pack_magnetic_results.sh",
 }
 
 
@@ -79,7 +80,12 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
     sources = builder.runtime_files(plugin_root)
     names = _runtime_names(builder, plugin_root)
     assert names == sorted(names)
-    assert len(names) == 98
+    initial_library = plugin_root / "skills/calc-setup/assets/initial-library"
+    assert initial_library.is_dir()
+    assert {
+        path.relative_to(plugin_root).as_posix()
+        for path in initial_library.rglob("*") if path.is_file()
+    } <= set(names)
     assert REQUIRED_DT005_ASSETS <= set(names)
     assert REQUIRED_DT005_ASSETS <= set(builder.REQUIRED_DT005_ASSETS)
     assert {
@@ -90,9 +96,9 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
         "skills/calc-ssh/SKILL.md", "skills/calc-ssh/agents/openai.yaml",
         "skills/calc-ssh/references/sync.md", "skills/calc-ssh/scripts/sync/sync_calc_data.py",
         "skills/domain-research/SKILL.md", "skills/domain-research/agents/openai.yaml",
-        "skills/domain-research/references/research-context.md",
-        "skills/domain-research/references/research-writing.md",
-        "skills/domain-research/references/research-reasoning.md",
+        "skills/calc-setup/assets/initial-library/knowledge/research-concepts.md",
+        "skills/calc-setup/assets/initial-library/writing-materials/research-writing.md",
+        "skills/calc-setup/assets/initial-library/knowledge/research-reasoning.md",
     } <= set(names)
     assert not any(
         set(Path(name).parts) & {".git", ".worktrees", ".scratch", "tests", "__pycache__"}
@@ -125,6 +131,7 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
     expected = (
         "ask-lyz",
         "calc-setup",
+        "calc-rsi",
         "calc-rq",
         "domain-research",
         "calc-to-spec",
@@ -184,7 +191,8 @@ def test_runtime_package_rejects_invalid_sources_and_preserves_existing_outputs(
         ("skills/calc-issue/SKILL.md", "required"),
         ("skills/calc-issue/agents/openai.yaml", "required"),
         ("skills/calc-execute/scripts/fingerprint_run.py", "fingerprint_run.py"),
-        ("skills/calc-execute/assets/templates/common/run.sh.template", "run.sh.template"),
+        ("skills/calc-execute/scripts/materialize_project_input.py", "materialize_project_input.py"),
+        ("skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template", "run.sh.template"),
         ("resources/progress-tracker.md", "required shared resource"),
     )
     cases = [("missing", path, error) for path, error in missing] + [
@@ -284,3 +292,22 @@ def test_safe_extraction_rejects_unsafe_members_and_preserves_destinations(tmp_p
         else:
             assert sentinel.read_bytes() == b"preserve me"
             assert not (destination / "file.txt").exists()
+
+
+def test_runtime_resource_provenance_distinguishes_relative_and_absolute_paths(plugin_root, tmp_path):
+    builder = _load_builder()
+    source = tmp_path / "source.md"
+    for allowed in (
+        "plugins/calc-project/skills/calc-setup/assets/initial-library/knowledge/example.md",
+        "https://example.org/calc-project/skills/calc-setup/SKILL.md",
+    ):
+        source.write_text(allowed)
+        builder._validate_runtime_file(source, tmp_path)
+    for forbidden in (
+        "/home/user/calc-project/skills/calc-setup/SKILL.md",
+        "`/opt/calc-project/resources/project-context.md`",
+        r"C:\Users\user\calc-project\skills\calc-setup\SKILL.md",
+    ):
+        source.write_text(forbidden)
+        with pytest.raises(ValueError, match="absolute resource"):
+            builder._validate_runtime_file(source, tmp_path)

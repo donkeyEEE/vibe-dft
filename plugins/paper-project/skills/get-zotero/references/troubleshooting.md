@@ -8,7 +8,8 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py doctor --json
 
 ## Zotero 不可达
 
-确认 Zotero Desktop 正在本机运行，并检查 `127.0.0.1:23119` 是否可达。Windows Zotero 与 WSL 配合使用时，确认镜像网络允许 WSL 访问该端口。Get Zotero 不创建用户配置文件或修改网络设置。
+操作诊断参考项目 `.research/knowledge/get-zotero-references-troubleshooting.md` 及其来源；缺资料时按 doctor/artifact 的实际错误与 next_step 处理。
+Get Zotero 不创建用户配置文件或修改网络设置。
 
 ## 本地 API 未启用
 
@@ -20,12 +21,8 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py doctor --json
 
 ## PDF 附件不可访问
 
-索引全文、批注和题录可用时继续处理，不因 PDF 路径失败阻断整个条目。只有阅读问题必须核验 PDF 时才处理附件地址。
-
-- 标准 Windows 盘符由 WSL 自动转换，例如 `C:\Papers\a.pdf` → `/mnt/c/Papers/a.pdf`。
-- UNC、网络盘、云盘和自定义挂载需要用户提供 Windows 路径前缀与本地挂载前缀。
-- 非标准挂载无法自动解析时返回结构化限制，不在 Get Zotero 流程中创建路径映射配置。
-- 不扫描磁盘寻找附件，不在普通回复或笔记中暴露完整本地路径。
+操作诊断参考项目 `.research/knowledge/get-zotero-references-troubleshooting.md` 及其来源；缺资料时按 doctor/artifact 的实际错误与 next_step 处理。
+非标准挂载无法解析时返回结构化限制，不创建路径映射配置；不扫描磁盘或在回复/笔记中暴露完整本地路径。
 
 ## 配置解析失败
 

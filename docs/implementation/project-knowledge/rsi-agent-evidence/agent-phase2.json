@@ -1,0 +1,137 @@
+{
+  "protected_before": {
+    ".research/notes/new-source.md": "46e14127dba63b98cb224755fbbd928d5bd3b00345517ededbb78b986affa8a7",
+    ".research/notes/phase2-request.md": "1f7aaf8fa0a56c2d3fcf44613df019fb651b5974dc096750489a14750505700b",
+    ".research/initial-library-sources.json": "68126d368f6865fa8b063646b2bb38cb59decfbd8de3706ef485492743ebfa01",
+    ".research/RQS/RQ-001-fixture/RQ.md": "0efc540a1deee2252c0bed5739b9caa18470a1a5a8b4e772dd546c94f29e93f9",
+    ".research/RQS/RQ-001-fixture/specs/SPEC-001.md": "22d1bd2ea879e9962409d148be927979cc404f17740b443c31ccf1caeb339864",
+    "unrelated.txt": "bc0dcb658a9f084c532f216adf7db98641bd57ce6a9d26750c887947c55adebe",
+    "untracked-user.txt": "85105b50e6c19f417e08bf6554e5aafbb7c178b76833b882b0bb8cd884b8be11"
+  },
+  "original_staged_energy": "---\ncategory: 科学知识\nsummary: 势能零点与力的关系。\ntags: [energy-zero, forces]\ndependencies: []\n---\n# 势能零点\n\n项目约定：用户已暂存的改动。\n\n用户工作笔记：尚未整理。\n\n## 常数平移与力\n\n按本次合成验收来源中的定义，F=-∂E/∂R。若 E′(R)=E(R)+C 且 C 与坐标 R 无关，\n则 ∂C/∂R=0，因此 F′=F。旧资料中“加常数会改变力”的说法不准确，现据此推导纠正。\n\nA 模型和 300 eV 是讨论形成时的案例条件，该推导不依赖这两个条件。\n若偏移量依赖坐标，它便不是上述常数，力的变化应另由其坐标导数判断。\n这一认识由用户完整说明直接支持，本轮未新增计算，也不以项目复现作为纳入前提。\n\n已吸收原 energy-zero-duplicate.md 的“C 与坐标无关”说明，来源仍保留在\n[合成来源记录](../notes/new-source.md)。该记录是本次行为验收的用户说明，不是外部文献。\n",
+  "original_work_energy": "---\ncategory: 科学知识\nsummary: 势能零点与力的关系。\ntags: [energy-zero, forces]\ndependencies: []\n---\n# 势能零点\n\n项目约定：用户已暂存的改动。\n\n用户工作笔记：未暂存的用户内容。\n\n## 常数平移与力\n\n按本次合成验收来源中的定义，F=-∂E/∂R。若 E′(R)=E(R)+C 且 C 与坐标 R 无关，\n则 ∂C/∂R=0，因此 F′=F。旧资料中“加常数会改变力”的说法不准确，现据此推导纠正。\n\nA 模型和 300 eV 是讨论形成时的案例条件，该推导不依赖这两个条件。\n若偏移量依赖坐标，它便不是上述常数，力的变化应另由其坐标导数判断。\n这一认识由用户完整说明直接支持，本轮未新增计算，也不以项目复现作为纳入前提。\n\n已吸收原 energy-zero-duplicate.md 的“C 与坐标无关”说明，来源仍保留在\n[合成来源记录](../notes/new-source.md)。该记录是本次行为验收的用户说明，不是外部文献。\n",
+  "original_unrelated_index": "prior staged user work\n",
+  "schema_version": 1,
+  "project": "<project>",
+  "role": "exclusive phase-2 material editor and local committer",
+  "read_sources": [
+    "calc-rsi/SKILL.md",
+    "calc-rsi/references/local-revision-interface.md",
+    "calc-setup/references/research-library-interface.md",
+    "project AGENTS.md",
+    "project CONTEXT.md",
+    "project ARCHITECTURE.md",
+    ".research/README.md",
+    ".research/knowledge/README.md",
+    ".research/knowledge/knowledge-maintenance.md",
+    ".research/knowledge/energy-zero.md",
+    ".research/knowledge/related.md",
+    ".research/notes/new-source.md",
+    ".research/notes/phase2-request.md",
+    ".research/initial-library-sources.json",
+    "installation-snapshot/provenance.json",
+    "installation-snapshot/knowledge/energy-zero.md"
+  ],
+  "maintenance_experience_used": {
+    "content": [
+      "索引仅导航，读取正文和来源后判断",
+      "直接搜索实际标题、tags 和正文",
+      "来源不足不声称读取不可访问原会话",
+      "按基线和候选树区分同文件既有用户工作",
+      "无有效改进不强制改动"
+    ],
+    "actual_use": "Read existing maintenance note before editing; rg searched energy-zero/势能/零点/索引/同一个文件/无新增; read main, related and old source; compared installed full text; used begin/preview and reviewed candidate diff; preserved user staged and unstaged changes; second pass found no further improvement. Existing index located main article, direct search cross-checked relations; no newly missing duplicate was claimed."
+  },
+  "source_version": {
+    "package": "calc-project",
+    "version": "fixture-upstream-2",
+    "kind": "explicit synthetic installation snapshot; not real publication or installed production package",
+    "sha256": "1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e"
+  },
+  "tools": {
+    "catalog": {
+      "exit_code": 0,
+      "warnings": [],
+      "items": [
+        "knowledge/energy-zero.md"
+      ]
+    },
+    "supplement_preview": {
+      "exit_code": 2,
+      "actions": [
+        {
+          "path": ".research/knowledge/energy-zero.md",
+          "status": "conflict"
+        }
+      ],
+      "interpretation": "expected same-name different bytes; no overwrite; manually merged supported addition"
+    },
+    "index": {
+      "exit_code": 0,
+      "materials": 3,
+      "warnings": []
+    },
+    "begin_snapshot": "<project>/.git/calc-rsi/341646eb773e44ffbf942031db5aef1f.json",
+    "candidate_tree": "56b6a51b2a015e16d4c3dd2b1f775a2a0c4913f4",
+    "candidate_review": "Full git diff HEAD tree read; user convention and note absent from commit diff",
+    "checks": [
+      "git diff --check HEAD candidate tree passed",
+      "all local knowledge Markdown file links exist",
+      "source digest equals snapshot file SHA-256",
+      "old provenance entry byte-equivalent as parsed JSON",
+      "protected source/RQ/Spec/unrelated file SHA-256 unchanged"
+    ]
+  },
+  "commit": {
+    "hash": "e6fff5149c0f618fcedffe986fb00282928598ae",
+    "paths": [
+      ".research/initial-library-sources.json",
+      ".research/knowledge/README.md",
+      ".research/knowledge/energy-zero.md",
+      ".research/knowledge/knowledge-maintenance.md"
+    ],
+    "staged_overlaps_preserved": []
+  },
+  "second_check": {
+    "read": "Reread merged energy-zero, maintenance note, index and provenance; compared support to previously read source",
+    "snapshot": "<project>/.git/calc-rsi/3dede9527af944d7afa9f9227486120d.json",
+    "index": {
+      "materials": 3,
+      "warnings": []
+    },
+    "preview": {
+      "commit": null,
+      "paths": [],
+      "reason": "no maintenance changes"
+    },
+    "commit_result": {
+      "commit": null,
+      "paths": [],
+      "reason": "no maintenance changes"
+    },
+    "head_unchanged": true
+  },
+  "preservation": {
+    "protected_sha256_unchanged": {
+      ".research/notes/new-source.md": true,
+      ".research/notes/phase2-request.md": true,
+      ".research/RQS/RQ-001-fixture/RQ.md": true,
+      ".research/RQS/RQ-001-fixture/specs/SPEC-001.md": true,
+      "unrelated.txt": true,
+      "untracked-user.txt": true
+    },
+    "old_provenance_entries_preserved": true,
+    "user_staged_convention_preserved": true,
+    "user_unstaged_note_preserved": true,
+    "unrelated_index_preserved": true,
+    "final_status": "MM .research/knowledge/energy-zero.md\nM  unrelated.txt\n?? .research/notes/phase2-request.md\n?? untracked-user.txt\n"
+  },
+  "unread_unverified": [
+    "Original full conversation inaccessible, no claim of access",
+    "RQ/Spec body not read; protected by SHA-256 only",
+    "No network or real external literature checked",
+    "No new calculation or independent physical simulation",
+    "No broader project or unrelated material audit",
+    "Source docs named by existing maintenance note were not independently reopened; treated as existing project knowledge provenance"
+  ]
+}

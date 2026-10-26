@@ -8,14 +8,75 @@
 
 ## Skill 收录与调用
 
-**Skill roster**:
-一个插件当前收录的 skill 集合，以该插件下实际存在的 `skills/*/SKILL.md` 为唯一事实源。
-
 **调用策略（Invocation Policy）**:
 Skill 是否允许 Codex 隐式选择的运行时策略；默认允许隐式调用，仅限用户主动调用的入口在 `agents/openai.yaml` 声明 `allow_implicit_invocation: false`。
 
-**Skill Incubator**:
-可安装、可发布并允许正常调用的通用 skill 试验场。Skill 是否继续留在其中或形成独立插件，由维护者根据领域边界、依赖与发布需要逐项决定。
+## 参考项目术语
+
+**AICC**：
+本仓库中对 [AI-Computational-Chemist 项目](reference/AI-Computational-Chemist/)的代指。
+
+## 项目本地知识与资产分类
+
+以下术语用于项目知识和资源归属。科学/工具知识及项目可适配计算资产在项目维护；
+写作 skill 的通用方法、模板和图件素材与所属 skill 共置。项目 writing-materials 保留
+domain-research 的写作指南及项目自行积累的补充材料。
+
+**科学知识**：
+科学概念、公式、物理解释、理论与计算方法等帮助理解和开展研究的知识。
+综合指南属于科学知识，与科学方法类似，可以结合知识解释、操作步骤和工作约定指导研究，
+无须仅因包含多种内容而强行拆分。
+_Avoid_: 科学知识与方法（作为分类名称）
+
+**工具知识**：
+软件与工具的使用指南、参数说明、操作步骤、排障方法及实践经验。
+_Avoid_: 软件使用指南、排障与实践经验（作为独立分类名称）
+
+**写作方法和素材**：
+科学写作的论证与组织方法，以及供参考、改写或复用的范例和素材，包括论文、研究笔记、
+审稿回复等写作场景。实际研究产出的笔记、论文和回复信仍作为各自的研究成果保存。
+_Avoid_: 写作方法与范例（作为分类名称）
+
+**模板和脚本**：
+项目工作中使用、可由人和 AI 按需共同修改的模板与脚本，包括执行模板、PBS 作业模板、
+软件启动模板及计算辅助脚本。后续任务使用适用的项目版本，已执行 Run 的输入保留原记录。
+skill 自带工具及其调用契约仍由插件维护。
+_Avoid_: 执行模板和脚本（作为分类名称）
+
+知识纳入与修订以有来源支持为基本要求，不要求项目自行复现或额外计算验证。
+按实际情况保留来源及其支持的认识；项目实践和进一步推断与来源结论区分表达。
+后续使用反馈用于持续改善知识，不作为纳入知识库的前置验证门槛。
+该要求不改变 RQ、Spec 和 Run 各自的科学验收标准。
+
+用户后续明确调整：写作素材已迁回所属 skill，唯独 domain-research 的 `research-writing.md` 仍由项目初始库分发；项目自行积累的补充材料继续保存在 `.research/writing-materials/`。计算 knowledge 的归属保持。PPT 专用素材仍留所属 skill，yuanzhuo-skill 与 Cangjie 均保持不变。
+
+完整机制、全技能迁移批次、回退和验收要求见 [项目知识库设计](docs/design/project-knowledge.md)，
+决策沿革见 [ADR-0023](docs/adr/0023-maintain-reusable-knowledge-in-projects.md)。
+开发任务、测试与完成判据见 [开发测试 Spec](docs/specs/project-knowledge-development.md)；当前状态为 active，初始资料库已建立，calc-setup 的研究结构、资料补充与索引接口及 calc-rsi 的整理/本地修订已实现；四插件消费者已改接项目资料；D09 已按用户缩减范围完成集成检查与验收收口；D08 无脚本迁移流程尚待实际验证，整体仍 active。
+
+## 计算项目文档组织（目标设计）
+
+项目根保留 `AGENTS.md`、`CONTEXT.md` 和 `ARCHITECTURE.md`。
+`ARCHITECTURE.md` 记录包括 `.research/` 各目录在内的目录职责、数据边界和配置入口。
+研究文档集中到 `.research/`：
+
+- `RQS/`：直接存放项目内统一编号的 `RQ-001-<slug>/` 等目录；每个 RQ 保留
+  `RQ.md`、按需创建的 `RQ-CONTEXT.md`、Specs 和派生进度记录。
+- `ISSUES/`：项目内统一编号的待探究问题记录。
+- `knowledge/`：平铺科学知识、工具知识、案例、模板和脚本，以元数据表达分类与关联。
+- `writing-materials/`：domain-research 写作指南及项目自行积累的补充材料；其他写作 skill 的通用方法、模板和图件素材留所属 skill。
+- `notes/`：自由记录的临时计算笔记，不要求固定模板、编号或状态。
+- `outputs/`：实际研究成果，包括文献笔记、结果分析、图表、阶段汇总、论文和回复信。
+
+集群环境配置按需创建于 `.research/software-profiles.md`，由根 `ARCHITECTURE.md` 指向。
+`.research/README.md` 是研究文档总导航及使用协议，通过链接引用 `ARCHITECTURE.md` 中的目录职责，
+规定资料查找、阅读、引用和修订约定，
+由根 `AGENTS.md` 指向；`knowledge/README.md` 只负责知识资料导航。
+临时笔记中的可复用认识按需提炼到 `knowledge/`，正式分析或汇报整理到 `outputs/`，
+值得独立探究的问题进入 `ISSUES/`，各记录通过链接关联。
+
+数据根名称采用 `原始数据/`，其内部计算目录组织方式保持不变。
+四插件已按上述组织改接；D09 集成检查已收口；旧项目显式迁移新流程尚待实际验证。
 
 ## 讨论与论述术语
 
@@ -32,13 +93,21 @@ Skill 是否允许 Codex 隐式选择的运行时策略；默认允许隐式调�
 
 讨论失焦与讨论过焦需要平衡：依据讨论目标和阶段分配关注与篇幅，既保留核心问题的主次，也容纳能改善判断、支持决策或打开有价值方向的扩展。
 
+**无效前提**：
+在知识提炼或修订时，将缺乏实际约束依据的条件写成知识成立或适用的必要前提，
+使原本可能迁移到其他情境的认识受到不必要的限制。
+来源案例的模型、参数或环境说明知识在哪里得到验证，不自动构成适用边界；
+只有影响作用机制、结果含义或实际使用的条件，才应作为适用限制。
+知识的概括程度依据机制、证据及反例判断，同时区分已验证范围与合理预期的可迁移范围。
+例如，某项 VASP 排障做法在一次模型与参数配置下成功，不应仅凭该来源情境就限定其只在该配置下有效。
+
 **逻辑洁癖**：
 为使论述在所有潜在反驳下都站得住，过度补齐前提、排除例外和限定措辞，超出了当前讨论所需的严谨程度。它容易把“还存在可追问之处”当成“尚不能明确判断”，把“可能有影响”的次要因素赋予接近主要证据的权重。
 逻辑洁癖是讨论失焦的一种来源：追求论证的无懈可击，超过了对问题主次和实际分量的判断。依据因素的实际影响分配关注；影响可忽略时略过，影响有限时简短交代，已说明的因素在出现新证据或讨论目标改变时再展开。
 
 ## Calc Project 计算插件术语
 
-`plugins/calc-project` 是可安装计算工作流插件。运行时计算模板和确定性辅助脚本属于唯一消费者 `calc-execute`，不属于插件共享资源。
+`plugins/calc-project` 是可安装计算工作流插件。项目可适配模板脚本由 `calc-setup` 单一初始库分发，初始化后由 Calc 消费者读取项目知识版本；确定性工具及其接口仍由 `calc-execute` 等 owning skill 维护。
 
 **项目上下文（Project Context）**：
 项目根目录 `CONTEXT.md` 中的项目级领域词汇与共用概念，由 `dev-engineering:domain-modeling` 维护。
@@ -50,7 +119,7 @@ RQ 上下文收录本研究已确认的关键术语；项目与插件已有定�
 _Avoid_: RQ.md 的 Context 章节，项目上下文
 
 **RQ配置**:
-每个 RQ 用于存放 `RQ.md` 与已发布 Spec 的配置化存储约定；RQ 属于一条计算研究主线，本地 Markdown adapter 下对应 `<project-root>/01<main-line-slug>/01-rqs/<rq-id>-<slug>/`，不是独立状态文档。
+每个 RQ 用于存放 `RQ.md` 与已发布 Spec 的配置化存储约定；RQ 属于一条计算研究主线，目标设计中本地 Markdown adapter 对应 `<project-root>/.research/RQS/<rq-id>-<slug>/`，RQ 在项目内统一编号；旧研究主线下的 `01-rqs/` 仅由显式迁移流程处理。RQ配置不是独立状态文档。
 _Avoid_: Tracker 数据库，进度缓存，session registry
 
 **Spec 设计模式（Spec Design Mode）**:
@@ -109,7 +178,7 @@ _Avoid_: ask-dnk（当前名称）
 
 ## Paper Project
 
-`plugins/paper-project` 面向学术研究与论文工作；写作资源全部下放到实际消费它们的 skill 的 `references/`，不保留插件级 `resources/`。
+`plugins/paper-project` 面向学术研究与论文工作；写作方法、模板、图件素材、核心流程与自带工具均与 consuming skill 共置，不保留 Paper 插件级 `resources/`。阅读/OCR 等已迁入 knowledge 的工具知识继续使用项目版本。domain-research 的写作指南及用户积累的补充材料可从项目 `.research/writing-materials/` 读取。
 
 **Zotero 变更授权（Zotero Change Authorization）**：
 用户对具体库、对象、操作与修改内容的授权；明确指令本身可以构成授权，宽泛整理请求先批准具体方案。删除与文件覆盖须单独授权。
@@ -153,12 +222,12 @@ _Avoid_: 训练数据集、临时样本集
 
 **插件共享资源（plugin-shared resource）**由同一插件内至少两个活动 skill 实际消费，位于 `plugins/<plugin>/resources/`。共享目录 README 记录消费者，但不提供运行时发现索引。
 
-Paper Project 不采用插件共享资源：即使另一插件中的 skill 使用相同内容，各插件也各自维护 skill-owned 副本，运行时不跨插件读取文件。Calc Project 当前也没有插件共享计算模板；所有运行时模板都与唯一消费者 `calc-execute` 共置。
+Paper Project 不采用插件共享资源：即使另一插件中的 skill 使用相同内容，各插件也各自维护 skill-owned 副本，运行时不跨插件读取文件。Calc Project 的项目计算模板只在 `calc-setup` 初始库分发，运行时消费 `.research/knowledge/` 版本，不维护 `calc-execute` 模板副本。
 
 **Skill 可执行接口（Skill Executable Interface）**：由 owning skill 提供、其他 skill 通过命令行调用的版本化行为 seam。实现及辅助资源仍归 owning skill；消费者只依赖命令、输入、输出与错误契约，不导入 sibling skill 的实现模块。Paper Project 的 `get-zotero content` 是此类接口，`get-notes` 与 `citation-validator` 通过它消费只读 Zotero artifact，因此不构成插件共享资源。
 _Avoid_: sibling 共享脚本、插件共享资源、跨 skill Python 导入
 
-当前没有 formal、candidate 或 incubating 资源状态，也没有通用知识消费协议或项目初始化机制。历史材料只可留在历史文档或 Cangjie 明确标记为非执行的 `references/legacy/`。
+当前不引入 formal、candidate 或 incubating 资源状态。项目知识初始化与 calc-rsi 已实施，四插件消费协议已改接；D09 已完成缩减后的集成检查与证据收口，旧项目迁移新流程仍未完成实际验收。历史材料继续保留在历史文档或 Cangjie 明确标记为非执行的 `references/legacy/`。
 
 ## OSM Project
 

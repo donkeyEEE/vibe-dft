@@ -1,0 +1,104 @@
+commit e6fff5149c0f618fcedffe986fb00282928598ae
+Author:     Behavior fixture <fixture@local.invalid>
+AuthorDate: Mon Oct 26 12:05:57 2026 +0800
+Commit:     Behavior fixture <fixture@local.invalid>
+CommitDate: Mon Oct 26 12:05:57 2026 +0800
+
+    Integrate fixture energy-zero update and record maintenance feedback
+
+diff --git a/.research/initial-library-sources.json b/.research/initial-library-sources.json
+index c18e959..4110e11 100644
+--- a/.research/initial-library-sources.json
++++ b/.research/initial-library-sources.json
+@@ -1,6 +1,26 @@
+ {
+   "schema_version": 1,
+   "sources": {
++    "knowledge/energy-zero.md": {
++      "integration": {
++        "added": "fixed-time force invariance for spatially independent C(t), with local-conclusion boundary",
++        "mode": "merged-with-existing-project-material",
++        "preserved_project_content": "constant-shift derivation, case context, project convention and work note",
++        "preserved_project_sources": [
++          ".research/notes/new-source.md"
++        ],
++        "source_kind": "explicit synthetic installation snapshot; not an external publication"
++      },
++      "origin": {
++        "dependencies": [],
++        "source": "synthetic-user-explanation-in-installation-snapshot",
++        "source_revision": "fixture-upstream-2",
++        "source_sha256": "1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e"
++      },
++      "package": "calc-project",
++      "package_version": "fixture-upstream-2",
++      "seed_sha256": "1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e"
++    },
+     "knowledge/knowledge-maintenance.md": {
+       "origin": {
+         "changes": "new method synthesis from accepted project-knowledge design and F5; no claim of a baseline-commit source",
+diff --git a/.research/knowledge/README.md b/.research/knowledge/README.md
+index 0c09686..17f8830 100644
+--- a/.research/knowledge/README.md
++++ b/.research/knowledge/README.md
+@@ -8,5 +8,5 @@
+ 
+ ## 科学知识
+ 
+-- [energy-zero.md](energy-zero.md) — energy-zero、forces
++- [energy-zero.md](energy-zero.md) — energy-zero、forces、time-dependent
+ - [related.md](related.md) — related
+diff --git a/.research/knowledge/energy-zero.md b/.research/knowledge/energy-zero.md
+index f104d9e..15078c5 100644
+--- a/.research/knowledge/energy-zero.md
++++ b/.research/knowledge/energy-zero.md
+@@ -1,7 +1,7 @@
+ ---
+ category: 科学知识
+-summary: 势能零点与力的关系。
+-tags: [energy-zero, forces]
++summary: 空间独立势能偏移与力的关系，包含时间依赖偏移的固定时刻结论。
++tags: [energy-zero, forces, time-dependent]
+ dependencies: []
+ ---
+ # 势能零点
+@@ -21,3 +21,18 @@ A 模型和 300 eV 是讨论形成时的案例条件，该推导不依赖这两
+ 
+ 已吸收原 energy-zero-duplicate.md 的“C 与坐标无关”说明，来源仍保留在
+ [合成来源记录](../notes/new-source.md)。该记录是本次行为验收的用户说明，不是外部文献。
++
++
++## 时间依赖偏移的固定时刻结论
++
++本次指定的合成安装包进一步明确，力取固定时刻的空间梯度 F(R,t)=-∂E(R,t)/∂R。
++若 E′(R,t)=E(R,t)+C(t)，且 C(t) 与空间坐标 R 无关，则固定时刻 ∂C(t)/∂R=0，
++因此 F′(R,t)=F(R,t)。这与上文常数平移的推导一致，并将其扩展到时间依赖偏移。
++这一局部结论本身不能推出所有随时间演化的物理量均不受影响；若偏移依赖坐标，
++仍须保留其空间梯度贡献。保留上述项目推导、案例说明及原合成来源，不将安装包新说明视作项目新计算。
++
++新增依据：用户指定的合成安装包快照 `calc-rsi-agent-5_0a4fff-installation-snapshot`，
++包名 `calc-project`，版本 `fixture-upstream-2`，文件 `knowledge/energy-zero.md`；
++来源标识 `synthetic-user-explanation-in-installation-snapshot`，来源修订 `fixture-upstream-2`，
++来源 SHA-256 `1e8c3e6f512e0c7982571ff91f85f2b67e4bc9879ba15147bfa142e2913a9b5e`。
++这是本次用户提供的完整合成说明，非真实外部文献；本轮读取其原文和 `provenance.json` 后整合，未查询网络。
+diff --git a/.research/knowledge/knowledge-maintenance.md b/.research/knowledge/knowledge-maintenance.md
+index ccd515f..1494ee2 100644
+--- a/.research/knowledge/knowledge-maintenance.md
++++ b/.research/knowledge/knowledge-maintenance.md
+@@ -41,3 +41,16 @@ dependencies: []
+ 
+ 来源：[本轮合成来源记录](../notes/new-source.md)中的明确反馈及本轮实际文件检查。
+ 此处仅记录本次检索和整合经验，不声称已在其他项目验证。
++
++
++## 第二次整理对维护经验的使用
++
++更新零点资料时，先读本页的检索、来源和精确提交经验，再用标题、tags 与正文检索实际文件，
++定位并读取 energy-zero 主资料、关联入口和旧合成来源。已有索引能定位主资料；直接检索帮助
++核对它与维护反馈、关联入口的关系。本轮未发现新的重复资料，不据此声称再次发现了索引遗漏。
++比较项目推导与指定安装包原文后，保留原推导、案例和引用，补入时间依赖偏移的固定时刻结论，
++同时记明包版本与来源；没有把“力不变”扩张为“所有物理量不变”。
++
++同文件已有暂存约定和未暂存笔记，本轮按编辑前基线与候选树核对，仅提交本轮整合。
++此反馈来自本轮实际检索、阅读和比较，以及[第二次完整请求](../notes/phase2-request.md)；
++未读取不可访问的原始会话，未在其他项目验证此维护效果。

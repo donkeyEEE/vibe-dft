@@ -1,0 +1,1 @@
+Synthetic source, not a published paper. Define force F=-dE/dR. For E_new(R)=E(R)+C with C independent of R, dC/dR=0 and F_new=F. This is a mathematical statement; no numerical material calculation is reported.

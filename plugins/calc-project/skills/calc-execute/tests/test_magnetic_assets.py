@@ -8,9 +8,23 @@ from pathlib import Path
 
 import pytest
 
-TEMPLATE_ROOT = Path("skills/calc-execute/assets/templates")
 SCRIPT_ROOT = Path("skills/calc-execute/scripts")
 VEST2_SHA256 = "8b428964bd23dc869a24b5b19fa5978c367ea3ce95378f127cf8005ec39174bb"
+
+
+
+def _upstream_asset_bytes(path: Path) -> bytes:
+    body = path.read_bytes()
+    if b"# category:" in b"".join(body.splitlines(keepends=True)[:4]):
+        # Permit only distribution metadata and the reviewed obsolete shebang
+        # comment normalization. Every other upstream source byte is checked.
+        body = b"".join(
+            line for line in body.splitlines(keepends=True)
+            if not line.startswith((b"# category:", b"# summary:", b"# tags:", b"# dependencies:", b"# Source:"))
+        )
+        if path.name in {"vest2.py", "wannier90-vest2.py"}:
+            body = body.replace(b"#!/usr/bin/env python3", b"#!/share/pyenv/bin/python3")
+    return body
 
 
 def _write_executable(path: Path, text: str) -> None:
@@ -34,7 +48,7 @@ def _make_run(tmp_path: Path, name: str) -> Path:
     return run
 
 
-def _prepare_vampire_run(plugin_root: Path, tmp_path: Path, executable: Path, name: str) -> Path:
+def _prepare_vampire_run(project_assets: Path, tmp_path: Path, executable: Path, name: str) -> Path:
     run = _make_run(tmp_path, name)
     inputs = run / "inputs"
     (inputs / "cluster-env.sh").write_text(f'export VAMPIRE_EXE="{executable}"\n')
@@ -42,7 +56,7 @@ def _prepare_vampire_run(plugin_root: Path, tmp_path: Path, executable: Path, na
     (inputs / "vampire.UCF").write_text("ucf\n")
     (inputs / "vampire.mat").write_text("material\n")
     (inputs / "plot.py").write_bytes(
-        (plugin_root / SCRIPT_ROOT / "vampire/plot.py").read_bytes()
+        (project_assets / "vampire-plot.py").read_bytes()
     )
     manifest = "".join(
         f"{hashlib.sha256((inputs / model).read_bytes()).hexdigest()}  {model}\n"
@@ -53,13 +67,13 @@ def _prepare_vampire_run(plugin_root: Path, tmp_path: Path, executable: Path, na
 
 
 
-def test_magnetic_asset_provenance_plotting_and_scientific_boundaries(plugin_root, tmp_path):
+def test_magnetic_asset_provenance_plotting_and_scientific_boundaries(plugin_root, project_assets, tmp_path):
     root = tmp_path
-    # Vest2 is byte identical and runs noninteractively.
+    # Vest2 preserves upstream code (apart from reviewed distribution metadata) and runs noninteractively.
     tmp_path = root / 'vest2_is_byte_identical_and_runs_noninteractively'
     tmp_path.mkdir()
-    script = plugin_root / SCRIPT_ROOT / "wannier90/vest2.py"
-    assert hashlib.sha256(script.read_bytes()).hexdigest() == VEST2_SHA256
+    script = project_assets / "wannier90-vest2.py"
+    assert hashlib.sha256(_upstream_asset_bytes(script)).hexdigest() == VEST2_SHA256
     (tmp_path / "DOSCAR").write_text("1\n2\n3\n4\n5\n0 0 0 0.5\n")
     (tmp_path / "BAND.dat").write_text(
         "# header\n# a b c 2 1\n# columns\n0 1.0 2.0\n1 1.5 2.5\n"
@@ -75,20 +89,20 @@ def test_magnetic_asset_provenance_plotting_and_scientific_boundaries(plugin_roo
     # Migrated assets match accepted hashes.
     expected = {
         "skills/calc-execute/scripts/vasp/compare_incar_parameters.sh": "fcbff4b79759e677bd886918004b62e6e3d02aa48cb7f614152934f8ad9f4141",
-        "skills/calc-execute/scripts/vasp/plot_vasp_band.py": "16a814d3b4aaf7148994461fd87959b3eaf2729b8b206b4a45d4751e428517ff",
-        "skills/calc-execute/scripts/wannier90/vest2.py": VEST2_SHA256,
-        "skills/calc-execute/scripts/wannier90/plot_wannier_fit_up.py": "8c8cd6435fe79107a34b7d7b24b0938c65ef4fd2ff105e2184fdf588bbb3d332",
-        "skills/calc-execute/scripts/wannier90/plot_wannier_fit_dn.py": "f8943842e5c49d51ce069e0d7c3c9b7545ea31d58d7e3d8c08812ce16beebbc4",
-        "skills/calc-execute/scripts/vampire/plot.py": "eec9ac3fa6cb8445f8958c01382f89d934e37e55bed860088000f9888e83d8f5",
-        "skills/calc-execute/scripts/vampire/pack_magnetic_results.sh": "5e31889219ebeae18aa6390aa154a46cf3f60810332d7933af022fa9912f510e",
-        "skills/calc-execute/assets/templates/wannier90/wannier-run.env.template": "e4c4385530b764c380e068dd13608e098a96ae38be2ce4acc2549083a0b0d497",
+        "vasp-plot_vasp_band.py": "16a814d3b4aaf7148994461fd87959b3eaf2729b8b206b4a45d4751e428517ff",
+        "wannier90-vest2.py": VEST2_SHA256,
+        "wannier90-plot_wannier_fit_up.py": "8c8cd6435fe79107a34b7d7b24b0938c65ef4fd2ff105e2184fdf588bbb3d332",
+        "wannier90-plot_wannier_fit_dn.py": "f8943842e5c49d51ce069e0d7c3c9b7545ea31d58d7e3d8c08812ce16beebbc4",
+        "vampire-plot.py": "eec9ac3fa6cb8445f8958c01382f89d934e37e55bed860088000f9888e83d8f5",
+        "vampire-pack_magnetic_results.sh": "5e31889219ebeae18aa6390aa154a46cf3f60810332d7933af022fa9912f510e",
+        "wannier90-wannier-run.env.template": "e4c4385530b764c380e068dd13608e098a96ae38be2ce4acc2549083a0b0d497",
     }
     for target, digest in expected.items():
-        assert hashlib.sha256((plugin_root / target).read_bytes()).hexdigest() == digest
+        assert hashlib.sha256(_upstream_asset_bytes(plugin_root / target if target.startswith("skills/") else project_assets / target)).hexdigest() == digest
 
     # Wannier window template names the run local pbs.
-    template = plugin_root / TEMPLATE_ROOT / "wannier90/wannier-run.env.template"
-    first_line = template.read_text(encoding="utf-8").splitlines()[0]
+    template = project_assets / "wannier90-wannier-run.env.template"
+    first_line = _upstream_asset_bytes(template).decode("utf-8").splitlines()[0]
     assert first_line == "# Fill all eight values before submitting inputs/run.pbs."
 
     # All plot helpers run on synthetic data.
@@ -99,7 +113,7 @@ def test_magnetic_asset_provenance_plotting_and_scientific_boundaries(plugin_roo
     band.write_text("0 0\n1 1\n\n0 0.5\n1 1.5\n")
     vasp_png = tmp_path / "vasp.png"
     subprocess.run([
-        "python3", str(plugin_root / SCRIPT_ROOT / "vasp/plot_vasp_band.py"),
+        "python3", str(project_assets / "vasp-plot_vasp_band.py"),
         "--input", str(band), "--output", str(vasp_png),
     ], check=True, env=env)
     assert vasp_png.stat().st_size > 0
@@ -111,7 +125,7 @@ def test_magnetic_asset_provenance_plotting_and_scientific_boundaries(plugin_roo
         (tmp_path / f"wannier90.{index}_band.dat").write_text("0 0.5\n1 1.0\n  \n")
         output = tmp_path / f"fit-{spin}.png"
         subprocess.run([
-            "python3", str(plugin_root / SCRIPT_ROOT / f"wannier90/plot_wannier_fit_{spin}.py"),
+            "python3", str(project_assets / f"wannier90-plot_wannier_fit_{spin}.py"),
             "--emin", "-1", "--emax", "1", "--doscar", "DOSCAR",
             "--vest-band", vest, "--output", str(output),
         ], cwd=tmp_path, check=True, env=env)
@@ -123,7 +137,7 @@ def test_magnetic_asset_provenance_plotting_and_scientific_boundaries(plugin_roo
     )
     vampire_png = tmp_path / "vampire.png"
     subprocess.run([
-        "python3", str(plugin_root / SCRIPT_ROOT / "vampire/plot.py"),
+        "python3", str(project_assets / "vampire-plot.py"),
         "--input", str(vampire_data), "--output", str(vampire_png),
     ], check=True, env=env)
     assert vampire_png.stat().st_size > 0
@@ -139,7 +153,7 @@ def test_magnetic_asset_provenance_plotting_and_scientific_boundaries(plugin_roo
     assert "未经批准的方向只要有一项不同，就阻止流程" in mae and "$calc-to-spec" in mae
     assert "值发生变化、两边共享、缺失或顺序错误都会阻止流程" in windows and "$calc-to-spec" in windows
 
-def test_wannier_windows_and_tb2j_handoff(plugin_root, tmp_path):
+def test_wannier_windows_and_tb2j_handoff(plugin_root, project_assets, tmp_path):
     root = tmp_path
     # Wannier90 pbs preserves per spin windows and outputs.
     tmp_path = root / 'wannier90_pbs_preserves_per_spin_windows_and_outputs'
@@ -164,7 +178,7 @@ printf 'converged\n' > "${seed}.wout"
         "export DN_DIS_WIN_MIN=-3\nexport DN_DIS_WIN_MAX=3\nexport DN_DIS_FROZ_MIN=-1.5\nexport DN_DIS_FROZ_MAX=1.5\n"
     )
     for name in ("plot_wannier_fit_up.py", "plot_wannier_fit_dn.py"):
-        (inputs / name).write_bytes((plugin_root / SCRIPT_ROOT / "wannier90" / name).read_bytes())
+        (inputs / name).write_bytes((project_assets / ("wannier90-" + name)).read_bytes())
     for spin in (1, 2):
         (inputs / f"wannier90.{spin}.win").write_text("num_wann = 2\n")
         for suffix in ("amn", "mmn", "eig"):
@@ -177,7 +191,7 @@ printf 'converged\n' > "${seed}.wout"
     before = {p.name: p.read_bytes() for p in inputs.iterdir()}
     env = {"PATH": f"{commands}{os.pathsep}{os.environ['PATH']}", "PLOT_EMIN": "-2", "PLOT_EMAX": "2"}
 
-    result = _run_pbs(plugin_root / TEMPLATE_ROOT / "wannier90/run.pbs.template", run, env)
+    result = _run_pbs(project_assets / "wannier90-run.pbs.template", run, env)
 
     assert result.returncode == 0, result.stderr
     assert "dis_win_min = -2" in (run / "outputs/wannier90.1.win").read_text()
@@ -185,7 +199,7 @@ printf 'converged\n' > "${seed}.wout"
     for name in ("wannier90.1.wout", "wannier90.2.wout", "wannier90.1_hr.dat", "wannier90.2_hr.dat", "wannier90.1_centres.xyz", "wannier90.2_centres.xyz", "band_structure-up.png", "band_structure-dn.png"):
         assert (run / "outputs" / name).stat().st_size > 0
     assert {p.name: p.read_bytes() for p in inputs.iterdir()} == before
-    template_text = (plugin_root / TEMPLATE_ROOT / "wannier90/run.pbs.template").read_text()
+    template_text = (project_assets / "wannier90-run.pbs.template").read_text()
     assert "test -s wannier90.1.wout" in template_text
     assert "test -s wannier90.2.wout" in template_text
 
@@ -196,7 +210,7 @@ printf 'converged\n' > "${seed}.wout"
     inputs = run / "inputs"
     (inputs / "cluster-env.sh").write_text("export WANNIER90_EXE=/bin/true\n")
     (inputs / "wannier-run.env").write_text("export UP_DIS_WIN_MIN=-2\n")
-    result = _run_pbs(plugin_root / TEMPLATE_ROOT / "wannier90/run.pbs.template", run)
+    result = _run_pbs(project_assets / "wannier90-run.pbs.template", run)
     assert result.returncode != 0
 
     # Tb2j pbs uses declared fermi and kmesh and requires handoff.
@@ -221,7 +235,7 @@ printf 'output:material-magnetisation\n' > TB2J_results/Vampire/input
     for name in ("wannier90.1_hr.dat", "wannier90.2_hr.dat", "wannier90.1_centres.xyz", "wannier90.2_centres.xyz"):
         (inputs / name).write_text("handoff\n")
     before = {path.name: path.read_bytes() for path in inputs.iterdir()}
-    template_text = (plugin_root / TEMPLATE_ROOT / "tb2j/run.pbs.template").read_text()
+    template_text = (project_assets / "tb2j-run.pbs.template").read_text()
     template_text = template_text.replace("__TB2J_RCUT__", "8.0").replace("__TB2J_KMESH__", "4 4 1").replace("__TB2J_ELEMENTS__", "Fe").replace("__TB2J_EMIN__", "-5").replace("__TB2J_EMAX__", "5")
     rendered = tmp_path / "tb2j.pbs"
     rendered.write_text(template_text)
@@ -253,7 +267,7 @@ printf 'output:material-magnetisation\n' > TB2J_results/Vampire/input
     ],
 )
 def test_wannier_task_diagnostics_and_required_outputs(
-    plugin_root, tmp_path, fit_plot, diagnostic_inputs, band_output,
+    plugin_root, project_assets, tmp_path, fit_plot, diagnostic_inputs, band_output,
     missing_core, expected_success,
 ):
     run = _make_run(tmp_path, "RUN-wannier")
@@ -297,7 +311,7 @@ if test "$FAKE_BAND_OUTPUT" = 1; then printf 'band\\n' > "${seed}_band.dat"; fi
             )
     before = {p.name: p.read_bytes() for p in inputs.iterdir()}
     result = _run_pbs(
-        plugin_root / TEMPLATE_ROOT / "wannier90/run.pbs.template", run,
+        project_assets / "wannier90-run.pbs.template", run,
         {
             "PATH": f"{commands}{os.pathsep}{os.environ['PATH']}",
             "FAKE_WANNIER_CALLS": str(calls),
@@ -319,7 +333,7 @@ if test "$FAKE_BAND_OUTPUT" = 1; then printf 'band\\n' > "${seed}_band.dat"; fi
         assert not calls.exists()
 
 
-def test_vampire_model_manifest_output_and_result_packaging(plugin_root, tmp_path):
+def test_vampire_model_manifest_output_and_result_packaging(plugin_root, project_assets, tmp_path):
     root = tmp_path
     # Vampire pbs checks model bytes and named columns.
     tmp_path = root / 'vampire_pbs_checks_model_bytes_and_named_columns'
@@ -336,8 +350,8 @@ fi
 """)
 
     env = {"PATH": f"{commands}{os.pathsep}{os.environ['PATH']}"}
-    template = plugin_root / TEMPLATE_ROOT / "vampire/run.pbs.template"
-    run = _prepare_vampire_run(plugin_root, tmp_path, commands / "vampire", "RUN-vampire")
+    template = project_assets / "vampire-run.pbs.template"
+    run = _prepare_vampire_run(project_assets, tmp_path, commands / "vampire", "RUN-vampire")
     before = {path.name: path.read_bytes() for path in (run / "inputs").iterdir()}
     result = _run_pbs(template, run, env)
     assert result.returncode == 0, result.stderr
@@ -345,11 +359,11 @@ fi
     assert (run / "logs/model-source.sha256").read_text() == (run / "outputs/model-copy.sha256").read_text()
     assert {path.name: path.read_bytes() for path in (run / "inputs").iterdir()} == before
 
-    changed = _prepare_vampire_run(plugin_root, tmp_path, commands / "vampire", "RUN-vampire-changed")
+    changed = _prepare_vampire_run(project_assets, tmp_path, commands / "vampire", "RUN-vampire-changed")
     (changed / "inputs/vampire.mat").write_text("altered model\n")
     assert _run_pbs(template, changed, env).returncode != 0
 
-    malformed = _prepare_vampire_run(plugin_root, tmp_path, commands / "vampire", "RUN-vampire-malformed")
+    malformed = _prepare_vampire_run(project_assets, tmp_path, commands / "vampire", "RUN-vampire-malformed")
     assert _run_pbs(template, malformed, {**env, "MALFORMED_VAMPIRE": "1"}).returncode != 0
 
     # Vampire rejects an omitted manifest entry before execution.
@@ -362,12 +376,12 @@ fi
         commands / "vampire",
         '#!/bin/bash\nprintf "called\\n" >> "$FAKE_VAMPIRE_CALLS"\nprintf "#output:temperature output:mean-magnetisation-length\\n100 .9\\n" > output\n',
     )
-    run = _prepare_vampire_run(plugin_root, tmp_path, commands / "vampire", "RUN-vampire-omitted")
+    run = _prepare_vampire_run(project_assets, tmp_path, commands / "vampire", "RUN-vampire-omitted")
     manifest = (run / "inputs/model-source.sha256").read_text().splitlines()
     (run / "inputs/model-source.sha256").write_text(manifest[0] + "\n")
 
     result = _run_pbs(
-        plugin_root / TEMPLATE_ROOT / "vampire/run.pbs.template",
+        project_assets / "vampire-run.pbs.template",
         run,
         {"PATH": f"{commands}{os.pathsep}{os.environ['PATH']}", "FAKE_VAMPIRE_CALLS": str(calls)},
     )
@@ -385,7 +399,7 @@ fi
         commands / "vampire",
         '#!/bin/bash\nprintf "called\\n" >> "$FAKE_VAMPIRE_CALLS"\nprintf "#output:temperature output:mean-magnetisation-length\\n100 .9\\n" > output\n',
     )
-    run = _prepare_vampire_run(plugin_root, tmp_path, commands / "vampire", "RUN-vampire-absolute")
+    run = _prepare_vampire_run(project_assets, tmp_path, commands / "vampire", "RUN-vampire-absolute")
     inputs = run / "inputs"
     ucf_digest = hashlib.sha256((inputs / "vampire.UCF").read_bytes()).hexdigest()
     mat_digest = hashlib.sha256((inputs / "vampire.mat").read_bytes()).hexdigest()
@@ -394,7 +408,7 @@ fi
     )
 
     result = _run_pbs(
-        plugin_root / TEMPLATE_ROOT / "vampire/run.pbs.template",
+        project_assets / "vampire-run.pbs.template",
         run,
         {"PATH": f"{commands}{os.pathsep}{os.environ['PATH']}", "FAKE_VAMPIRE_CALLS": str(calls)},
     )
@@ -411,7 +425,7 @@ fi
     for name in ("exchange.out", "M_vs_T.png", "vampire.UCF", "WAVECAR", "model_hr.dat"):
         (source / name).write_text(name)
     result = subprocess.run([
-        "bash", str(plugin_root / SCRIPT_ROOT / "vampire/pack_magnetic_results.sh"),
+        "bash", str(project_assets / "vampire-pack_magnetic_results.sh"),
         str(source), str(destination),
     ], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr

@@ -17,7 +17,7 @@ description: Produce an evidence-grounded literature review from Web sources or 
 2. Markdown 保存路径。
 
 独立调用缺少任一项时，先向用户询问。由 `$calc-project:calc-to-spec` 调用时，
-研究问题由其当前 Spec 设计缺口给定，保存路径由其在已解析研究主线的 `06-文献笔记/`
+研究问题由其当前 Spec 设计缺口给定，保存路径由其在已解析项目的 `.research/outputs/`
 中选择唯一 `.md` 文件；仅在该范围内可自行创建缺失的父目录。目标文件已存在时
 另选唯一文件名，不覆盖或续写。其他调用中，路径必须先由用户确认；已有文件或
 缺失父目录也按用户确认处理。
@@ -71,6 +71,10 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
 
 ## 综合与写作
 
+需要检索策略时读取项目 `.research/knowledge/literature-review-references-database_strategies.md`；
+需要引用格式或组织模板时读取本 skill 的 `references/citation_styles.md`
+和 `assets/review_template.md`。项目检索策略按索引定位实际版本并读取正文；模板不改变本流程的证据和交付要求。
+
 根据主题选择足够覆盖问题的文献，兼顾奠基性工作、当前进展、相互冲突的结果和重要限制。正文按研究问题或主题综合，不写成逐篇摘要清单，也不以引用量、期刊名或作者声望替代证据判断。
 
 文档结构随问题调整，但必须包含：
@@ -97,3 +101,11 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
 ### 全部附件覆盖
 
 消费 get-zotero 的 `attachments` 清单，默认读取所选文献全部直接附件，逐项检查 artifact 或错误。正文和 SI 分别标明来源，标签角色须根据内容核实。多附件 `content` 汇总文本不能替代其中 PDF、图片或表格的读取；使用相应工具补齐，索引缺页时核对原文件，报告无法读取与正文缺失，不能将 SI 当作完整正文。本流程仍只调用读取命令，不因 get-zotero 支持写入而获得修改授权。
+
+## 项目资料与成果
+
+本 skill 的方法与素材从所属安装目录读取。
+已有选定项目时，可按其 `.research/README.md` 查找研究知识、domain-research 的写作指南及用户积累的补充材料；
+项目资料用于补充实际研究证据和用户偏好，不要求先初始化项目知识库才能使用本 skill。
+实际笔记、分析、图件、报告和稿件默认保存到 `.research/outputs/`，用户指定目标时遵从其选择。
+复用经验可交 calc-rsi 维护，研究记录和已接受 Spec 的权威保持。

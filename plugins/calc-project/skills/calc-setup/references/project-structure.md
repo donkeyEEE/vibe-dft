@@ -1,97 +1,61 @@
-# 计算项目结构
+# 研究项目结构
 
-初始化、重组或维护时使用；写入范围遵循[入口授权](../SKILL.md)。
-
-## 基础布局
+初始化、重组或维护时读取；写入范围遵循[入口授权](../SKILL.md)。项目路径从本次目标解析，不从插件安装位置推断。
 
 ```text
 <project-root>/
-├── CONTEXT.md
 ├── AGENTS.md
+├── CONTEXT.md
 ├── ARCHITECTURE.md
 ├── .gitignore
-├── 01<main-line-slug>/
-│   ├── 01-rqs/
-│   ├── 02-计算规范/
-│   ├── 03-计算笔记/
-│   ├── 04-问题排查/
-│   ├── 05-理论笔记/
-│   ├── 06-文献笔记/
-│   ├── 07-图表与阶段汇总/
-│   └── 99-archive/
-├── 02原始数据/
-├── calculation_templates/
-└── structures/
+├── .research/
+│   ├── README.md
+│   ├── RQS/
+│   ├── ISSUES/
+│   ├── knowledge/README.md
+│   ├── writing-materials/README.md
+│   ├── notes/
+│   ├── outputs/
+│   └── software-profiles.md        # 请求集群配置时
+└── 原始数据/                       # 需要计算时
 ```
 
-`01<main-line-slug>` 使用小写、连字符连接的研究线名称。数据根也可为
-`02<slug>-原始数据/`。基础设置创建空的 `01-rqs/`、数据根、`calculation_templates/`、
-`structures/` 和 `06-文献笔记/` 容器；它不填充计算模板或文献容器，后者内容由 Paper
-Project 文献工作流负责。
+ARCHITECTURE.md 定义目录职责、RQ 位置、数据边界及软件配置入口。.research/README.md 只提供导航与使用协议并引用职责，不维护第二份完整定义。AGENTS.md 保留短指针。CONTEXT.md 保存项目共用概念；RQ-CONTEXT.md 按需在对应 RQ 目录建立。初始空项目不创建 RQ、Issue、Spec、Task、Run、tracker 或实际成果。
 
-`.gitignore` 包含 `/.calc-project/`。该隐藏目录仅按需保存进展报告，其中内容是可再生的
-派生视图，不属于计算项目结构或进度权威。每个 RQ 的 `tracker.json` 与其 `RQ.md` 同级，
-仅记录该 RQ 的进度；根忽略规则按共享契约排除各份记录。空项目初始化时不创建记录；
-维护已有项目时，分别从各 RQ 与其已发布 Spec 建立或修复记录，保留权威记录。
+RQ 在项目内统一编号，存放 `.research/RQS/RQ-NNN-<slug>/`。Issue 在 `.research/ISSUES/` 内统一编号。临时笔记进入 notes，实际研究笔记、分析、图表、报告和稿件进入 outputs。知识/工具经验/项目计算资产和写作方法分别放 knowledge 与 writing-materials，目录平铺、正文自由；科研图稿的多文件示例保留原生资料包。PPT 专用素材由原 skill 保存。
 
-项目根 `CONTEXT.md` 是项目上下文，由 `$dev-engineering:domain-modeling` 维护。
-每个 RQ 目录下的 `RQ-CONTEXT.md` 是 RQ 上下文，由 `$domain-research`
-在首次有已确认术语时创建；它与 `RQ.md` 同级，`RQ.md` 不再维护上下文章节。
+## 配置字段
 
-仅在请求配置集群时创建 `software-profiles.md`。基础设置不创建具体 RQ 目录、Spec、
-任务、Run、计算输入或调度器脚本。已有 RQ 和 Spec 保持不变。
-
-研究主线的 `04-问题排查/` 同时承载 `calc-issue` 管理的待探究问题记录；
-Issue 使用项目内唯一编号，可跨主线关联 RQ、Spec、Task。首个 Issue 出现时按需创建，
-具体记录及状态契约由 `$calc-issue` 所有；项目配置流程不创建具体 Issue。
-
-## ARCHITECTURE.md 契约
-
-记录目录职责、命名规则及 Git/集群数据边界。消费者读取下列精确章节和字段行，
-不从文件名推断配置：
+计算项目的 ARCHITECTURE.md 使用精确章节和字段，不从目录名猜测配置：
 
 ```markdown
 ## Calculation Configuration
 
-Data root: 02原始数据/
+Data root: 原始数据/
 Tracker adapter: local-markdown
-RQ location: 01<main-line-slug>/01-rqs/<rq-id>-<slug>/
-Software profile: software-profiles.md
+RQ location: .research/RQS/<rq-id>-<slug>/
+Software profile: .research/software-profiles.md
 ```
 
-在该文件配置前省略 `Software profile:`。`Data root:` 是选定的项目相对数据根路径。
-RQ配置沿用机器字段 `Tracker adapter:`，初始且唯一值为 `local-markdown`。`RQ location:` 是位置约定，
-不是已创建的 RQ，也不是状态 schema。
+Software profile 只在实际配置入口建立后出现；未提供具体值时如实记录 unavailable，不声称验证完成。独立文献/写作项目可不配置 Data root，后续需要计算再由本 skill 提出具体配置变更。
 
-## 生成的 AGENTS.md 契约
+## 初始化与维护
 
-生成的文件应保持简洁，并指引 agent 查阅：
+[工具接口](research-library-interface.md)提供预览、初次初始化、按主题/精确文件/全部选择、仅补资料和索引重建。重复初始化不覆盖同名不同内容的资料，也不自动检查上游；用户主动要求更新初始资料时提供当前包内容，由 calc-rsi 比较整合。
 
-- 项目 `CONTEXT.md`，以了解术语和数据边界；
-- 在定位 RQ、Spec、任务或 Run 前查阅 `ARCHITECTURE.md` 及其
-  `## Calculation Configuration`；
-- 在科学设计或执行工作前查阅选定的 `RQ.md`、同目录已有的 `RQ-CONTEXT.md`、选定 Spec，
-  以及仅由该 Spec 引用的 Runs；
-- Git/集群边界：文档、模板、结构、脚本和轻量结果可在本地追踪，而 HDF5、`CHGCAR`、
-  `WAVECAR` 和大型计算输出保留在服务端。
+已有用户文档保留，增加精确指针；已有管理段落不同或已有配置含义不清时报告冲突，先确认具体修改，不把初始化当作目录迁移。已有 RQ/Spec 和历史输入保持身份。旧主线/数据目录的迁移需要明确方案和授权；普通技能发现旧布局时回到本入口，不同时维护旧、新两套写入协议。
 
-生成的文件将项目操作规则保持在项目范围。Spec 是任务状态、DAG、Runs、current-Run
-指定、执行进度和闭包的唯一权威。
+项目根 Git 管理根文档和 .research 修订；不以初始化为由提交其他工作。大型 HDF5、WAVECAR、CHGCAR 等计算输出保持服务端/数据边界，不进入 Git。根 `.gitignore` 包含 `/.calc-project/`；派生 .calc-project/ 视图按需生成并忽略，不属于计算项目结构或进度权威。
 
-初始化或维护时，将[字段契约](../../../resources/progress-tracker.md)和
-[维护契约](../../../resources/progress-tracker-maintenance.md)中适用于项目的规则写入
-`ARCHITECTURE.md` 的 `## Progress Record Contract`，保留其他章节与四个计算配置字段。
-项目 `AGENTS.md` 仅保留即时更新要求及精确指针，例如：
+每个 RQ 的 tracker.json 与 RQ.md 同级，是可重建派生记录。按[字段契约](../../../resources/progress-tracker.md)和[维护契约](../../../resources/progress-tracker-maintenance.md)维护；权威状态变化后及时更新，不能反向用 tracker 改写 RQ/Spec/Run 决策。
+
+## Progress Record Contract
+
+初始化将适用于项目的进度字段和维护规则写入 ARCHITECTURE.md 的同名章节。
+AGENTS.md 只保留权威记录变化后即时更新所属 RQ 的要求，以及项目根指针：
 
 ```markdown
-权威记录的状态或索引字段变更后，立即更新所属 RQ 的 tracker.json 并核对一致性，
-再继续执行或交接；更新、字段和重建要求见
-[进度记录契约](ARCHITECTURE.md#progress-record-contract)。
+[进度记录契约](ARCHITECTURE.md#progress-record-contract)
 ```
 
-## 项目文档
-
-生成简洁的项目专用文档。`CONTEXT.md` 由 `$dev-engineering:domain-modeling` 依据
-[共享领域术语](../../../resources/project-context.md)和已确认的项目定义维护。
-项目文档变更遵循本次配置入口授权；变更术语含义仍按 `$dev-engineering:domain-modeling` 确认。`.gitignore`
-排除编辑器/Python 缓存、HDF5、`CHGCAR`、`WAVECAR` 和其他已识别的大型计算输出。
+字段、更新和重建规则不复制到 AGENTS.md。

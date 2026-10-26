@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-26",
+  "scope": "return distributed writing materials to owning skills, except domain-research",
+  "restored_source_files": 214,
+  "removed_distribution_files": 173,
+  "source_bytes_and_modes": "214 matched provenance SHA-256 and original paths.tsv modes",
+  "owning_manifest_paths": {
+    "manifests": 4,
+    "paths": 105,
+    "status": "all exist; no retired project writing paths"
+  },
+  "release_filters": "214 source paths pass actual owning builder exclusion filters; no new package build",
+  "seed": {
+    "distributed_files": 68,
+    "logical_materials": 68,
+    "original_local_mappings": 36,
+    "aicc_mappings": 30,
+    "writing_materials": [
+      "research-writing.md"
+    ]
+  },
+  "checks": [
+    {
+      "command": "python -m pytest plugins/calc-project/skills/calc-setup/tests/test_initial_library.py plugins/calc-project/skills/calc-setup/tests/test_research_library.py plugins/paper-project/tests/resources/test_card_library.py plugins/paper-project/tests/get_notes/test_get_notes_skill_contract.py plugins/paper-project/tests/pr_intro/test_skill_contract.py plugins/skill-incubator/skills/prl-polishing/tests -q --basetemp /var/tmp/vibe-dft-writing-return",
+      "result": "45 passed in 2.31s"
+    },
+    {
+      "command": "python -m pytest plugins/calc-project/tests/test_paths.py plugins/calc-project/tests/test_roster.py plugins/paper-project/tests/resources/test_zotero_skill_routing.py plugins/paper-project/tests/resources/test_literature_review_handoff.py -q --basetemp /var/tmp/vibe-dft-writing-return-routing",
+      "result": "7 passed in 0.14s"
+    },
+    {
+      "scope": "subagent: Calc paths + Incubator boundary",
+      "result": "2 passed in 0.17s; overlaps the preceding path check"
+    },
+    {
+      "command": "python tools/check_project_knowledge_seed_inventory.py",
+      "result": "passed"
+    },
+    {
+      "command": "python tools/verify_protected_skills.py",
+      "result": "166 files unchanged"
+    },
+    {
+      "command": "python tools/verify_skill_owned_ppt_materials.py",
+      "result": "12365 files unchanged"
+    },
+    {
+      "command": "python tools/inventory_project_knowledge.py",
+      "result": "13062 paths; 1764 static edges; original baseline retained"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "no new full regression or package build",
+    "no installation, publication, remote operation or migration of existing user projects",
+    "D08 remains outside this change"
+  ]
+}

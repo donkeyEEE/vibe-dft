@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "used_materials": [
+    ".research/writing-materials/literature-note-template.md",
+    ".research/writing-materials/citation-support-method.md",
+    ".research/writing-materials/pr-introduction-logic.md",
+    ".research/writing-materials/pr-intro-references-writing-source-boundaries.md"
+  ],
+  "source_item": "ABCD1234",
+  "source_attachments": [
+    "MAIN1111",
+    "SUPP2222"
+  ],
+  "reading_scope": "complete synthetic indexed text, one page each",
+  "primary_sources_are_synthetic": true
+}

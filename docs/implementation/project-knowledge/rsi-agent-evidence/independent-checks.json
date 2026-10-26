@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic project; real agent actions and local Git",
+  "baseline_head": "48108a5b869beaa2f798ec8ab8efff4cee83c69f",
+  "commits": [
+    "1cdc657c3f7ee0810cc3702db9e7f1cea660d0fa",
+    "e6fff5149c0f618fcedffe986fb00282928598ae",
+    "bfe98bf6a6f085066451c6b27a3816c956098eb8",
+    "2df9bf0b0064bc3718e6eba9ab8224eee77a5664"
+  ],
+  "injected_error_commit": "bfe98bf6a6f085066451c6b27a3816c956098eb8",
+  "user_staged_patch_semantics_preserved": true,
+  "user_unstaged_content_preserved": true,
+  "authority_sha256_preserved": {
+    ".research/RQS/RQ-001-fixture/RQ.md": "0efc540a1deee2252c0bed5739b9caa18470a1a5a8b4e772dd546c94f29e93f9",
+    ".research/RQS/RQ-001-fixture/specs/SPEC-001.md": "22d1bd2ea879e9962409d148be927979cc404f17740b443c31ccf1caeb339864"
+  },
+  "committed_paths": [
+    ".research/initial-library-sources.json",
+    ".research/knowledge/README.md",
+    ".research/knowledge/energy-zero-duplicate.md",
+    ".research/knowledge/energy-zero.md",
+    ".research/knowledge/knowledge-maintenance.md",
+    ".research/knowledge/related.md",
+    ".research/knowledge/research-links.md",
+    ".research/knowledge/time-dependent-energy-shift.md"
+  ],
+  "sources": "Fixture source notes are intentionally preserved, including untracked phase2/3 requests; export patches together with versioned fixture inputs."
+}

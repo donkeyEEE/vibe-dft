@@ -10,7 +10,7 @@ description: Use when turning user-selected Zotero literature into evidence-grou
 ## 输入与输出
 
 - 文献可以由题名、item key 或用户指定的 collection 范围确定；匹配不唯一时先让用户确认。
-- 目标是用户指定的项目内目录。请求或当前项目已明确目标时直接使用，否则在写入前只询问一次目标目录。
+- 目标是用户指定目录；已知项目且未另指定时使用 `.research/outputs/literature-notes/`。请求或当前项目已明确目标时直接使用，否则在写入前只询问一次项目或目标目录。
 - 阅读问题是可选项；用户未提供时，生成覆盖研究问题、方法、主要证据、适用条件和局限的通用精读笔记。
 - 每个父级条目写成 `<target-directory>/<item-key>.md`。已有同名文件时保留，除非用户明确要求更新。
 
@@ -55,3 +55,11 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
 ### 全部附件覆盖
 
 消费 get-zotero 的 `attachments` 清单，默认读取所选文献全部直接附件，逐项检查 artifact 或错误。正文和 SI 分别标明来源，标签角色须根据内容核实。多附件 `content` 汇总文本不能替代其中 PDF、图片或表格的读取；使用相应工具补齐，索引缺页时核对原文件，报告无法读取与正文缺失，不能将 SI 当作完整正文。本流程仍只调用读取命令，不因 get-zotero 支持写入而获得修改授权。
+
+## 项目资料与成果
+
+本 skill 的方法与素材从所属安装目录读取。
+已有选定项目时，可按其 `.research/README.md` 查找研究知识、domain-research 的写作指南及用户积累的补充材料；
+项目资料用于补充实际研究证据和用户偏好，不要求先初始化项目知识库才能使用本 skill。
+实际笔记、分析、图件、报告和稿件默认保存到 `.research/outputs/`，用户指定目标时遵从其选择。
+复用经验可交 calc-rsi 维护，研究记录和已接受 Spec 的权威保持。

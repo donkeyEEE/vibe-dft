@@ -74,3 +74,13 @@ stdout 返回小型 JSON manifest，`schema_version` 固定为 `1`：
 多附件的 `content` 是 text-file 汇总 artifact，包含各附件的文本及需要进一步打开的文件提示；它不是一份独立正文。调用方必须逐项检查 `attachments`；打开 PDF、图片等所需文件，报告不可读或缺失附件。`coverage.complete` 只表示获取是否完整，不证明科学阅读完成；索引页数/字符数不足须读取原文件补齐。仅有 SI 时明确正文缺失，不能宣称已读完整论文。单附件保留原有 content 输出形式，schema_version 仍为 1。
 
 调用方必须先验证 `schema_version`、`item_key`、`content.kind` 和 artifact 是否存在，再消费内容。
+
+## 项目资料
+
+已有选定项目且需要阅读、论证或写作参考时，读取其 `.research/README.md`，再按 knowledge/
+writing-materials 的分类、文件名和 tags 选候选，必要时读 summary，随后读相关正文及必要来源。
+索引未命中时搜索实际文件；缺资料时依据已有证据或定向查证继续，不自动初始化或回退安装包初始库。
+`.research/...` 从项目根解析，skill 自带路径从安装目录解析，资料中的相对链接从该文件解析。
+引用实际项目版本及原始依据；知识与已接受 Spec 冲突时说明并以 Spec 为准，方案变更回相应研究流程。
+实际笔记、分析、报告和稿件默认保存到 `.research/outputs/`，用户明确指定目标时遵从其选择。
+可复用认识和写作经验可交 calc-rsi 提炼，来源和研究权威记录保留。

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "item_key": "ABCD1234",
+  "metadata": {
+    "title": "Synthetic force and energy-offset source — behavior fixture",
+    "authors": [
+      "Synthetic Fixture"
+    ],
+    "year": "2026",
+    "publication": "Unpublished synthetic test input",
+    "doi": "",
+    "url": null,
+    "abstract": "Synthetic source, not a published paper. Define force F=-dE/dR. For E_new(R)=E(R)+C with C independent of R, dC/dR=0 and F_new=F. This is a mathematical statement; no numerical material calculation is reported.",
+    "collections": []
+  },
+  "content": {
+    "kind": "text-file",
+    "path": "<readonly-artifacts>/ABCD1234-attachments.txt",
+    "source": "attachment-bundle",
+    "requires_attachment_inspection": true
+  },
+  "attachments": [
+    {
+      "kind": "text-file",
+      "path": "<readonly-artifacts>/MAIN1111.txt",
+      "source": "zotero-indexed-fulltext",
+      "attachment_key": "MAIN1111",
+      "indexed_pages": 1,
+      "total_pages": 1,
+      "title": "Main Text",
+      "content_type": "application/pdf",
+      "role": "unknown",
+      "role_basis": "requires-content-inspection"
+    },
+    {
+      "kind": "text-file",
+      "path": "<readonly-artifacts>/SUPP2222.txt",
+      "source": "zotero-indexed-fulltext",
+      "attachment_key": "SUPP2222",
+      "indexed_pages": 1,
+      "total_pages": 1,
+      "title": "Supporting Information",
+      "content_type": "application/pdf",
+      "role": "supplement",
+      "role_basis": "attachment-label-hint"
+    }
+  ],
+  "coverage": {
+    "scope": "all-direct-attachments",
+    "complete": true,
+    "unreadable": [],
+    "role_verification_required": [
+      "MAIN1111"
+    ]
+  }
+}

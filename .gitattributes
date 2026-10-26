@@ -1,0 +1,2 @@
+# Preserve literal context lines in recorded Git patch evidence.
+docs/implementation/project-knowledge/rsi-agent-evidence/*.patch -whitespace

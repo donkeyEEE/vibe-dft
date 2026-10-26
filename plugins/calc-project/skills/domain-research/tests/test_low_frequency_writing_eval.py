@@ -16,7 +16,6 @@ pytestmark = pytest.mark.skipif(
 
 
 def rewrite_acceptance(plugin_root: Path, source: str) -> str:
-    repository = plugin_root.parents[1]
     schema = {
         "type": "object",
         "properties": {"acceptance": {"type": "string"}},
@@ -27,16 +26,22 @@ def rewrite_acceptance(plugin_root: Path, source: str) -> str:
         output = Path(directory) / "answer.json"
         schema_file = Path(directory) / "schema.json"
         schema_file.write_text(json.dumps(schema), encoding="utf-8")
+        project = Path(directory) / "writing-project"
+        setup = plugin_root / "skills/calc-setup/scripts/research_library.py"
+        subprocess.run(["python3", str(setup), "init", "--project-root", str(project),
+                        "--profile", "writing", "--file", "writing-materials/research-writing.md", "--apply"],
+                       check=True, capture_output=True)
         prompt = (
-            "只读写作测试。先读取本仓库的 calc-to-spec/SKILL.md、"
-            "domain-research/SKILL.md 和 domain-research/references/research-writing.md，"
+            f"只读写作测试。先读取 {plugin_root}/skills/calc-to-spec/SKILL.md、"
+            f"{plugin_root}/skills/domain-research/SKILL.md，按项目入口读取 "
+            f"{project}/.research/writing-materials/research-writing.md 正文，"
             "然后以 Spec 设计者身份修改下面的 Acceptance。只输出 JSON 中的 acceptance；"
             "保留当前任务必需的科学条件，不修改项目文件。\n\n"
             f"背景和原文：{source}"
         )
         command = [
             "codex", "exec", "--ephemeral", "--sandbox", "read-only",
-            "-C", str(repository), "--output-schema", str(schema_file),
+            "-C", str(project), "--output-schema", str(schema_file),
             "-o", str(output), "-",
         ]
         completed = subprocess.run(

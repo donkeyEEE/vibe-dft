@@ -1,0 +1,211 @@
+{
+  "checker": "plugins/skill-incubator/skills/ppt-master/scripts/svg_quality_checker.py",
+  "results": [
+    {
+      "material": "writing-materials/ppt-master-brand-accenture.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-alibaba.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-anthropic.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-aws.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-bain.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-bcg.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-deloitte.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-google.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-huawei.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-ibm.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-jpmorgan.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-mckinsey.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-microsoft.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-nvidia.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-pwc.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-tencent.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-xiaomi.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-中国电信.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-中国电建.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-brand-中汽研.zip",
+      "exit_code": 0,
+      "output": "[INFO] Brand directory detected (kind: brand) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Brand design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-deck-中国电信.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 5 SVG file(s)...\n\n[OK] 01_cover.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 02_toc.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 03_chapter.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 04_content.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 05_ending.svg - Passed\n   viewBox: 0 0 1280 720\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 5\n  [OK] Fully passed: 5 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-deck-中汽研.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 5 SVG file(s)...\n\n[OK] 01_cover.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 02_toc.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 03_chapter.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 04_content.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 05_ending.svg - Passed\n   viewBox: 0 0 1280 720\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 5\n  [OK] Fully passed: 5 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-layout-editorial_bleed.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 10 SVG file(s)...\n\n[OK] 01_hero_full.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 02_hero_side_scrim.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 03_split_bleed.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 04_split_bleed_reverse.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 05_chapter_full.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 06_quote_over_image.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 07_triptych.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 08_image_grid_four.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 09_full_statement.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 10_closing_full.svg - Passed\n   viewBox: 0 0 1280 720\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 10\n  [OK] Fully passed: 10 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-layout-moments_square.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 8 SVG file(s)...\n\n[OK] 01_cover.svg - Passed\n   viewBox: 0 0 1080 1080\n\n[OK] 02_statement.svg - Passed\n   viewBox: 0 0 1080 1080\n\n[OK] 03_title_content.svg - Passed\n   viewBox: 0 0 1080 1080\n\n[OK] 04_two_column.svg - Passed\n   viewBox: 0 0 1080 1080\n\n[OK] 05_three_row.svg - Passed\n   viewBox: 0 0 1080 1080\n\n[OK] 06_image_center.svg - Passed\n   viewBox: 0 0 1080 1080\n\n[OK] 07_image_full.svg - Passed\n   viewBox: 0 0 1080 1080\n\n[OK] 08_ending.svg - Passed\n   viewBox: 0 0 1080 1080\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 8\n  [OK] Fully passed: 8 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-layout-presentation_core.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 20 SVG file(s)...\n\n[OK] 01_title_slide.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 02_title_content.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 03_section_header.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 04_two_content.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 05_comparison.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 06_title_only.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 07_blank.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 08_content_caption.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 09_picture_caption.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 10_hero_statement.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 11_editorial_split.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 12_three_card.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 13_kpi_dashboard.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 14_process_timeline.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 15_data_story.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 16_title_picture.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 17_two_picture_caption.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 18_screenshot_focus.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 19_chart_insight.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 20_table_summary.svg - Passed\n   viewBox: 0 0 1280 720\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 20\n  [OK] Fully passed: 20 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-layout-presentation_core_43.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 16 SVG file(s)...\n\n[OK] 01_title_slide.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 02_title_content.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 03_section_header.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 04_two_content.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 05_comparison.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 06_title_only.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 07_blank.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 08_content_caption.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 09_picture_caption.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 10_hero_statement.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 11_three_card.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 12_kpi_grid.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 13_process_timeline.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 14_stacked_split.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 15_chart_insight.svg - Passed\n   viewBox: 0 0 1024 768\n\n[OK] 16_table_summary.svg - Passed\n   viewBox: 0 0 1024 768\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 16\n  [OK] Fully passed: 16 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-layout-report_core.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 13 SVG file(s)...\n\n[OK] 01_cover.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 02_section_divider.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 03_agenda.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 04_title_content.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 05_two_content.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 06_three_block.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 07_kpi_row.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 08_chart_insight.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 09_table_summary.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 10_process_timeline.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 11_matrix_2x2.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 12_appendix.svg - Passed\n   viewBox: 0 0 1280 720\n\n[OK] 13_closing.svg - Passed\n   viewBox: 0 0 1280 720\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 13\n  [OK] Fully passed: 13 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-layout-story_vertical.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 9 SVG file(s)...\n\n[OK] 01_cover.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 02_statement.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 03_title_content.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 04_numbered_list.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 05_image_full.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 06_image_top_text.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 07_two_block.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 08_step_flow.svg - Passed\n   viewBox: 0 0 1080 1920\n\n[OK] 09_ending.svg - Passed\n   viewBox: 0 0 1080 1920\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 9\n  [OK] Fully passed: 9 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-layout-xiaohongshu_post.zip",
+      "exit_code": 0,
+      "output": "\n[SCAN] Checking 10 SVG file(s)...\n\n[OK] 01_cover.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 02_statement.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 03_title_content.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 04_numbered_list.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 05_two_card_stack.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 06_image_top_text.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 07_image_full_caption.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 08_quote.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 09_step_flow.svg - Passed\n   viewBox: 0 0 1242 1660\n\n[OK] 10_ending.svg - Passed\n   viewBox: 0 0 1242 1660\n\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 10\n  [OK] Fully passed: 10 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-academic-research.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-consulting-decision.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-creative-pitch.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-incident-postmortem.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-investor-pitch.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-narrative-keynote.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-operating-review.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-product-launch.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-science-explainer.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-solution-proposal.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-technical-deepdive.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    },
+    {
+      "material": "writing-materials/ppt-master-style-workshop-teaching.zip",
+      "exit_code": 0,
+      "output": "[INFO] Style directory detected (kind: style) — validating its portable workspace contract.\n================================================================================\n[SUMMARY] Check Summary\n================================================================================\n\nTotal files: 1\n  [OK] Fully passed: 1 (100%)\n  [WARN] With warnings: 0 (0%)\n  [ERROR] With errors: 0 (0%)\n\nProvenance categories:\n  blocking: 0          hard findings; gate also requires exit 0\n  introduced: 0        advisory; new or changed\n  inherited: 0         informational; prototype-identical\n  source-import: 0     informational; source-conversion loss\n\n[TEMPLATE] Template mode checks\n  Style design_spec.md contract passed.\n"
+    }
+  ],
+  "scope": "Historical prototype only: PPT distribution withdrawn by user; not acceptance evidence for current initial library."
+}

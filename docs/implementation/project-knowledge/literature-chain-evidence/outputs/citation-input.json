@@ -1,0 +1,30 @@
+{
+  "text": "A coordinate-independent additive constant leaves the force F=-dE/dR unchanged [1].",
+  "total_citations": 1,
+  "segments": [
+    {
+      "id": "S001",
+      "text": "A coordinate-independent additive constant leaves the force F=-dE/dR unchanged [1].",
+      "claim_summary": "A coordinate-independent additive constant leaves the force F=-dE/dR unchanged [1].",
+      "citations": [
+        {
+          "id": "C001",
+          "raw_text": "[1]",
+          "pattern_type": "numeric",
+          "zotero_query": "NUMERIC:[1]",
+          "zotero_key": "ABCD1234",
+          "zotero_title": "Synthetic force and energy-offset source — behavior fixture",
+          "zotero_authors": "Synthetic Fixture, 2026",
+          "support_grade": "strong_support",
+          "evidence_basis": "fulltext",
+          "support_reasoning": "主文直接给出同一力定义，并通过空间无关常数的导数为零推出力不变，研究对象、条件与结论均和声明对应。补充说明明确区分坐标相关偏移。该判断仅针对合成测试来源，不声称已核验真实论文。"
+        }
+      ]
+    }
+  ],
+  "source_file": ".research/outputs/claim.md",
+  "paragraphs": "1",
+  "warnings": [
+    "本报告仅用于合成来源的行为验收，非真实文献评价。"
+  ]
+}

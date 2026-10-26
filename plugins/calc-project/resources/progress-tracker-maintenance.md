@@ -11,7 +11,7 @@ RQ 的记录并检查一致性，完成后才继续执行或交接。日常只�
 更新失败时报告未同步，并在恢复工作时优先修复。
 
 首次创建记录时，在根 `.gitignore` 追加其精确项目相对忽略规则，以 `/` 开头，例如
-`/01-main/01-rqs/RQ-001-example/tracker.json`，保留其他规则。
+`/.research/RQS/RQ-001-example/tracker.json`，保留其他规则。
 创建 RQ 时建立记录，尚无 Spec 时 `rq.specs` 为 `[]`。
 
 ## 重建与缺失约定

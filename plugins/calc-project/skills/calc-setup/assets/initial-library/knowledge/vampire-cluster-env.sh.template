@@ -1,0 +1,9 @@
+#!/bin/bash
+# category: "模板和脚本"
+# summary: "项目可适配的 vampire-cluster-env.sh.template"
+# tags: ["计算模板", "vampire"]
+# dependencies: []
+# Source: plugins/calc-project/skills/calc-execute/assets/templates/vampire/cluster-env.sh.template
+# Render the exact executable path from the verified project profile.
+source /etc/profile || return 1
+export VAMPIRE_EXE="<verified-vampire-executable>"

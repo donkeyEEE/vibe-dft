@@ -1,0 +1,10 @@
+#!/bin/bash
+# category: "模板和脚本"
+# summary: "项目可适配的 wannier90-cluster-env.sh.template"
+# tags: ["计算模板", "wannier90"]
+# dependencies: []
+# Source: plugins/calc-project/skills/calc-execute/assets/templates/wannier90/cluster-env.sh.template
+# Render exact executable paths from the verified project profile.
+source /etc/profile || return 1
+export WANNIER90_EXE="<verified-wannier90-executable>"
+export WANNIER90_MPI_LAUNCHER="mpirun"

@@ -1,0 +1,1 @@
+Synthetic supplementary note. If the added offset depends on R, its derivative must be retained. A coordinate independent C(t) also has zero spatial derivative at fixed time. No claim that every time dependent observable is unchanged is made.

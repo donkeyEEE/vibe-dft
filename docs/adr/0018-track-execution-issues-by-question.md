@@ -1,8 +1,10 @@
 ---
-status: accepted
+status: amended by ADR-0023
 ---
 
 # 以问题语义组织执行中发现的 Issue
+
+Issue 位置与可复用经验的独立存储已由 [ADR-0023](0023-maintain-reusable-knowledge-in-projects.md) 部分修订；生命周期和研究权威分工继续有效。下文保留原决策及当时实施范围。
 
 ## 背景与取舍
 

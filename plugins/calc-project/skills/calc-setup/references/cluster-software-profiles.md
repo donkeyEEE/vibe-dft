@@ -1,6 +1,6 @@
 # 集群软件配置档案
 
-仅在请求配置集群时创建项目根目录的 `software-profiles.md`。记录经用户审阅的主机、
+仅在请求配置集群时创建项目 `.research/software-profiles.md`。记录经用户审阅的主机、
 组件标签、路径或调用方式，以及一条精确的非交互验证命令。默认值属于配置，不是验证证据。
 
 在档案中保留此标记块，以便验证器只替换其中的内容：
@@ -17,7 +17,7 @@
 
 ```bash
 bash <calc-project-plugin-root>/skills/calc-setup/scripts/verify_cluster_profile.sh \
-  <project-root>/software-profiles.md <ssh-host> <component-label> \
+  <project-root>/.research/software-profiles.md <ssh-host> <component-label> \
   '<reviewed-remote-command>'
 ```
 

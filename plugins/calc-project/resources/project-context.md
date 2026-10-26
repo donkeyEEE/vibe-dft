@@ -24,17 +24,15 @@ RQ 目录下 `RQ-CONTEXT.md` 中服务于该研究问题的术语、含义及适
 _Avoid_: RQ.md 的 Context 章节，项目上下文
 
 **计算笔记（Calculation Notes）**:
-按研究主线沉淀计算规范、结果解释、问题排查和理论知识的稳定记录。
+`.research/notes/` 中自由记录的临时研究笔记；可复用认识提炼到 knowledge，正式成果整理到 outputs。
 _Avoid_: RQ，Spec，Run 日志
 
 **计算笔记结构（Calculation Notes Structure）**:
-一条研究主线中按知识职责组织计算笔记的层级；`01-rqs/` 是同一主线下并列的
-RQ 存储入口，不是计算笔记类别。
+项目 `.research/` 中按记录职责组织研究材料的结构；RQS/、ISSUES/、knowledge/、writing-materials/、notes/ 和 outputs/ 各自保持职责。
 _Avoid_: 数据根，执行状态
 
 **数据根（Data Root）**:
-计算数据的项目级边界，对应 `02原始数据/` 或项目确认的
-`02<slug>-原始数据/`。任务和 Run 路径由 Spec 引用，而非由数据根索引。
+计算数据的项目级边界，对应 `原始数据/`。任务和 Run 路径由 Spec 引用，而非由数据根索引。
 _Avoid_: Tracker，任务状态数据库
 
 **计算线（Calculation Line）**:
@@ -48,12 +46,12 @@ _Avoid_: 计算线，状态文件
 
 **RQ配置**:
 一个 RQ 的配置化存储约定。`local-markdown` adapter 将其存储在
-`01<main-line-slug>/01-rqs/<rq-id>-<slug>/`，其中包含 `RQ.md`、按需维护的
+`.research/RQS/<rq-id>-<slug>/`，其中包含 `RQ.md`、按需维护的
 `RQ-CONTEXT.md` 和已明确发布的 Specs。RQ配置不是独立状态文档，也不拥有执行进度。
 _Avoid_: Tracker 数据库，进度缓存，会话注册表
 
 **研究问题（Research Question, RQ）**:
-在一条研究主线内定义问题、边界、成功标准、已接受决策及已明确发布 Spec 的记录。
+在一个项目内定义问题、边界、成功标准、已接受决策及已明确发布 Spec 的记录。
 _Avoid_: 研究计划目录，任务列表
 
 **Spec 设计模式（Spec Design Mode）**:
@@ -65,7 +63,7 @@ _Avoid_: RQ 属性，Spec 状态，执行授权
 **进度记录（Progress Record）**:
 每个 RQ 目录下 `tracker.json` 中由智能体直接维护的该 RQ、Spec、Task、Run 派生摘要。
 任一对象状态变化后立即同步所属 RQ 的记录；项目 COT 汇总各份记录，缺失或异常时按 RQ 修复。
-维护契约写在项目 `AGENTS.md`。索引可重建，不拥有科学设计或执行状态的权威。
+维护契约写在项目 `ARCHITECTURE.md`，由 `AGENTS.md` 指向。索引可重建，不拥有科学设计或执行状态的权威。
 
 **待探究问题（Issue）**:
 计算执行中产生的、值得后续独立探究的问题对象，以问题语义跨 RQ、Spec、Task 连接计算与证据。
@@ -133,11 +131,11 @@ _Avoid_: task metadata，生命周期记录
 _Avoid_: Run 输入，Spec 科学设计
 
 **项目计算模板（Project Calculation Template）**:
-特定项目维护并确认的输入或脚本基线，位于 `calculation_templates/`。
+特定项目维护并确认的输入或脚本基线，平铺于 `.research/knowledge/`，用原生注释元数据表达主题和依赖。
 _Avoid_: 插件计算模板，Run 输入
 
 **插件计算模板（Plugin Calculation Template）**:
-随插件发布并由明确技能路径消费的计算基线。
+由 calc-setup 单一初始库分发的计算基线；初始化进入项目后，后续准备消费项目版本，不直接从安装包渲染。
 _Avoid_: 项目计算模板，运行时资源发现
 
 **计算脚本（Calculation Script）**:
@@ -154,7 +152,7 @@ _Avoid_: 主数据，远程任务
 
 ## ID 范围与引用
 
-ID 在父对象内编号且不复用：`RQ-NNN` 属于一条主线，`SPEC-NNN` 属于一个 RQ，
+ID 在父对象内编号且不复用：`RQ-NNN` 在项目内统一编号，`SPEC-NNN` 属于一个 RQ，
 `TASK-NNN` 属于一个 Spec，`RUN-NNN` 属于一个任务。同父引用使用 ID，
 跨层引用使用相对路径；目录名可在 ID 后附加 slug。
 Issue 使用项目内唯一的 ISSUE-NNN，关联带完整归属的对象，不增加 COT 层级。
