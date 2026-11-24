@@ -58,11 +58,10 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py search "Author 2020" -
 
 ```bash
 python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
-  <itemKey> --mode auto --out-dir <temporary-directory>
+  <itemKey> --mode metadata-only
 ```
 
-先按 `references/zotero-integration.md` 验证 manifest；摘要位于 metadata，正文由
-`content.kind` 指向的 artifact 提供。
+先按 `references/zotero-integration.md` 验证 manifest。`metadata-only` 只取题录与摘要，不枚举附件或获取索引全文。
 
 **何时获取全文**：
 - 摘要信息不足以判断支撑关系（例如摘要只描述了方法未提结论）
@@ -70,6 +69,7 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
 - 评估等级为 `partial_support` 或 `contradictory` 时需确认细节
 
 获取全文时继续消费同一个 content artifact，不绕过 `get-zotero` 直接访问附件。
+此时另行调用 `content --mode auto`，并按 manifest 逐项检查附件。
 
 仅读取与声明相关的部分（500-1000 字），不要将整篇论文加载到上下文。
 

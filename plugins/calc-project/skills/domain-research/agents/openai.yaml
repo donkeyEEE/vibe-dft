@@ -1,0 +1,4 @@
+interface:
+  display_name: "domain-research"
+  short_description: "分析物理因果链与计算取舍，对齐术语并改善表达"
+  default_prompt: "使用 $domain-research 分析这项研究的物理因果链、证据设计与计算剪枝，对齐术语及其适用范围，维护已确认的 RQ 定义，并在修改研究文档时保留原意、改善表达。"

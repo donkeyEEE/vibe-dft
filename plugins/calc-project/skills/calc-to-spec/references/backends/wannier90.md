@@ -1,30 +1,11 @@
-# Spin-resolved Wannier90 window design
+# 自旋分辨 Wannier90 窗口设计
 
-Use this reference before a Spec selects final spin-resolved Wannier90 outer and
-frozen windows. A VASP-to-Wannier pre-run may provide broad evidence, but it
-does not determine the final physical subspace.
+设计本 backend 时，按[项目资料协议](../../../../resources/project-library.md)定位并读取项目方法及来源。
+初始主题入口为 `.research/knowledge/calc-to-spec-references-backends-wannier90.md`；项目改名后以实际索引和正文为准。
 
-## Evidence and approval inputs
+## Spec 记录合同
 
-Read the accepted RQ decisions and, for each spin channel, bandrange or
-equivalent band evidence, projection character, `NUM_WANN`, frozen-state counts
-per k point, WOUT diagnostics, and VASP-versus-Wannier fit evidence. Obtain
-approval for the target subspace, projections, separate outer and frozen window
-bounds, fit criteria, and stopping rule for each spin channel.
+逐自旋记录外窗、冻结窗、NUM_WANN、投影、所需质量证据与验收。不得擅自缩小、扩大或跨自旋共用窗口；冻结态数与 NUM_WANN 不兼容时不能发布有效设计。被替换尝试保留为 Runs，不另设 Spec 修订历史。
 
-## Commitments and acceptance
-
-For each spin channel, the Spec records:
-
-- outer and frozen window bounds and the evidence used to select them;
-- `NUM_WANN`, the maximum frozen-state count per k point, and the projection
-  set;
-- the WOUT diagnostics and spin-resolved VASP-versus-Wannier fit evidence that
-  decide acceptance.
-
-A frozen window containing more states at any k point than `NUM_WANN` is not an
-acceptable design. Do not silently shrink, expand, or share a window between
-spin channels. Bandrange does not replace inspection of projections, WOUT
-diagnostics, and fit evidence; a successful Wannier90 Run or broad pre-run
-window alone does not establish physical adequacy. Replaced attempts remain
-preserved Runs rather than a Spec revision-history section.
+读取已接受 RQ、当前相关记录与可核对来源。方法资料可以迭代，当前科学承诺仍由 Spec 拥有；
+有冲突时说明，以当前 Spec 为准。科学设计变更按本 skill 的设计模式及发布/替换要求处理。

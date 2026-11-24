@@ -2,13 +2,13 @@
 
 Get Zotero uses the least invasive source that can answer the reading question. Zotero remains the default text provider; the original local PDF is a targeted verification source, not the default full-document ingestion path.
 
+## Attachment coverage
+
+默认枚举并读取选定文献的所有直接附件，正文、SI、图片和表格分别标明来源。先按附件标签初步判断角色，再核对标题页或索引开头；不得仅返回列表中的第一个 PDF。每个附件分别执行以下读取顺序，报告不可读附件和索引缺页。只有 SI 时明确正文缺失；不自动下载外部链接或修改附件。
+
 ## Routing order
 
-1. Read Zotero highlights and child notes relevant to the question.
-2. Read Zotero indexed full text when those notes are insufficient.
-3. Check `indexedPages` against `totalPages` and inspect whether the relevant passage, formula, table, or caption is intelligible.
-4. Access the original local PDF only when the indexed text is missing, corrupt, out of reading order, or lacks the spatial or visual evidence required by the question.
-5. If no usable full text can be obtained, fall back to metadata and the original abstract without extrapolating body-text claims.
+按选定项目 `.research/knowledge/pdf-evidence-strategy.md` 读取对应方法及来源；缺资料时依据实际 artifact 和当前阅读问题选择工具，不自动补库。
 
 ## Original PDF handling
 
@@ -20,22 +20,7 @@ Get Zotero uses the least invasive source that can answer the reading question. 
 
 ## LiteParse modes
 
-For a born-digital PDF with a usable text layer:
-
-```bash
-lit parse <pdf> --format json --no-ocr --target-pages "<pages>" -o /tmp/get-zotero-pdf.json
-lit screenshot <pdf> --target-pages "<pages>" --dpi 150 -o /tmp/get-zotero-pages
-```
-
-Use structured JSON for bounding boxes and reading-order diagnosis. Use screenshots when the claim depends on a figure, dense table, equation layout, or other visual relation. Do not prefer layout-projected plain text over a complete, readable Zotero index for ordinary body-text reading.
-
-For a scanned PDF or a missing, corrupt, or unusable text layer:
-
-```bash
-lit parse <pdf> --ocr-language eng --target-pages "<pages>" -o /tmp/get-zotero-ocr.txt
-```
-
-OCR is a fallback. It should not be enabled merely to reprocess a healthy text layer because it is slower and can degrade formulas, subscripts, symbols, and scientific notation. Increase DPI or use another OCR language only when the source requires it.
+按选定项目 `.research/knowledge/pdf-evidence-strategy.md` 读取对应方法及来源；缺资料时依据实际 artifact 和当前阅读问题选择工具，不自动补库。
 
 ## Evidence labels
 

@@ -4,14 +4,19 @@ Use this protocol for manuscript or section revision. Free-floating single-parag
 
 ## Establish readiness
 
-Locate the managed writing library before the revision map. Use `<project-root>/<research-line>/07-论文写作库/` for an existing research line or `<manuscript-parent>/论文写作库/` for a standalone manuscript. If it is absent, route material-library creation to `zo2notes`; require exactly one user-confirmed Zotero collection. Work from `草稿/01-工作稿/`, never the external manuscript or `草稿/00-原稿/`.
+Locate the selected project and its `.research/outputs/writing-<slug>/` workspace
+with writing-project.yaml. Actual manuscripts, working drafts and confirmed snapshots belong there;
+Bundled writing methods and templates remain in this skill. User/project supplementary material and confirmed style habits may live in project `.research/writing-materials/`.
+Create only the requested draft workspace when needed; missing reusable material does not block ordinary cleanup
+and does not trigger initialization or a retired zo2notes workflow. Work from the managed working draft,
+never overwrite the external original or original backup. Legacy writing-library layouts require explicit setup migration.
 
 ## Per-paragraph evidence and style sequence
 
 For every unresolved paragraph, follow this order:
 
 1. Identify its inferential role and one to three search topics.
-2. **Search material** with `scripts/writing_workspace.py`: exact tags first, then title, then paragraph text.
+2. **Search material** with `scripts/writing_workspace.py` using the exact outputs workspace path: exact tags first, then title, then paragraph text.
 3. Select only directly relevant fragments and retain item key and source location.
 4. Read active style habits applicable to the section and language.
 5. **Draft the proposal** with the original paragraph as authority, material as evidence context, and confirmed habits as style constraints.

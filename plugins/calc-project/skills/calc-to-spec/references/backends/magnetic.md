@@ -1,52 +1,11 @@
-# Magnetic pipeline scientific design
+# 磁性计算链科学设计
 
-Use this reference when one principal judgment needs a VASP → Wannier90 → TB2J
-→ VAMPIRE task graph. This is a candidate scientific DAG, not a fixed directory
-layout or mandatory pipeline.
+设计本 backend 时，按[项目资料协议](../../../../resources/project-library.md)定位并读取项目方法及来源。
+初始主题入口为 `.research/knowledge/calc-to-spec-references-backends-magnetic.md`；项目改名后以实际索引和正文为准。
 
-## Evidence and approval inputs
+## Spec 记录合同
 
-Read the accepted RQ decisions, approved structure provenance, relevant prior
-Runs, and method capability records. For magnets whose intended order depends
-on atom identity or ordering, establish an unambiguous mapping between structure
-atoms, index-order `MAGMOM`, and the intended site or layer moments. Choose any
-unambiguous evidence form; a compact grouping, deterministic check, or per-atom
-table may be used according to risk. Obtain the user's scientific judgment only
-when existing approved evidence does not determine that mapping. Also obtain
-approval for the tasks
-actually needed, their dependencies and conditions, all material settings,
-Wannier subspaces, TB2J model choices, and the VAMPIRE observable and stopping
-criterion.
+Spec 声明实际采用的 Task DAG、准确上游 Run/文件与交接产物、结构/MAGMOM/位点或层磁矩的无歧义映射、逐自旋 Wannier 子空间、TB2J 参数和 k mesh、VAMPIRE observable 与验收。需要逐自旋窗口时同时读取 Wannier90 设计协议，不能用成功执行代替所需科学证据。
 
-## Candidate DAG and evidence
-
-When required by the judgment, declare separate tasks for:
-
-1. VASP SCF, accepted by the approved convergence criterion and preserving the
-   original `OUTCAR` final `E-fermi` needed downstream.
-2. SCF-derived VASP bands, accepted with the approved spin-resolved band
-   evidence and required handoff products.
-3. The VASP-to-Wannier pre-run, accepted with spin-resolved `.amn`, `.mmn`,
-   `.eig`, and generated `.win` interface files.
-4. Spin-resolved Wannier90, accepted with two nonempty `*_hr.dat`,
-   `*_centres.xyz`, band data, and approved fit evidence.
-5. TB2J, accepted with the chosen spin assets, `exchange.out`, and the model
-   handoff required for VAMPIRE.
-6. VAMPIRE, accepted by the approved observable and stopping criterion, with
-   evidence tied to the immutable TB2J-generated source model.
-
-Record the structure, magnetic atoms/orbitals, Fermi convention, spin
-representation, `wann2J.py` arguments, and user-selected TB2J k mesh. Wannier
-`mp_grid` does not determine the TB2J mesh; require the approved sensitivity
-evidence. Load the separate Wannier90 design reference when selecting final
-per-spin windows.
-
-## Magnetic-order boundary
-
-Record enough reproducible evidence to recover the approved correspondence; do
-not impose a fixed table when a simpler representation is unambiguous. No fixed
-sign pattern transfers between structures because atom numbering need
-not follow geometric layer order. A near-zero total moment, completed VASP Run,
-or converged downstream TB2J result does not validate the intended layer
-sequence. When the physical meaning is not already determined, no stage template
-or historical case supplies a default.
+读取已接受 RQ、当前相关记录与可核对来源。方法资料可以迭代，当前科学承诺仍由 Spec 拥有；
+有冲突时说明，以当前 Spec 为准。科学设计变更按本 skill 的设计模式及发布/替换要求处理。

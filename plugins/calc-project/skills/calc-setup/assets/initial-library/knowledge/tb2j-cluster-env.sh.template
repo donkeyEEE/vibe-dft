@@ -1,0 +1,9 @@
+#!/bin/bash
+# category: "模板和脚本"
+# summary: "项目可适配的 tb2j-cluster-env.sh.template"
+# tags: ["计算模板", "tb2j"]
+# dependencies: []
+# Source: plugins/calc-project/skills/calc-execute/assets/templates/tb2j/cluster-env.sh.template
+# Render the exact environment from the verified project profile.
+source /etc/profile || return 1
+export TB2J_CONDA_ENV="<verified-tb2j-conda-environment>"

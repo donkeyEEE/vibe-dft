@@ -1,36 +1,11 @@
-# VASP scientific design
+# VASP 科学设计
 
-Use this reference when a Spec makes VASP physical commitments. It defines the
-information the design must settle; it does not prepare inputs or select values
-from a template.
+设计本 backend 时，按[项目资料协议](../../../../resources/project-library.md)定位并读取项目方法及来源。
+初始主题入口为 `.research/knowledge/calc-to-spec-references-backends-vasp.md`；项目改名后以实际索引和正文为准。
 
-## Evidence and approval inputs
+## Spec 记录合同
 
-Read the accepted RQ decisions, material-specific calculation records, approved
-structure and species order, relevant prior Runs, and available VASP
-capabilities. Obtain approval for the calculation type and every
-material-specific parameter that affects the judgment. A generic or project
-template is a baseline only and is not evidence that its values are physically
-valid for this Spec.
+明确计算分支、Task Purpose、结构与元素顺序、影响科学含义或可比性的 ENCUT/k 点/ISPIN/MAGMOM/展宽、SOC 与 DFT+U 承诺。LORBIT/LWAVE/LCHARG 影响目标或下游交接时由 Spec 固定，否则由 calc-execute 按产物需要确定。声明验收和上游交接；不得从模板猜数值。
 
-## Commitments to record
-
-- Identify relaxation, SCF, non-self-consistent bands, SOC, DFT+U, or VASP
-  Wannier pre-run scope, including the role of each task in the DAG.
-- Record the approved `ENCUT`, k-point density, `ISPIN`/`MAGMOM`, smearing, and
-  any `LORBIT`, `LWAVE`, or `LCHARG` value whose presence changes the intended
-  observable or a declared downstream handoff. Otherwise these output controls
-  are execution-owned and `$calc-execute` derives them from the task's named
-  products and downstream needs.
-- For SOC, record the approved non-collinear executable and `LSORBIT`, `SAXIS`,
-  and symmetry commitments.
-- For DFT+U, bind every species-indexed array to the approved POSCAR/POTCAR
-  species order.
-- State acceptance as the minimum result and necessary handoff evidence that
-  answer the task Purpose. Add convergence or quality thresholds only when the
-  principal judgment depends on them. Record every intentional deviation from
-  the approved material-specific source.
-
-Missing or conflicting physical settings remain an open design decision. Do
-not infer them from a generic baseline or broaden a completed RQ into a new
-parameter study.
+读取已接受 RQ、当前相关记录与可核对来源。方法资料可以迭代，当前科学承诺仍由 Spec 拥有；
+有冲突时说明，以当前 Spec 为准。科学设计变更按本 skill 的设计模式及发布/替换要求处理。

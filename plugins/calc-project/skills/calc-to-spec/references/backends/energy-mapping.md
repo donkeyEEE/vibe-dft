@@ -1,32 +1,11 @@
-# Exchange-parameter energy-mapping design
+# 交换参数的能量映射设计
 
-Use this reference when a Spec derives exchange parameters by energy mapping.
-It records the assumptions and fit diagnostics required for the scientific
-judgment; it does not choose a Hamiltonian, cutoff, configuration subset, or
-physical acceptance criterion.
+设计本 backend 时，按[项目资料协议](../../../../resources/project-library.md)定位并读取项目方法及来源。
+初始主题入口为 `.research/knowledge/calc-to-spec-references-backends-energy-mapping.md`；项目改名后以实际索引和正文为准。
 
-## Evidence and approval inputs
+## Spec 记录合同
 
-Read the accepted RQ decisions, approved structures and magnetic
-configurations, relevant computed or planned energies, symmetry/equivalence
-evidence, and prior model evidence. Obtain approval for the Hamiltonian and
-fitted unknowns, simulation cell, configuration set, reference-energy
-convention, interaction cutoff, bond-equivalence assumptions, and the rank,
-coverage, residual, and physical criteria that will decide acceptance.
+Spec 记录 Hamiltonian、拟合未知量、模拟胞、构型与参考能量、截断/键等价及周期性计数约定、诊断和验收。实际报告保留数值单位、来源与模型假设；研究范围由已接受 RQ 决定。
 
-## Required design and acceptance record
-
-- State the Hamiltonian and fitted unknowns, simulation cell, magnetic
-  configurations, and reference-energy convention.
-- State the periodic bond-counting method, including its no-double-counting
-  convention.
-- Require the design matrix, matrix rank, duplicate rows, configuration
-  coverage, and number of independent equations relative to fitted unknowns.
-- Require the fit residual or RMSE, units, and the evidence used to judge it.
-
-Duplicate rows and rank deficiency are reported rather than counted as added
-constraints. A zero-RMSE exactly determined subset does not by itself establish
-reliable exchange parameters, and selecting a subset to obtain a desired fitted
-sign is not valid validation. Numerical signs or a small residual alone do not
-establish a magnetic ground state. Interface bond equivalence, model, cutoffs,
-and physical interpretation remain explicit approved modelling choices.
+读取已接受 RQ、当前相关记录与可核对来源。方法资料可以迭代，当前科学承诺仍由 Spec 拥有；
+有冲突时说明，以当前 Spec 为准。科学设计变更按本 skill 的设计模式及发布/替换要求处理。

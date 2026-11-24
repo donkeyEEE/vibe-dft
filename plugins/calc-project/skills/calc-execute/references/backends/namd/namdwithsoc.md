@@ -1,63 +1,16 @@
-# NAMDwithSOC 1.5.2 execution
+# NAMDwithSOC 1.5.2 执行
 
-Load this reference after `common.md` only for a NAMDwithSOC branch. The source
-behavior below is verified for NAMDwithSOC 1.5.2. Another implementation or
-version requires its own evidence in `$calc-to-spec` before preparing
-`inputs/run.pbs`; similarity is not evidence.
+仅在 NAMDwithSOC 分支中，且在读取 `common.md` 后读取本参考。以下来源行为已针对 NAMDwithSOC 1.5.2 核实。其他实现或版本必须先在 `$calc-to-spec` 中提供相应证据，再准备 `inputs/run.pbs`；相似性不能代替证据。
 
-## Representation contract
 
-In NAMDwithSOC 1.5.2, `couplings.f90` initializes
-`olap%ISPIN = inp%SOCTYPE` and rejects a WAVECAR when its parsed spin-component
-count differs. `fileio.f90` defines these two representations:
+提交前，将已批准的 `BMIN/BMAX` 或 `BMINU/BMAXU`+`BMIND/BMAXD` 界限与每一帧 `EIGENVAL` 中的能带索引和占据数比较。`INICON` 中每个初始能带及可选自旋值都必须符合对应的已批准窗口和列约定。字段缺失、能带超出窗口或占据数不一致都会阻止流程；窗口或初始条件含义的变更交由 `$calc-to-spec`。
 
-- `SOCTYPE=1` is spin-adiabatic, uses `BMIN/BMAX`, and each `INICON` row is
-  `time_index band`.
-- `SOCTYPE=2` is spin-diabatic, uses `BMINU/BMAXU` plus `BMIND/BMAXD`, and each
-  `INICON` row is `time_index band spin`.
 
-For a VASP 6.5 noncollinear SOC source, `OUTCAR` may report effective `ISPIN =
-1` while WAVECAR stores spinor coefficients. The verified choice for that case
-is spin-adiabatic `SOCTYPE=1`. `LSORBIT=.TRUE.` or
-`LNONCOLLINEAR=.TRUE.` does not establish `SOCTYPE=2`. If the approved Spec says
-otherwise, or the WAVECAR representation is not established, block the Run and
-return the conflict to `$calc-to-spec`.
+已批准 NAMD 输入中的 `RUNDIR` 值必须与 Run 内暂存根目录完全一致。准备时遵循 `common.md`，将每个具名快照暂存为服务器端的不可变输入，不修改来源 Run。具体的 `inputs/run.pbs` 只在私有 `outputs/` 工作树中重建已批准的相对目录结构，并运行已配置的 NAMDwithSOC 可执行文件；它不会扫描快照或修复名称。
 
-Before review, compare the approved `BMIN/BMAX` or
-`BMINU/BMAXU`+`BMIND/BMAXD` bounds with the `EIGENVAL` band indices and
-occupations in every frame. Each initial band and optional spin value in
-`INICON` must satisfy the matching approved window and column contract. A
-missing field, a band outside the window, or inconsistent occupations blocks;
-changing the window or initial-condition meaning belongs to `$calc-to-spec`.
+## 针对性失败与成功证据
 
-## Snapshot layout
 
-The coupling source formats snapshot indices as `I0.<len(NSW)>`. For `NSW=5`,
-the exact layout is `RUNDIR/1/WAVECAR` through `RUNDIR/5/WAVECAR`; the five
-directory names have one digit and the Run expects four coupling intervals.
-For any other `NSW`, derive the width from the installed source or establish it
-with a small interface test before rendering the exact staging paths. A
-four-digit VASP-style convention is not evidence.
+五快照接口情形的成功证据必须同时证明存在四个耦合区间、非空的 `COUPCAR`、`NATXT`、`EIGTXT`，以及至少一个非空的 `SHPROP.*` 或 `PSICT.*` 输出族；针对性扫描中不得出现任何失败标记。这些只是最低限度的接口成功检查。Run 能否验收仍由已批准 Spec 的生产观测量和决定性判据确定；接口 smoke test 不能验证生产轨迹。
 
-Make the value written in the approved NAMD input's `RUNDIR` field match the
-Run-local staging root exactly. Preparation follows `common.md` to stage every
-named snapshot into immutable server-side inputs without modifying the source
-Runs. The concrete `inputs/run.pbs` recreates only that approved relative
-layout in its private `outputs/` working tree and runs the configured
-NAMDwithSOC executable; it does not scan for snapshots or repair names.
-
-## Targeted failure and success evidence
-
-Preserve the full log and staging on failure. Targeted scans treat `File I/O
-error`, `No. of spin components does NOT match`, fatal, abort, and segmentation
-markers as failure evidence. These markers identify a preflight category, not
-an authorized patch; missing knowledge or competing diagnoses stop the
-workflow.
-
-For the five-snapshot interface case, success requires evidence of four
-coupling intervals plus nonempty `COUPCAR`, `NATXT`, `EIGTXT`, and at least one
-nonempty `SHPROP.*` or `PSICT.*` output family, with none of the failure markers
-in the targeted scan. These are minimal interface-success checks only. The
-approved Spec's production observables and decisive criteria still determine
-whether the Run can be accepted; an interface smoke test is not production
-trajectory validation.
+失败时保留完整日志与暂存内容；按项目方法定向扫描失败标记，不由标记直接推断修补办法，信息不足时进入计算故障排查。

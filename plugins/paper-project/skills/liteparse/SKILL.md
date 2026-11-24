@@ -17,7 +17,7 @@ LiteParse is a fast, open-source document parser (Rust core, Python/Node binding
 
 **Version note:** Examples target **liteparse 2.0.0** (PyPI, May 2026). The upstream V1 branch is legacy; this skill documents **V2 / main** only.
 
-For parser selection vs MarkItDown, the `pdf` skill, or LlamaParse, see `references/choosing_a_parser.md`.
+For parser selection vs MarkItDown, the `pdf` skill, or LlamaParse, see `.research/knowledge/liteparse-references-choosing_a_parser.md`.
 
 ## When to Use This Skill
 
@@ -265,7 +265,7 @@ Files are converted to PDF internally, then parsed. If conversion tools are miss
 
 | File | Read when |
 |------|-----------|
-| `references/choosing_a_parser.md` | Unsure whether to use LiteParse, MarkItDown, pdf, or LlamaParse |
+| `.research/knowledge/liteparse-references-choosing_a_parser.md` | Unsure whether to use LiteParse, MarkItDown, pdf, or LlamaParse |
 | `references/api_reference.md` | Python/TypeScript API, types, `search_items` |
 | `references/cli_reference.md` | Full `lit` command flags |
 | `references/output_formats.md` | JSON schema, bboxes, confidence scores |
@@ -293,3 +293,13 @@ Files are converted to PDF internally, then parsed. If conversion tools are miss
 - **PyPI**: https://pypi.org/project/liteparse/2.0.0/
 - **npm**: https://www.npmjs.com/package/@llamaindex/liteparse
 - **OCR API spec**: https://github.com/run-llama/liteparse/blob/main/OCR_API_SPEC.md
+
+## 项目资料
+
+已有选定项目且需要阅读、论证或写作参考时，读取其 `.research/README.md`，再按 knowledge/
+writing-materials 的分类、文件名和 tags 选候选，必要时读 summary，随后读相关正文及必要来源。
+索引未命中时搜索实际文件；缺资料时依据已有证据或定向查证继续，不自动初始化或回退安装包初始库。
+`.research/...` 从项目根解析，skill 自带路径从安装目录解析，资料中的相对链接从该文件解析。
+引用实际项目版本及原始依据；知识与已接受 Spec 冲突时说明并以 Spec 为准，方案变更回相应研究流程。
+实际笔记、分析、报告和稿件默认保存到 `.research/outputs/`，用户明确指定目标时遵从其选择。
+可复用认识和写作经验可交 calc-rsi 提炼，来源和研究权威记录保留。

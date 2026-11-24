@@ -1,6 +1,6 @@
 # TB2J 执行
 
-使用 `assets/templates/tb2j/{cluster-env.sh.template,run.pbs.template}`。评审前，以会传播失败的
+使用 `.research/knowledge/tb2j-{cluster-env.sh.template,run.pbs.template}`。提交前，以会传播失败的
 `copy_immutable` 调用，将准确的 `POSCAR`、已接受 SCF `OUTCAR`、两份已批准
 `wannier90.*_hr.dat` 和两份 `wannier90.*_centres.xyz` 复制到新 Run 的 inputs。
 

@@ -6,10 +6,8 @@ import stat
 import subprocess
 from pathlib import Path
 
-import pytest
 
 
-TEMPLATE_ROOT = Path("skills/calc-execute/assets/templates")
 SCRIPT_ROOT = Path("skills/calc-execute/scripts")
 
 
@@ -28,8 +26,8 @@ def _run_pbs(template: Path, run: Path, env: dict[str, str]) -> subprocess.Compl
     )
 
 
-def _render_scf_template(plugin_root: Path, tmp_path: Path, handoff: str) -> Path:
-    source = plugin_root / TEMPLATE_ROOT / "vasp/scf/run.pbs.template"
+def _render_scf_template(project_assets: Path, tmp_path: Path, handoff: str) -> Path:
+    source = project_assets / "vasp-scf-run.pbs.template"
     rendered = tmp_path / f"vasp-{handoff.lower()}.pbs"
     rendered.write_text(
         source.read_text(encoding="utf-8").replace("__VASP_CHARGE_HANDOFF__", handoff),
@@ -38,8 +36,7 @@ def _render_scf_template(plugin_root: Path, tmp_path: Path, handoff: str) -> Pat
     return rendered
 
 
-@pytest.fixture
-def vasp_commands(tmp_path):
+def _vasp_commands(tmp_path):
     commands = tmp_path / "commands"
     commands.mkdir()
     _write_executable(
@@ -76,7 +73,7 @@ fi
     return commands, nodefile, calls
 
 
-def _vasp_run(tmp_path: Path, plugin_root: Path, vasp_commands, stage: str) -> tuple[Path, dict[str, str]]:
+def _vasp_run(tmp_path: Path, project_assets: Path, vasp_commands, stage: str) -> tuple[Path, dict[str, str]]:
     commands, nodefile, calls = vasp_commands
     run = tmp_path / f"RUN-{stage}"
     inputs = run / "inputs"
@@ -95,7 +92,7 @@ def _vasp_run(tmp_path: Path, plugin_root: Path, vasp_commands, stage: str) -> t
     if stage == "band":
         (inputs / "CHGCAR").write_text("charge\n", encoding="utf-8")
         (inputs / "vest2.py").write_bytes(
-            (plugin_root / SCRIPT_ROOT / "wannier90/vest2.py").read_bytes()
+            (project_assets / "wannier90-vest2.py").read_bytes()
         )
     cluster_env = inputs / "cluster-env.sh"
     cluster_env.write_text(
@@ -110,7 +107,12 @@ def _vasp_run(tmp_path: Path, plugin_root: Path, vasp_commands, stage: str) -> t
     }
 
 
-def test_incar_mismatch_blocks(plugin_root, tmp_path):
+
+def test_vasp_scf_mae_and_parameter_integrity(plugin_root, project_assets, tmp_path):
+    root = tmp_path
+    # Incar mismatch blocks.
+    tmp_path = root / 'incar_mismatch_blocks'
+    tmp_path.mkdir()
     upstream, prepared = tmp_path / "up", tmp_path / "new"
     upstream.write_text("ENCUT = 520\nISPIN = 2\n")
     script = plugin_root / SCRIPT_ROOT / "vasp/compare_incar_parameters.sh"
@@ -122,22 +124,26 @@ def test_incar_mismatch_blocks(plugin_root, tmp_path):
     result = subprocess.run(["bash", str(script), str(upstream), str(prepared), ""], capture_output=True)
     assert result.returncode != 0
 
-
-def test_scf_pbs_uses_run_local_immutable_inputs(plugin_root, tmp_path, vasp_commands):
-    run, env = _vasp_run(tmp_path, plugin_root, vasp_commands, "scf")
+    # Scf pbs uses run local immutable inputs.
+    tmp_path = root / 'scf_pbs_uses_run_local_immutable_inputs'
+    tmp_path.mkdir()
+    vasp_commands = _vasp_commands(tmp_path)
+    run, env = _vasp_run(tmp_path, project_assets, vasp_commands, "scf")
     before = {path.name: path.read_bytes() for path in (run / "inputs").iterdir()}
 
-    result = _run_pbs(_render_scf_template(plugin_root, tmp_path, "none"), run, env)
+    result = _run_pbs(_render_scf_template(project_assets, tmp_path, "none"), run, env)
 
     assert result.returncode == 0, result.stderr
     assert (run / "outputs/OUTCAR").read_text() == "completed\n"
     assert (run / "logs/vasp.log").is_file()
     assert {path.name: path.read_bytes() for path in (run / "inputs").iterdir()} == before
 
-
-def test_scf_pbs_refuses_missing_input_and_prior_outputs(plugin_root, tmp_path, vasp_commands):
-    template = _render_scf_template(plugin_root, tmp_path, "none")
-    run, env = _vasp_run(tmp_path, plugin_root, vasp_commands, "scf")
+    # Scf pbs refuses missing input and prior outputs.
+    tmp_path = root / 'scf_pbs_refuses_missing_input_and_prior_outputs'
+    tmp_path.mkdir()
+    vasp_commands = _vasp_commands(tmp_path)
+    template = _render_scf_template(project_assets, tmp_path, "none")
+    run, env = _vasp_run(tmp_path, project_assets, vasp_commands, "scf")
     (run / "inputs/POTCAR").unlink()
     assert _run_pbs(template, run, env).returncode != 0
     (run / "inputs/POTCAR").write_text("synthetic\n")
@@ -146,8 +152,10 @@ def test_scf_pbs_refuses_missing_input_and_prior_outputs(plugin_root, tmp_path, 
     assert result.returncode != 0
     assert (run / "outputs/prior").read_text() == "preserve\n"
 
-
-def test_mae_rendering_copies_the_approved_charge_handoff(plugin_root, tmp_path, vasp_commands):
+    # Mae rendering copies the approved charge handoff.
+    tmp_path = root / 'mae_rendering_copies_the_approved_charge_handoff'
+    tmp_path.mkdir()
+    vasp_commands = _vasp_commands(tmp_path)
     commands, _, _ = vasp_commands
     called = tmp_path / "mae.called"
     _write_executable(
@@ -158,13 +166,13 @@ test "$(cat CHGCAR)" = 'approved charge bytes' || exit 9
 printf 'completed from charge\n' > OUTCAR
 """,
     )
-    run, env = _vasp_run(tmp_path, plugin_root, vasp_commands, "mae")
+    run, env = _vasp_run(tmp_path, project_assets, vasp_commands, "mae")
     (run / "inputs/CHGCAR").write_text("approved charge bytes\n")
     (run / "inputs/cluster-env.sh").write_text(f'export VASP_EXE="{commands / "vasp-mae"}"\n')
     before = {path.name: path.read_bytes() for path in (run / "inputs").iterdir()}
     env["FAKE_MAE_CALLED"] = str(called)
 
-    result = _run_pbs(_render_scf_template(plugin_root, tmp_path, "CHGCAR"), run, env)
+    result = _run_pbs(_render_scf_template(project_assets, tmp_path, "CHGCAR"), run, env)
 
     assert result.returncode == 0, result.stderr
     assert (run / "outputs/CHGCAR").read_bytes() == b"approved charge bytes\n"
@@ -172,31 +180,35 @@ printf 'completed from charge\n' > OUTCAR
     assert called.read_text().splitlines() == ["called"]
     assert {path.name: path.read_bytes() for path in (run / "inputs").iterdir()} == before
 
-
-def test_mae_rendering_blocks_before_execution_when_charge_handoff_is_missing(
-    plugin_root, tmp_path, vasp_commands
-):
+    # Mae rendering blocks before execution when charge handoff is missing.
+    tmp_path = root / 'mae_rendering_blocks_before_execution_when_charge_handoff_is_missing'
+    tmp_path.mkdir()
+    vasp_commands = _vasp_commands(tmp_path)
     commands, _, _ = vasp_commands
     called = tmp_path / "missing-mae.called"
     _write_executable(
         commands / "vasp-mae-missing",
         '#!/bin/bash\nprintf "called\\n" >> "$FAKE_MAE_CALLED"\nprintf "completed\\n" > OUTCAR\n',
     )
-    run, env = _vasp_run(tmp_path, plugin_root, vasp_commands, "mae-missing")
+    run, env = _vasp_run(tmp_path, project_assets, vasp_commands, "mae-missing")
     (run / "inputs/cluster-env.sh").write_text(f'export VASP_EXE="{commands / "vasp-mae-missing"}"\n')
     env["FAKE_MAE_CALLED"] = str(called)
 
-    result = _run_pbs(_render_scf_template(plugin_root, tmp_path, "CHGCAR"), run, env)
+    result = _run_pbs(_render_scf_template(project_assets, tmp_path, "CHGCAR"), run, env)
 
     assert result.returncode != 0
     assert not called.exists()
 
-
-def test_band_pbs_runs_exact_vaspkit_and_vest_path(plugin_root, tmp_path, vasp_commands):
-    run, env = _vasp_run(tmp_path, plugin_root, vasp_commands, "band")
+def test_vasp_band_and_wannier_spin_interfaces(plugin_root, project_assets, tmp_path):
+    root = tmp_path
+    # Band pbs runs exact vaspkit and vest path.
+    tmp_path = root / 'band_pbs_runs_exact_vaspkit_and_vest_path'
+    tmp_path.mkdir()
+    vasp_commands = _vasp_commands(tmp_path)
+    run, env = _vasp_run(tmp_path, project_assets, vasp_commands, "band")
     inputs_before = {path.name: path.read_bytes() for path in (run / "inputs").iterdir()}
 
-    result = _run_pbs(plugin_root / TEMPLATE_ROOT / "vasp/band/run.pbs.template", run, env)
+    result = _run_pbs(project_assets / "vasp-band-run.pbs.template", run, env)
 
     assert result.returncode == 0, result.stderr
     assert (run / "outputs/bandrange_spin0.dat").stat().st_size > 0
@@ -207,19 +219,23 @@ def test_band_pbs_runs_exact_vaspkit_and_vest_path(plugin_root, tmp_path, vasp_c
     assert vasp_commands[2].read_text().splitlines() == ["21 211 1 "]
     assert {path.name: path.read_bytes() for path in (run / "inputs").iterdir()} == inputs_before
 
-
-def test_band_pbs_blocks_incomplete_spin_outputs(plugin_root, tmp_path, vasp_commands):
-    run, env = _vasp_run(tmp_path, plugin_root, vasp_commands, "band")
+    # Band pbs blocks incomplete spin outputs.
+    tmp_path = root / 'band_pbs_blocks_incomplete_spin_outputs'
+    tmp_path.mkdir()
+    vasp_commands = _vasp_commands(tmp_path)
+    run, env = _vasp_run(tmp_path, project_assets, vasp_commands, "band")
     incomplete = run / "inputs/vest2.py"
     _write_executable(incomplete, "from pathlib import Path\nPath('bandrange_spin0.dat').write_text('up')\n")
 
-    result = _run_pbs(plugin_root / TEMPLATE_ROOT / "vasp/band/run.pbs.template", run, env)
+    result = _run_pbs(project_assets / "vasp-band-run.pbs.template", run, env)
 
     assert result.returncode != 0
     assert not (run / "outputs/bandrange_spin1.dat").exists()
 
-
-def test_wannier_prerun_requires_both_spin_interfaces(plugin_root, tmp_path, vasp_commands):
+    # Wannier prerun requires both spin interfaces.
+    tmp_path = root / 'wannier_prerun_requires_both_spin_interfaces'
+    tmp_path.mkdir()
+    vasp_commands = _vasp_commands(tmp_path)
     commands, nodefile, _ = vasp_commands
     _write_executable(
         commands / "vasp-wannier",
@@ -240,7 +256,7 @@ done
     before = {path.name: path.read_bytes() for path in inputs.iterdir()}
     env = {"PATH": f"{commands}{os.pathsep}{os.environ['PATH']}", "PBS_NODEFILE": str(nodefile)}
 
-    result = _run_pbs(plugin_root / TEMPLATE_ROOT / "vasp/wannier-prerun/run.pbs.template", run, env)
+    result = _run_pbs(project_assets / "vasp-wannier-prerun-run.pbs.template", run, env)
 
     assert result.returncode == 0, result.stderr
     for spin in (1, 2):
@@ -248,8 +264,9 @@ done
             assert (run / "outputs" / f"wannier90.{spin}.{suffix}").stat().st_size > 0
     assert {path.name: path.read_bytes() for path in inputs.iterdir()} == before
 
-
-def test_every_backend_pbs_uses_the_exact_run_local_prologue(plugin_root):
+def test_backend_prologue_and_server_handoff(plugin_root, project_assets, tmp_path):
+    root = tmp_path
+    # Every backend pbs uses the exact run local prologue.
     expected = """RUN_DIR="${PBS_O_WORKDIR:?missing PBS work directory}"
 INPUTS_DIR="$RUN_DIR/inputs"
 OUTPUTS_DIR="$RUN_DIR/outputs"
@@ -266,13 +283,14 @@ cd "$OUTPUTS_DIR" || exit 1"""
         "vampire/run.pbs.template",
     )
     for relative in relatives:
-        text = (plugin_root / TEMPLATE_ROOT / relative).read_text()
+        text = (project_assets / relative.replace("/", "-")).read_text()
         assert expected in text
         assert "rm -f" not in text
         assert "cp -f" not in text
 
-
-def test_common_prepare_stages_the_named_server_handoff_before_review(plugin_root, tmp_path):
+    # Common prepare stages the named server handoff before review.
+    tmp_path = root / 'common_prepare_stages_the_named_server_handoff_before_review'
+    tmp_path.mkdir()
     run = tmp_path / "TASK-band/RUN-002"
     inputs = run / "inputs"
     inputs.mkdir(parents=True)
@@ -288,7 +306,7 @@ def test_common_prepare_stages_the_named_server_handoff_before_review(plugin_roo
         commands / "rsync",
         '#!/bin/bash\nwhile test "$#" -gt 2; do shift; done\ntest ! -e "$2" && cp -- "$1" "$2"\n',
     )
-    template = (plugin_root / TEMPLATE_ROOT / "common/run.sh.template").read_text()
+    template = (project_assets / "common-run.sh.template").read_text()
     rendered = template.replace(
         "__FINGERPRINT_SOURCE__",
         str(plugin_root / SCRIPT_ROOT / "fingerprint_run.py"),

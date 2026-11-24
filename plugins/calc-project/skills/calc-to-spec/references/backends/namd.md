@@ -1,36 +1,11 @@
-# Hefei-NAMD/NAMDwithSOC scientific design
+# Hefei-NAMD/NAMDwithSOC 科学设计
 
-Use this reference when a Spec commits to a VASP-to-Hefei-NAMD/NAMDwithSOC
-representation or band window. The version-specific rules below were verified
-for NAMDwithSOC 1.5.2; other versions require their own evidence.
+设计本 backend 时，按[项目资料协议](../../../../resources/project-library.md)定位并读取项目方法及来源。
+初始主题入口为 `.research/knowledge/calc-to-spec-references-backends-namd.md`；项目改名后以实际索引和正文为准。
 
-## Evidence and approval inputs
+## Spec 记录合同
 
-Read the accepted RQ decisions, installed NAMD implementation/version evidence,
-source VASP records, and representative `OUTCAR` and `EIGENVAL` evidence across
-the intended snapshots. Obtain approval for the physical representation,
-`SOCTYPE`, band-window fields and bounds, initial-condition meaning, source
-snapshot set, requested observables, and production acceptance and stopping
-criteria. An interface smoke test is not approval of a production trajectory.
+Spec 明确实现版本、物理表象、SOCTYPE、BMIN/BMAX 或 BMINU/BMAXU/BMIND/BMAXD、INICON 列含义、来源快照集合和生产验收。按实际版本证据保证字段一致；接口冒烟测试不能证明生产轨迹有效。表象未定时先调研，关键科学缺口才访谈。
 
-## Representation commitments
-
-In NAMDwithSOC 1.5.2, `couplings.f90` initializes `olap%ISPIN` from
-`inp%SOCTYPE` and rejects a WAVECAR whose parsed spin-component count differs.
-The corresponding input representations are:
-
-- `SOCTYPE=1`: spin-adiabatic, with `BMIN/BMAX`; each `INICON` row is
-  `time_index band`.
-- `SOCTYPE=2`: spin-diabatic, with `BMINU/BMAXU` and `BMIND/BMAXD`; each
-  `INICON` row is `time_index band spin`.
-
-For VASP 6.5 noncollinear SOC calculations, `OUTCAR` can report `ISPIN = 1`
-while WAVECAR stores spinor coefficients. The verified representation for that
-case is the spin-adiabatic `SOCTYPE=1` branch. `LSORBIT=.TRUE.` or
-`LNONCOLLINEAR=.TRUE.` alone does not establish `SOCTYPE=2`.
-
-Before approving band commitments, inspect effective `ISPIN`, `NKPTS`,
-`NBANDS`, `LSORBIT`, and `LNONCOLLINEAR` for every included snapshot and check
-band indices and occupations across all frames. The Spec must make `SOCTYPE`,
-band fields, and `INICON` column meaning agree. Representation uncertainty or
-incomplete version evidence remains an unresolved design decision.
+读取已接受 RQ、当前相关记录与可核对来源。方法资料可以迭代，当前科学承诺仍由 Spec 拥有；
+有冲突时说明，以当前 Spec 为准。科学设计变更按本 skill 的设计模式及发布/替换要求处理。

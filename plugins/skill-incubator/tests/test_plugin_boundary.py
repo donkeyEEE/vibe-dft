@@ -114,6 +114,8 @@ def check_repository_navigation_exposes_skill_incubator() -> None:
     assert "`paper2ppt`" not in paper_readme
     assert "`ppt-master`" not in paper_readme
     assert "- `prl-polishing`" not in paper_readme
+    assert "plugins/calc-project/skills/domain-research/SKILL.md" in readme
+    assert not (PLUGIN / "skills/domain-research").exists()
 
 
 def test_skill_incubator_boundary() -> None:

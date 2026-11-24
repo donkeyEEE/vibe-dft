@@ -1,11 +1,13 @@
 ---
 name: literature-review
-description: Produce an evidence-grounded literature review from Web sources or a user-specified Zotero collection and save the result as Markdown. Use only when the user explicitly invokes $literature-review.
+description: Produce an evidence-grounded literature review from Web sources or a user-specified Zotero collection and save the result as Markdown. Standalone use requires explicit invocation; calc-to-spec may call it for design research.
 ---
 
 # Literature Review
 
 围绕用户的研究主题检索、阅读并综合文献，最终只交付一份 Markdown 文档。默认使用 Web；用户指定 Zotero 分类时，改用该分类及其全部子分类。
+独立使用时仅接受用户显式调用。`$calc-project:calc-to-spec` 为已解析 RQ 的科学设计
+补证据时，可明确调用本 skill；这不是面向普通请求的隐式调用入口。
 
 ## 启动门槛
 
@@ -14,7 +16,11 @@ description: Produce an evidence-grounded literature review from Web sources or 
 1. 研究主题或问题。
 2. Markdown 保存路径。
 
-缺少任一项时，先向用户询问。保存路径必须指向 `.md` 文件；在路径确认前不检索、不创建文件。若目标文件已经存在，停止写入并让用户选择新路径；只有用户明确要求时才覆盖或续写。创建尚不存在的父目录同样需要用户确认。
+独立调用缺少任一项时，先向用户询问。由 `$calc-project:calc-to-spec` 调用时，
+研究问题由其当前 Spec 设计缺口给定，保存路径由其在已解析项目的 `.research/outputs/`
+中选择唯一 `.md` 文件；仅在该范围内可自行创建缺失的父目录。目标文件已存在时
+另选唯一文件名，不覆盖或续写。其他调用中，路径必须先由用户确认；已有文件或
+缺失父目录也按用户确认处理。
 
 时间范围、语言、综述侧重点和引用格式都是可选约束；用户未指定时，根据研究问题作合理选择。
 
@@ -37,7 +43,14 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py inventory \
   --collection-key <collection-key> --json
 ```
 
-合并并按父条目 key 去重后，再为候选条目调用：
+合并并按父条目 key 去重后，若当前阶段只筛查题录和摘要，为每条目调用：
+
+```bash
+python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
+  <item-key> --mode metadata-only
+```
+
+该模式只返回条目元数据与摘要，不枚举附件，也不取索引全文。只有进入需要阅读全文的阶段，才调用：
 
 ```bash
 python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
@@ -58,6 +71,10 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
 
 ## 综合与写作
 
+需要检索策略时读取项目 `.research/knowledge/literature-review-references-database_strategies.md`；
+需要引用格式或组织模板时读取本 skill 的 `references/citation_styles.md`
+和 `assets/review_template.md`。项目检索策略按索引定位实际版本并读取正文；模板不改变本流程的证据和交付要求。
+
 根据主题选择足够覆盖问题的文献，兼顾奠基性工作、当前进展、相互冲突的结果和重要限制。正文按研究问题或主题综合，不写成逐篇摘要清单，也不以引用量、期刊名或作者声望替代证据判断。
 
 文档结构随问题调整，但必须包含：
@@ -71,7 +88,7 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
 
 ## 写入与完成标准
 
-将最终内容写入用户确认的 Markdown 路径。完成前检查：
+将最终内容写入按启动门槛确定的 Markdown 路径。完成前检查：
 
 - 文件存在且为可读的 Markdown；
 - 正文中的每项实质性文献主张都有已读取证据支撑；
@@ -80,3 +97,15 @@ python3 <plugin-root>/skills/get-zotero/scripts/zotero.py content \
 - 除用户明确要求外，没有创建其他交付文件。
 
 最后向用户返回 Markdown 文件路径，并用几句话概括覆盖范围与主要证据限制。
+
+### 全部附件覆盖
+
+消费 get-zotero 的 `attachments` 清单，默认读取所选文献全部直接附件，逐项检查 artifact 或错误。正文和 SI 分别标明来源，标签角色须根据内容核实。多附件 `content` 汇总文本不能替代其中 PDF、图片或表格的读取；使用相应工具补齐，索引缺页时核对原文件，报告无法读取与正文缺失，不能将 SI 当作完整正文。本流程仍只调用读取命令，不因 get-zotero 支持写入而获得修改授权。
+
+## 项目资料与成果
+
+本 skill 的方法与素材从所属安装目录读取。
+已有选定项目时，可按其 `.research/README.md` 查找研究知识、domain-research 的写作指南及用户积累的补充材料；
+项目资料用于补充实际研究证据和用户偏好，不要求先初始化项目知识库才能使用本 skill。
+实际笔记、分析、图件、报告和稿件默认保存到 `.research/outputs/`，用户指定目标时遵从其选择。
+复用经验可交 calc-rsi 维护，研究记录和已接受 Spec 的权威保持。

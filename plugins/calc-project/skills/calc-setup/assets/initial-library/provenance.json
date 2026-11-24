@@ -1,0 +1,966 @@
+{
+  "package": "calc-project",
+  "package_version": "1.2.0+codex.20261007072155",
+  "schema_version": 1,
+  "sources": {
+    "knowledge/bonding-analysis.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/bonding-analysis.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "a100fa5837e8b394989f6c03a44d4b34c6622822f6a6f0033dd40982136e8032"
+    },
+    "knowledge/calc-execute-references-backends-namd-namdwithsoc.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            5,
+            13
+          ]
+        },
+        {
+          "lines": [
+            17,
+            19
+          ]
+        },
+        {
+          "lines": [
+            25,
+            26
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/references/backends/namd/namdwithsoc.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d07e435e7c4f83c70fc1157092df75fe8e1d1e83b148ba892397546ce41d9fb1"
+    },
+    "knowledge/calc-to-spec-references-backends-dmft.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## 设计证据",
+          "lines": [
+            5,
+            12
+          ]
+        },
+        {
+          "heading": "## 方法条件与诊断",
+          "lines": [
+            13,
+            24
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-to-spec/references/backends/dmft.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4b8bd5130bae556b4240ff9d9c5b27db0899a77ef7a166c0a39970f4d8bb161f"
+    },
+    "knowledge/calc-to-spec-references-backends-energy-mapping.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## 设计证据",
+          "lines": [
+            5,
+            8
+          ]
+        },
+        {
+          "heading": "## 模型承诺与诊断选项",
+          "lines": [
+            9,
+            16
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-to-spec/references/backends/energy-mapping.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "066330ae0dc7316aa1efaa0df0bd3859d630e84ea482357a69dc74b0215e3380"
+    },
+    "knowledge/calc-to-spec-references-backends-magnetic.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [
+        "calc-to-spec-references-backends-wannier90.md"
+      ],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## 设计证据",
+          "lines": [
+            5,
+            8
+          ]
+        },
+        {
+          "heading": "## 候选 DAG 与证据",
+          "lines": [
+            9,
+            22
+          ]
+        },
+        {
+          "heading": "## 磁序边界",
+          "lines": [
+            23,
+            25
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-to-spec/references/backends/magnetic.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "f476784cd3fb6e83ae285bdb80415fd6508d74a450ce4aa0fea49c0a1d34e8a1"
+    },
+    "knowledge/calc-to-spec-references-backends-namd.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## 表象承诺",
+          "lines": [
+            9,
+            18
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-to-spec/references/backends/namd.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "cc7dcf25a2cfbc8710bf461e73c58dac18a2ba3f28910ff7b14f7a45df4d6ea3"
+    },
+    "knowledge/calc-to-spec-references-backends-vasp-mae.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## 设计证据",
+          "lines": [
+            5,
+            8
+          ]
+        },
+        {
+          "heading": "## 固定电荷可比对的承诺",
+          "lines": [
+            9,
+            17
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-to-spec/references/backends/vasp-mae.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "2d4463df0c8edcd72a981eea8344d00eaa2488eb7bcdf92a6273918c4b115413"
+    },
+    "knowledge/calc-to-spec-references-backends-vasp.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## 设计证据",
+          "lines": [
+            5,
+            8
+          ]
+        },
+        {
+          "heading": "## 需记录的承诺",
+          "lines": [
+            9,
+            17
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-to-spec/references/backends/vasp.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "4f267e88170564ed42737f2a88dc87eef26f11c8e2163813dd168890b9f9d286"
+    },
+    "knowledge/calc-to-spec-references-backends-wannier90.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "heading": "## 设计证据",
+          "lines": [
+            5,
+            8
+          ]
+        },
+        {
+          "heading": "## 承诺与验收",
+          "lines": [
+            9,
+            17
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-to-spec/references/backends/wannier90.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8e37e5b6ec43a02a32ea3e3c1051272b70d7ef29672b02431ff5b792319329a2"
+    },
+    "knowledge/catalytic-reaction-pathways.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/catalytic-reaction-pathways.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "f33c645ce7a60d633134caa61ccdb77aed4dda0409f67a7f6ed7a72d832fecce"
+    },
+    "knowledge/common-run.sh.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; submit digest wording updated for optional review; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "dc4d2c15c52bd5e5b2873f4c862917fc34bcd639b88c1d8638b85878953dac73",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/common/run.sh.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "c3230a2893d9bd08e9686ab6fa355501e90e4a3b6ef511dfffebe3fde4b84803"
+    },
+    "knowledge/electrochemistry.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/electrochemistry.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "74d04db7f6e0c24f8ac2579d0290529854ffc9f9326fd31c755d1867579785f1"
+    },
+    "knowledge/electronic-structure.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "vasp-dos-band.md",
+        "vasp-electronic-analysis.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/electronic-structure.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "c4170d3704c0ec14919828a38d11251a82fddf0b22e56a5fc80719ea5859172e"
+    },
+    "knowledge/excited-state-and-core-spectroscopy.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/excited-state-and-core-spectroscopy.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "2166085c1a9172c8c640e4424ed12e38229f65380ce3c08d5950e9299c37dae8"
+    },
+    "knowledge/force-fields.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/force-fields.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "5501ed383bbc85ad3ddfd79d47233d170b4ed4d9e4c1c432d9a0150d33e7bd98"
+    },
+    "knowledge/get-zotero-references-troubleshooting.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "doctor 命令、host 回退规则、配置 schema、授权和隐私要求保留在 get-zotero。",
+      "selected_sections": [
+        {
+          "heading": "## Zotero 不可达",
+          "lines": [
+            9,
+            12
+          ]
+        },
+        {
+          "heading": "## PDF 附件不可访问",
+          "lines": [
+            21,
+            29
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/get-zotero/references/troubleshooting.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8ad936061ec91e544cd6f14382ef19a23988af39a30171daec20678802e6370d"
+    },
+    "knowledge/hubbard-u-and-magnetism.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "vasp-u-values-magmom.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/hubbard-u-and-magnetism.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "c277111ae5ec6d99feb1b9e8afedbd48bccb72faf8ebf9841fa1f836401c480c"
+    },
+    "knowledge/knowledge-maintenance.md": {
+      "changes": "method synthesis from accepted project-knowledge design and F5; 2026-10-27 update added the knowledge A/B admission gate; 2026-10-28 update makes A/B optional by user choice; no claim of a baseline-commit source",
+      "dependencies": [],
+      "source": "docs/design/project-knowledge.md",
+      "source_revision": "working-tree-confirmed-2026-10-26",
+      "source_sha256": "ec979cdff1fd12a1821a7e4ac6dc8d8ffd7e19fc0607b76aed68dc6ebd7cfc20"
+    },
+    "knowledge/liteparse-references-choosing_a_parser.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "工作流、授权、固定工具字段及输出合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            1,
+            70
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/liteparse/references/choosing_a_parser.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "58b198705dad134527ba824b7c02af8203d36c3bed334826cd5026137b982199"
+    },
+    "knowledge/liteparse-references-ocr_and_formats.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "HTTP OCR API、CLI/API 参数及 batch wrapper 合同留插件。",
+      "selected_sections": [
+        {
+          "heading": "## Built-in OCR (Tesseract)",
+          "lines": [
+            3,
+            39
+          ]
+        },
+        {
+          "heading": "## Supported input formats",
+          "lines": [
+            83,
+            136
+          ]
+        },
+        {
+          "heading": "## Conversion pipeline",
+          "lines": [
+            137,
+            143
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/liteparse/references/ocr_and_formats.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "1031bdac3bc536aeaf8d45b4867104dad34f894d3440757ad38a75d41a58f61d"
+    },
+    "knowledge/literature-review-references-database_strategies.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "当前轻量综述的来源模式、证据门槛、显式调用和 Markdown 交付留插件；未激活旧 PRISMA/PDF 流程。",
+      "selected_sections": [
+        {
+          "heading": "## Available Databases and Skills",
+          "lines": [
+            5,
+            95
+          ]
+        },
+        {
+          "heading": "## Search Strategy Framework",
+          "lines": [
+            96,
+            171
+          ]
+        },
+        {
+          "heading": "## Advanced Search Techniques",
+          "lines": [
+            246,
+            356
+          ]
+        },
+        {
+          "heading": "## Common Pitfalls to Avoid",
+          "lines": [
+            384,
+            411
+          ]
+        },
+        {
+          "heading": "## Resources",
+          "lines": [
+            442,
+            455
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/literature-review/references/database_strategies.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "199c3b8e08c4df550ef71bf30667cfd70ca76f32e8c7121d35082b622494b660"
+    },
+    "knowledge/machine-learning-potentials.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/machine-learning-potentials.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "0fb10485611d578ce1cb8cc2bae97fcebc714b3fc1e3250032d44afe4e3c761b"
+    },
+    "knowledge/molecular-dynamics.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "force-fields.md",
+        "vasp-aimd.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/molecular-dynamics.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "6d1a2e2e33a477a8a8904f7ddde7cd38bd57ba2247c99951613d7dc19c48cc73"
+    },
+    "knowledge/molecular-qc-practical-rules.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/molecular-qc-practical-rules.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "7dfd0b0c155be8451644f91283e7872088553e7b20f849e736e98273c8b630af"
+    },
+    "knowledge/pdf-evidence-strategy.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "附件枚举、原件只读、路径保护、source_coverage 枚举和 artifact 合同保留在 get-zotero。",
+      "selected_sections": [
+        {
+          "heading": "## Routing order",
+          "lines": [
+            9,
+            16
+          ]
+        },
+        {
+          "heading": "## LiteParse modes",
+          "lines": [
+            25,
+            43
+          ]
+        }
+      ],
+      "source": "plugins/paper-project/skills/get-zotero/references/pdf-evidence-strategy.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "aca72b4bdf6b145677eed6e3e14d1b63a7b4cb6d0a129105d4e9a640f51bd119"
+    },
+    "knowledge/periodic-dft-modeling.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/periodic-dft-modeling.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "b37fda91466baa7be76c2b33ca2a5f128619945209ca3c7e5c352f5cc00abb3f"
+    },
+    "knowledge/periodic-electrostatics.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/periodic-electrostatics.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "5bb190b8baff1376d99964100b8bbe404ccb1a8d779b0407c6fbdf4314ec2ef5"
+    },
+    "knowledge/reaction-kinetics.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/reaction-kinetics.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "aaa3084631c4d64e601861258b5db3411765c41804b5dec3ecce518563623b71"
+    },
+    "knowledge/research-concepts.md": {
+      "changes": "project metadata and source; research workflow/authority clauses stay plugin-owned; research-writing link rebased",
+      "dependencies": [],
+      "source": "plugins/calc-project/skills/domain-research/references/research-context.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e67b00688d12a6023e1efe8cbfbb87c5b71d53ed9c1ba0ca37fafa4b6cabc594"
+    },
+    "knowledge/research-reasoning.md": {
+      "changes": "project metadata and source; research workflow/authority clauses stay plugin-owned; research-writing link rebased",
+      "dependencies": [
+        "../writing-materials/research-writing.md"
+      ],
+      "source": "plugins/calc-project/skills/domain-research/references/research-reasoning.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "12e3b488ef1e5d5e8150914b65b3326c3d0d2f6567082db1762441363029f179"
+    },
+    "knowledge/scientific-visualization.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "bonding-analysis.md",
+        "vasp-volumetric-visualization.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/scientific-visualization.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "1d1012669776d41f2f1d183eaefb5a51e5e32580a73add22426ad36be09490b2"
+    },
+    "knowledge/ssh-transfer-diagnosis.md": {
+      "source": "plugins/calc-project/skills/calc-ssh/SKILL.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "879bacefa769c8098b47e8fd9f355a0a72091bf2e4c22c3c9d9cc291f43ca247",
+      "changes": "extracted SSH transfer diagnosis method; project metadata and source note; execution interface retained in calc-ssh",
+      "dependencies": []
+    },
+    "knowledge/surface-pourbaix.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "surface-thermodynamics.md",
+        "thermochemistry-and-free-energy.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/surface-pourbaix.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "bbff5fde36cf1841e6843479047bba631041e6edd812bfcdc4bc13568aedd45d"
+    },
+    "knowledge/surface-thermodynamics.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/surface-thermodynamics.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "e8cdf2b4db72e3f7dffeb593ccb9a8a4b010e73e835a466f885f6e2b0745e14c"
+    },
+    "knowledge/tb2j-cluster-env.sh.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "aabe8434bb051076b0dc4ea32da02787e508a22f723e506de0c00e496a578421",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/tb2j/cluster-env.sh.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "aabe8434bb051076b0dc4ea32da02787e508a22f723e506de0c00e496a578421"
+    },
+    "knowledge/tb2j-run.pbs.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [
+        "common-run.sh.template",
+        "tb2j-cluster-env.sh.template"
+      ],
+      "normalized_source_sha256": "3031a8351d6c026fc20949f2bfeae577ad6b28419af4b9535471917fd4557c82",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/tb2j/run.pbs.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "3031a8351d6c026fc20949f2bfeae577ad6b28419af4b9535471917fd4557c82"
+    },
+    "knowledge/thermochemistry-and-free-energy.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "surface-thermodynamics.md",
+        "vibrational-phonon-analysis.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/thermochemistry-and-free-energy.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "9743848b187c0184f56c1db2cbef4c7fa2ff795b52fb6ca8352151750923171f"
+    },
+    "knowledge/vampire-cluster-env.sh.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "826553ab7756fd4b014ecf4ba50322cc3b8c8c5176d52c13fb5b56eb496428bf",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/vampire/cluster-env.sh.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "826553ab7756fd4b014ecf4ba50322cc3b8c8c5176d52c13fb5b56eb496428bf"
+    },
+    "knowledge/vampire-pack_magnetic_results.sh": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "5e31889219ebeae18aa6390aa154a46cf3f60810332d7933af022fa9912f510e",
+      "runtime_dependencies": [
+        "bash",
+        "find",
+        "cp",
+        "dirname"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/scripts/vampire/pack_magnetic_results.sh",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "5e31889219ebeae18aa6390aa154a46cf3f60810332d7933af022fa9912f510e"
+    },
+    "knowledge/vampire-plot.py": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "eec9ac3fa6cb8445f8958c01382f89d934e37e55bed860088000f9888e83d8f5",
+      "runtime_dependencies": [
+        "Python",
+        "numpy",
+        "matplotlib"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/scripts/vampire/plot.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "eec9ac3fa6cb8445f8958c01382f89d934e37e55bed860088000f9888e83d8f5"
+    },
+    "knowledge/vampire-run.pbs.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [
+        "common-run.sh.template",
+        "vampire-cluster-env.sh.template",
+        "vampire-plot.py"
+      ],
+      "normalized_source_sha256": "eca6236b9149027808796568d2c94957b165a29de05511a5301cd54de1b8ca27",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/vampire/run.pbs.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "eca6236b9149027808796568d2c94957b165a29de05511a5301cd54de1b8ca27"
+    },
+    "knowledge/vasp-aimd.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "molecular-dynamics.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/aimd.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "6812b7de943a7f331cf47728304135d672cae900fe38ae94152563b71561d2c7"
+    },
+    "knowledge/vasp-band-run.pbs.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [
+        "common-run.sh.template",
+        "vasp-cluster-env.sh.template",
+        "wannier90-vest2.py"
+      ],
+      "normalized_source_sha256": "c3e9157fe61e2b1181c3e42072293e6050607cd873e22321a280d6f1b686c481",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/vasp/band/run.pbs.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "c3e9157fe61e2b1181c3e42072293e6050607cd873e22321a280d6f1b686c481"
+    },
+    "knowledge/vasp-cluster-env.sh.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "3556b4348a31773b11d9075f33589fb08f32df9e7e576841e7dc4eaf7ccca33f",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/vasp/cluster-env.sh.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "3556b4348a31773b11d9075f33589fb08f32df9e7e576841e7dc4eaf7ccca33f"
+    },
+    "knowledge/vasp-dos-band.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "electronic-structure.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/dos-band.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "c2fecccec11f17695293ceec1d48dd1970b5393b751c85e4391d2cc020dbfcd6"
+    },
+    "knowledge/vasp-electrochemistry.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "electrochemistry.md",
+        "surface-pourbaix.md",
+        "thermochemistry-and-free-energy.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/electrochemistry.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "3f6e6a01c6a6e30f489d5e1171cd443b4adda7d11d2a1ac5b8380172813b74c6"
+    },
+    "knowledge/vasp-electronic-analysis.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "electronic-structure.md",
+        "vasp-electronic-analysis.md",
+        "vasp-volumetric-visualization.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/electronic-analysis.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "33b58563c3d582e48eff8d555dc073f5cbfbdb5a7e54cea18d0477ac93c959c0"
+    },
+    "knowledge/vasp-errors.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/errors.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "8c3f72a096580eb663ce2dabc30bc70ba16aa399ec7775a9aa600433d280d5cb"
+    },
+    "knowledge/vasp-gpu-openacc.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/gpu-openacc.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "00a7527a21741e97deb86d6a370bacdb53794a67e9c8b9881e399977b82467c7"
+    },
+    "knowledge/vasp-plot_vasp_band.py": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "16a814d3b4aaf7148994461fd87959b3eaf2729b8b206b4a45d4751e428517ff",
+      "runtime_dependencies": [
+        "Python",
+        "numpy",
+        "matplotlib"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/scripts/vasp/plot_vasp_band.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "16a814d3b4aaf7148994461fd87959b3eaf2729b8b206b4a45d4751e428517ff"
+    },
+    "knowledge/vasp-preparation.md": {
+      "changes": "reviewed method extraction; project metadata; source links rebased; exact selection/edits in development extraction-plan.json",
+      "dependencies": [],
+      "retained_plugin_responsibility": "调用选择、授权、状态、固定工具输入输出及交付合同保留在所属插件。",
+      "selected_sections": [
+        {
+          "lines": [
+            3,
+            3
+          ]
+        },
+        {
+          "lines": [
+            9,
+            9
+          ]
+        }
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/references/backends/vasp/common.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "3952c6b59d376d801ec0356db6768ba4899cb36875e860560f8e1fab1b51442c"
+    },
+    "knowledge/vasp-resources.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "bonding-analysis.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/resources.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "ba33a2507114733e44b3ee2d383733457baf23f13c5edee04fa7e818f6bced78"
+    },
+    "knowledge/vasp-running.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "electrochemistry.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/running.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "e57cf8741b4243bc1e5fccc9fc7ebba919f2ac33f6b8eb07b1df06568949c600"
+    },
+    "knowledge/vasp-scf-run.pbs.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [
+        "common-run.sh.template",
+        "vasp-cluster-env.sh.template"
+      ],
+      "normalized_source_sha256": "d14142a7eb1be7c692bee7b08d831940a916722bcec9259597cc94453a9e7cc8",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/vasp/scf/run.pbs.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "d14142a7eb1be7c692bee7b08d831940a916722bcec9259597cc94453a9e7cc8"
+    },
+    "knowledge/vasp-u-values-magmom.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "hubbard-u-and-magnetism.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/u-values-magmom.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "e8a5676e74c810984a588e44b044bbabc5bc94d23da9af980e3b19268327bd57"
+    },
+    "knowledge/vasp-validation.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/validation.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "d9d2d01d8eac4fe406f1b5bd6b11576a9fe49faf3eb4663dc2ff9f5376809d90"
+    },
+    "knowledge/vasp-volumetric-visualization.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "vasp-electronic-analysis.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/volumetric-visualization.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "954bd949656d65d540e69011ac331fa27c589974573b2c1391c8b8e6320b217b"
+    },
+    "knowledge/vasp-vtst-neb-dimer.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/tools/vasp/references/vtst-neb-dimer.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "ec2a51c26248fcea27d008b572e2d731f7cb47ff1706da3150f9b219074a1626"
+    },
+    "knowledge/vasp-wannier-prerun-cluster-env.sh.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "5e58c0458489e99ce7b5c3cc1081eac51df4abbbe524ed9c5972f523b0f7e668",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/vasp/wannier-prerun/cluster-env.sh.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "5e58c0458489e99ce7b5c3cc1081eac51df4abbbe524ed9c5972f523b0f7e668"
+    },
+    "knowledge/vasp-wannier-prerun-run.pbs.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [
+        "common-run.sh.template",
+        "vasp-wannier-prerun-cluster-env.sh.template"
+      ],
+      "normalized_source_sha256": "b318b356c2488f5e01796550418911c04be4fcbf53a3c3512a723ef3226ad3e0",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/vasp/wannier-prerun/run.pbs.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "b318b356c2488f5e01796550418911c04be4fcbf53a3c3512a723ef3226ad3e0"
+    },
+    "knowledge/vibrational-phonon-analysis.md": {
+      "changes": "project metadata, authority note, installation-link adaptation, attribution",
+      "dependencies": [
+        "molecular-dynamics.md"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "source": "https://github.com/JCLiuGroup/AI-Computational-Chemist/blob/e27b555ecfee3a7b66472c19c93b01ad0a1ccae1/knowledge/vibrational-phonon-analysis.md",
+      "source_revision": "e27b555ecfee3a7b66472c19c93b01ad0a1ccae1",
+      "source_sha256": "886a332159292b364ce0a98086729972a876a6ea9dc771dbbf60adc063b58eca"
+    },
+    "knowledge/wannier90-cluster-env.sh.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "76141495dd529ab177398f3e7d5f1e713329b925335e14d6910b1d6edcd6e5c3",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/wannier90/cluster-env.sh.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "76141495dd529ab177398f3e7d5f1e713329b925335e14d6910b1d6edcd6e5c3"
+    },
+    "knowledge/wannier90-plot_wannier_fit_dn.py": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "f8943842e5c49d51ce069e0d7c3c9b7545ea31d58d7e3d8c08812ce16beebbc4",
+      "runtime_dependencies": [
+        "Python",
+        "numpy",
+        "matplotlib"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/scripts/wannier90/plot_wannier_fit_dn.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "f8943842e5c49d51ce069e0d7c3c9b7545ea31d58d7e3d8c08812ce16beebbc4"
+    },
+    "knowledge/wannier90-plot_wannier_fit_up.py": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "8c8cd6435fe79107a34b7d7b24b0938c65ef4fd2ff105e2184fdf588bbb3d332",
+      "runtime_dependencies": [
+        "Python",
+        "numpy",
+        "matplotlib"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/scripts/wannier90/plot_wannier_fit_up.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8c8cd6435fe79107a34b7d7b24b0938c65ef4fd2ff105e2184fdf588bbb3d332"
+    },
+    "knowledge/wannier90-run.pbs.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [
+        "common-run.sh.template",
+        "wannier90-cluster-env.sh.template",
+        "wannier90-plot_wannier_fit_dn.py",
+        "wannier90-plot_wannier_fit_up.py",
+        "wannier90-wannier-run.env.template"
+      ],
+      "normalized_source_sha256": "15ed1c3ead0a0dad4157d308ca11142f11150109321e3d3b1b44d9663faf956c",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/wannier90/run.pbs.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "15ed1c3ead0a0dad4157d308ca11142f11150109321e3d3b1b44d9663faf956c"
+    },
+    "knowledge/wannier90-vest2.py": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "331b52c8747110bfb3088eab1ab02c17b16511314f4b55bb1565539def35c862",
+      "runtime_dependencies": [
+        "Python",
+        "numpy"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/scripts/wannier90/vest2.py",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "8b428964bd23dc869a24b5b19fa5978c367ea3ce95378f127cf8005ec39174bb"
+    },
+    "knowledge/wannier90-wannier-run.env.template": {
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "dependencies": [],
+      "normalized_source_sha256": "e4c4385530b764c380e068dd13608e098a96ae38be2ce4acc2549083a0b0d497",
+      "runtime_dependencies": [
+        "shell",
+        "PBS",
+        "configured backend",
+        "fingerprint_run.py stays plugin-owned"
+      ],
+      "source": "plugins/calc-project/skills/calc-execute/assets/templates/wannier90/wannier-run.env.template",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e4c4385530b764c380e068dd13608e098a96ae38be2ce4acc2549083a0b0d497"
+    },
+    "writing-materials/research-writing.md": {
+      "changes": "project metadata and source; research workflow/authority clauses stay plugin-owned; research-writing link rebased",
+      "dependencies": [],
+      "source": "plugins/calc-project/skills/domain-research/references/research-writing.md",
+      "source_revision": "8c2982c6584951df0834e689484064e675ca9758",
+      "source_sha256": "e93fb2d06fdb3e928b2dc9c42743c95d2bde7186856516d5f5171b19547ef36a"
+    }
+  }
+}

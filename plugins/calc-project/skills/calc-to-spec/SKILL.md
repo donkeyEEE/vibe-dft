@@ -1,71 +1,82 @@
 ---
 name: calc-to-spec
-description: 为一个已接受 RQ 设计并发布完整的计算 Spec 集合，或替换一个既有 Spec。
+description: 在本次自动或协作设计模式下渐进发布完整的单份 Spec，或安全替换既有 Spec 的当前设计。
 ---
-
 # Calc to Spec
 
-负责一个 RQ 的完整新 Spec 集合，或一个待替换既有 Spec 的科学设计。新 Spec 输入恰为
-一个已接受 RQ 及完整预期答复范围；替换输入恰为一个既有 Spec。输出是批准前的一份简洁
-发布提案，以及仅在明确批准后生成的完整拟议集合及其汇总 RQ 索引变更。此 skill 声明任务；
-它不创建任务目录或 Run，也不执行计算或提交。
+需要方法、参数、模板、排障或写作参考时，按[项目资料协议](../../resources/project-library.md)读取选定项目实际资料。
+
+围绕一个已接受 RQ 接下来要回答的具体问题设计并发布 Spec；研究推进时可逐份发布，
+无需预先穷尽该 RQ 的全部 Spec。每份 Spec 自身必须完整。也可替换一个既有、尚未闭合
+Spec 的当前科学设计。自动设计可自主发布；协作设计须在具体方案获批后发布。
+用户明确给出的范围和约束始终有效。
+`concluded` Spec 可只读引用，通常以新 Spec 承载后续判断；修改或重开它需要针对具体
+变更的人工授权。
+涉及 Calc Project 稳定术语或对象边界时，读取[共享领域术语](../../resources/project-context.md)。
+开始工作时先加载 `$domain-research`，在讨论、起草和修订中由它指导物理因果链、证据设计与计算剪枝，并使用其术语与文档表达规则。
+定位目标后提供项目根、RQ 目录及相关记录。术语的收录、确认和更新遵循 `$domain-research`。
 
 ## 流程
 
-1. 解析唯一计算项目，再读取其 `ARCHITECTURE.md` 中的
-   `## Calculation Configuration`。解析 `Data root:`、`Tracker adapter:`
-   和 `RQ location:`；要求 adapter 为 `local-markdown`。配置命名 `Software profile:`
-   时，将该精确档案作为项目能力记录读取。解析唯一 RQ，并读取其 `RQ.md`、相关已接受
-   Decisions、关联证据及相关已发布 Specs。替换时，通过该 RQ 解析既有 Spec，不能将其
-   局部范围的 `SPEC-NNN` 视作全局唯一。权威含糊或缺失时停止。
-2. 仅加载拟议任务需要的精确科学设计参考资料：
+1. **定位目标。** 解析唯一项目，读取 `ARCHITECTURE.md` 的 `## Calculation Configuration`：
+ `Data root:`、`Tracker adapter:`、`RQ location:` 和适用的 `Software profile:`，要求
+ `local-markdown`。读取已接受的 `RQ.md`、相关 Spec、前序结果及用户约束。
+ 新建要求 RQ 为 `active`，研究目标直接服务其问题、`Boundary:` 和成功判据；替换须定位
+ 唯一 Spec。权威含糊、归属冲突或缺少 concluded 重开授权时停止。
+ Issue 验证需求须有设计交接授权；仅“推进 Issue”不足以授权。设计保留来源 Issue 编号、
+ 路径，完成后向 `$calc-issue` 回传实际 Spec/Task 引用。
+ 查明设计依据：核对 RQ、前序结果和用户约束能确定的设计内容；仅加载当前问题需要的科学设计参考资料：VASP [设计](references/backends/vasp.md)、
+ [MAE](references/backends/vasp-mae.md)、[DMFT](references/backends/dmft.md)、
+ [NAMD](references/backends/namd.md)、[磁性链](references/backends/magnetic.md)、
+ [能量映射](references/backends/energy-mapping.md)或[Wannier90](references/backends/wannier90.md)。
+ 模板提供实现基线，不提供科学数值。证据不足时自主选择 `$dev-engineering:research`
+ （定向 Markdown 暂存独立 `/tmp` 路径）或 `$paper-project:literature-review`
+ （保存至项目 `.research/outputs/` 下唯一 Markdown 路径）。Spec 引用实际采用的可核对原始来源。
+2. **选择设计模式。** 定位目标后，在开始设计时询问本次模式；已明确回答的事项沿用，不重复询问。
+ 选择只用于本次设计，不写入 `RQ.md`、Spec 或其他持久记录；下一份 Spec 重新选择，
+ 除非用户明确将同一选择用于整个连续委托：
+   - **设计模式？** 自动设计（建议默认）：依据证据发布，关键科学缺口才访谈；
+    协作设计：进入 grill 流程，具体方案获批后发布。
 
-   - VASP 物理承诺：[VASP 设计](references/backends/vasp.md)。
-   - 方向性 SOC-MAE（连同 VASP 设计）：[VASP MAE 设计](references/backends/vasp-mae.md)。
-   - DFT+DMFT：[DMFT 设计](references/backends/dmft.md)。
-   - Hefei-NAMD/NAMDwithSOC：[NAMD 设计](references/backends/namd.md)。
-   - VASP → Wannier90 → TB2J → VAMPIRE：[磁性设计](references/backends/magnetic.md)，
-     以及该阶段需要科学承诺时上列 VASP 或 Wannier 参考资料。
-   - 交换参数能量映射：[能量映射设计](references/backends/energy-mapping.md)。
-   - 自旋分辨 Wannier 窗口：[Wannier90 设计](references/backends/wannier90.md)。
-   将模板视为实现基线，绝不作为科学数值的证据。所需参考资料、项目能力或证据来源不可用时，
-   停止，而非在运行时发现替代 backend 资源。
-3. 起草前，在当前对话中调用 `$dev-engineering:grill-with-docs` 形成科学设计。将访谈
-   产出的 Spec 范围术语和框架记录在每份受影响 Spec 的最终 `## Context`；仓库根
-   `CONTEXT.md` 只保留稳定的全项目领域术语。在新 Spec 模式中，先确定回答已接受 RQ
-   所需的完整、相互独立的主要判断集合，再起草任一成员。将真正未解决的 RQ 级问题交回
-   `$calc-rq`；其被接受解决后，从权威 RQ 恢复完整集合设计。访谈依赖不可用时，暂停并报告。
-4. 用 [Spec 模板](references/spec-template.md)起草 Spec 集合，每个成员使用一次，且在发布前
-   对所有成员保持完整 Spec 草案为内部内容。每个独立主要判断对应一个 Spec，一个判断只在
-   一个 Spec 内。包含回答该判断所需的任务、依赖、条件、验收准则和停止规则。`SPEC-NNN`
-   仅在解析出的 RQ 内分配，`TASK-NNN` 仅在该 Spec 内，`RUN-NNN` 仅在其任务内。依赖只命名
-   同一 Spec 的任务且构成无环图。条件只使用已记录的上游结果。将验收表述为任务 Purpose
-   已得到回答所需的最低充分证据。把 execution-owned 选择留给 `$calc-execute`：环境和
-   可执行文件路径、启动与并行机制、日志和重启控制，以及具有确定性 backend、software-profile
-   或上游证据默认值且不改变科学含义的辅助参数。明确 Spec 值具有约束力。将稳定项目能力或
-   配置缺口交回 `$calc-setup`。
-5. 替换时，读取当前 Spec、每个已记录任务和 Run、引用的物理 Run 目录及当前调度器状态。
-   已结束 Spec 不可变。可能被失效或造成不一致的活跃执行阻止替换。提案保留所有物理 Run
-   目录，只覆盖当前 Spec 设计；不创建过时设计历史或修订计数器。
-6. 对每个拟议成员只展示目标路径、设计摘要和精确 `RQ.md` 索引变更。新 Spec 模式中，
-   将所有成员及精确汇总索引变更合并为一份完整集合提案。替换模式还应确认保留物理 Run
-   目录。对展示的提案取得一次明确批准；批准不要求展示任一成员的完整 Markdown。沉默、
-   历史偏好和一般性委托均不满足批准门槛。目标、科学设计、索引条目或所述替换效果的任意
-   变化都会使批准失效。
-7. 写入前立即重新读取 `RQ.md`、每个目标 Spec 以及用于替换的全部权威资料。预检整个已批准
-   集合：要求 RQ 所有权匹配、新 Spec 目标未使用或字节完全相同、设计完整、ID 与链接唯一，
-   并在适用时可安全替换。发生任一冲突即在写入前停止，而非修复另一所有者的权威资料。否则
-   写入每个已批准 Spec 和精确汇总 RQ 索引变更，再重新读取所有成员及 `RQ.md` 予以确认。
-   中断写入通过重读整个批准集合调和；发布相同成员和链接是幂等的，任何差异都需要新提案和批准。
-8. 报告每个已发布成员或被替换的 Spec。仅在新完整 Spec 集合的每个成员及其汇总 RQ 索引变更
-   都确认后，若仍有执行意图则直接进入 `$calc-execute`；绝不可只在集合前缀后交接。安全替换的
-   活跃 Spec 可照常继续。携带已解析身份、路径、已批准内容和剩余意图。交接不增加提交或其他
-   外部操作授权；`$calc-execute` 应用自身门槛。
+ 等待用户答复后继续，沉默或预选值不视为回答。
+ 选择协作模式后立即进入 `$dev-engineering:grill-with-docs` 流程，讨论仍需人工判断的问题，包括
+ 研究目标、Task、依赖、完成条件及需要的停止规则；
+ 自动设计只在现有证据仍无法决定的关键科学缺口上调用它。
+ 已由 RQ 或可靠证据确定的事项不重复访谈；研究条件与取舍由 `$domain-research` 指导。
+ 项目共用概念交 `$dev-engineering:domain-modeling`。
+
+3. **起草可执行 Spec。** 由 `$domain-research` 根据当前问题分析机制、关键比较和计算取舍，
+ 用 [Spec 模板](references/spec-template.md)组织一个连贯的研究目标及关联的探索或判断，
+ 声明 Task、无环依赖、执行条件和完成要求；研究判断落实到 Spec，按模板记录字段及参数归属。
+ Spec、Task、Run 各自在父对象内编号，依赖限于同一 Spec，条件依据已记录的上游结果。
+ 本次设计的假设与框架写入 `## 上下文`。普通数值参数留给 `$calc-execute` 依据用途与适用证据
+ 选择并记录；影响研究判断的选择和必要比较约束由设计确定，Spec 显式值具有约束力。
+ 探索任务可以用于取得尚缺的科学证据，说明要获得的观察、诊断或比较及其对后续选择的作用。
+ 是否需要定量阈值或停止规则由研究目的决定；发布前任务应已能执行并判断完成。
+ 草稿完成后按 `$domain-research` 检查完整 Spec，清理冗余表达并核对原意，再展示批准或自动发布。
+ 修订后重复此检查；本技能负责将研究建议落实为一致的任务、依赖、条件和验收记录。
+4. **取得发布批准。** 协作模式展示目标路径、研究目标、Task 与依赖、验收、适用的停止规则和
+ 准确的 RQ 索引变更；替换还须展示旧 Run、current 选择和活动作业的影响及处置。
+ 用户明确批准后才可处置作业或写入设计；方案变化（包括预检发现的变更）须重新展示并获批。
+ 自动模式无需此批准，仍须遵守用户约束和已有执行授权。
+5. **预检并写入。** 重读 RQ、目标 Spec、索引及替换证据，核对归属、ID/路径唯一、
+ 设计完整、目标无其他所有者占用和替换安全；冲突无法安全调和时停止。
+ 仍有写入者时由 `$calc-execute` 核实，协作模式按已批准方案、自动模式按已有执行授权
+ 取消或等待，直至无写入风险。新建写入完整 Spec 和准确的 RQ Spec 索引；替换更新同一 Spec
+ 及必要状态，保留物理 Run。重读核实写入结果；对象新增、状态或其他索引字段变化后，
+ 立即按项目 `AGENTS.md`、[字段契约](../../resources/progress-tracker.md)和
+ [维护契约](../../resources/progress-tracker-maintenance.md)更新所属 RQ 的 `tracker.json` 并核对一致性。
+ 同内容重试保持幂等，差异按当前权威资料重评，不依赖旧会话提案或批准缓存。
+6. **汇报与推进。** 报告 Spec、研究目标与取舍依据。仅设计或发布的委托到此结束；
+ 已委托推进 RQ 计算时，直接进入 `$calc-execute`。每份 Spec 完成后，只有已接受 RQ
+ 和结果支持下一研究目标时才继续设计。达到 RQ 成功判据、无依据支持下一目标、
+ 关键科学缺口未解决或触及用户边界时停止；新 RQ 的发现与创建另行讨论。
 
 ## 权威边界
 
-此 skill 拥有每份 Spec 中当前主要判断、科学承诺、任务 DAG、任务声明、条件、验收规则和
-停止规则。`$calc-execute` 拥有 Spec 省略的 execution-owned 选择，并在 Run 输入和证据中
-记录其实现值；它不能覆盖明确的 Spec 值。每份 Spec 是其任务与 Run 记录的唯一权威。此 skill
-不实体化这些声明、不更改物理 Run 数据、不持久化完整集合状态或另一并行工作流记录，也不正式更新
-RQ 结论。
+`$domain-research` 指导研究逻辑与计算取舍；此 skill 负责 Spec 的组织与发布，
+将科学承诺、任务 DAG、条件和完成要求记录为可执行设计。
+`$calc-execute` 拥有 execution-owned 选择、物理 Run 和执行事实。每份 Spec 是其
+Task 与 Run 记录的唯一权威；本 skill 不改变 RQ 的问题、边界、成功判据或已接受决策。
+旧 Spec 保留原样，继续按其显式科学承诺和验收执行。旧记录中的 `Evidence level`
+仅作为历史字段，不用于为新设计推导额外检查；用户明确的具体要求继续有效。

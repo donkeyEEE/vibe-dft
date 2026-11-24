@@ -1,11 +1,13 @@
-# VASP execution common
+# VASP 通用执行要求
 
-Use only after the Spec fixes the calculation type, structure and species order, `ENCUT`, k mesh, `ISPIN`/`MAGMOM`, smearing, and any SOC or DFT+U commitments. A template supplies no physical default for these commitments; a missing or conflicting one returns to `$calc-to-spec`. When the Spec does not bind `LORBIT`, `LWAVE`, or `LCHARG`, derive only the values required by its named products and declared downstream handoffs, and record them in the Run inputs.
 
-Render `assets/templates/vasp/cluster-env.sh.template`, the selected VASP PBS template, and the common `assets/templates/common/run.sh.template` into the selected Run's `inputs/`. Recheck profile paths before review. Prepare `POTCAR` beside the approved `POSCAR` in a private temporary directory with a deterministic configured or project-approved mechanism that preserves the approved species order and records enough evidence to reproduce it. VASPKIT task 103 is the built-in mechanism, not a universal scientific requirement; task 102 generates KPOINTS only when the Spec requests generated KPOINTS. Copy the result with `copy_immutable TEMP/POTCAR "$INPUTS_DIR/POTCAR" || return 1`. Every preparation command propagates failure.
+将 `.research/knowledge/vasp-cluster-env.sh.template`、所选 VASP PBS 模板和通用 `.research/knowledge/common-run.sh.template` 渲染到所选 Run 的 `inputs/`。提交前重新检查配置文件路径。在私有临时目录中准备 `POTCAR`，使用已配置或项目批准且可确定复现的方法，保持其元素顺序与已批准的 `POSCAR` 一致，并记录足够的复现证据。VASPKIT task 103 是内置方法，不是通用科学要求；只有 Spec 要求生成 KPOINTS 时，task 102 才生成 KPOINTS。通过 `copy_immutable TEMP/POTCAR "$INPUTS_DIR/POTCAR" || return 1` 复制结果。每条准备命令都必须传递失败状态。
 
-Require nonempty `INCAR`, `POSCAR`, `KPOINTS`, `POTCAR`, `cluster-env.sh`, `run.pbs`, and the stage-specific handoffs. Check POSCAR/POTCAR order and species-indexed INCAR arrays. When an upstream VASP input must be preserved, stage `scripts/vasp/compare_incar_parameters.sh` and run it with only the Spec-declared exception keys. Any mismatch stops before review.
+`INCAR`、`POSCAR`、`KPOINTS`、`POTCAR`、`cluster-env.sh`、`run.pbs` 和各阶段交接文件都必须非空。检查 POSCAR/POTCAR 的元素顺序，以及按元素索引的 INCAR 数组。必须保留上游 VASP 输入时，暂存 `scripts/vasp/compare_incar_parameters.sh`，并且只将 Spec 声明的例外键传给它。任何不匹配都会在提交前阻止流程。
 
-When magnetic meaning depends on atom identity or ordering, establish an unambiguous mapping between the prepared index-order `MAGMOM` assignment and the Spec-approved site or layer moments. Use any reproducible evidence form suited to the structure; a per-atom table is optional. Repair rendering defects automatically, but stop when the intended physical order is not determined. A small total moment or successful downstream Run is not evidence of the intended order.
 
-PBS receives the exact Run directory as `PBS_O_WORKDIR`, reads only its immutable `inputs/`, copies named approved bytes into its private `outputs/`, and records backend command output under `logs/`. It refuses any prior output rather than deleting products or guessing another Run.
+PBS 将准确的 Run 目录作为 `PBS_O_WORKDIR`，仅读取不可变的 `inputs/`，把具名且已批准的文件复制到私有 `outputs/`，并将 backend 命令输出记入 `logs/`。若已有任何输出就拒绝运行，不删除产物，也不猜测其他 Run。
+
+科学参数作用和按原子身份建立 MAGMOM 映射的方法，先读取项目 `.research/knowledge/vasp-preparation.md` 及其来源。
+仅由执行负责且不改变科学含义的参数可按 Task 用途确定；涉及科学承诺时交 `$calc-to-spec`。
+若预期的物理顺序尚未确定，自动修复渲染缺陷后仍须停止，不能以渲染修复代替科学判断。
