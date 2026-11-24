@@ -125,7 +125,7 @@ def test_empty_compute_project_gets_structure_and_git_without_research_objects(l
     assert result['ok']
     for name in ['AGENTS.md', 'CONTEXT.md', 'ARCHITECTURE.md', '.gitignore', '.research/README.md']:
         assert (root / name).is_file()
-    for name in ['RQS', 'ISSUES', 'notes', 'outputs']:
+    for name in ['RQS', 'ISSUES', 'notes', 'outputs', 'knowledge-evaluations']:
         assert (root / '.research' / name).is_dir()
         assert not list((root / '.research' / name).iterdir())
     assert (root / '原始数据').is_dir()
@@ -134,6 +134,7 @@ def test_empty_compute_project_gets_structure_and_git_without_research_objects(l
     assert 'RQ location: .research/RQS/<rq-id>-<slug>/' in architecture
     assert 'Data root: 原始数据/' in architecture
     assert '## Progress Record Contract' in architecture
+    assert '`.research/knowledge-evaluations/`' in architecture
     assert 'schema_version: 1' in architecture
     assert '立即同步受影响 RQ' in architecture
     assert 'ARCHITECTURE.md#progress-record-contract' in (root / 'AGENTS.md').read_text()

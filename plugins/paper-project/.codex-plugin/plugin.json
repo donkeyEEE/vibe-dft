@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Paper Project",
     "shortDescription": "Research-paper workflows for reading, writing, and figures.",
-    "longDescription": "Paper Project provides research-paper and dissertation planning, evidence-aware writing, citation validation, scientific figure creation, Zotero reading of all literature attachments, user-authorized library management, and separate project note-generation workflows, and presentations. It also provides moderated, Nuwa-derived persona roundtables for comparing reasoning frameworks.",
+    "longDescription": "Paper Project provides research-paper and dissertation planning, evidence-aware writing, citation validation, scientific figure creation, Zotero reading of all literature attachments, user-authorized library management, and presentations. It also provides moderated, Nuwa-derived persona roundtables for comparing reasoning frameworks.",
     "developerName": "Local developer",
     "category": "Productivity",
     "capabilities": [

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>项目知识 A/B 收录评测流程</title>
+  <style>
+    :root {
+      --bg:#f5f6f3; --paper:#fff; --ink:#19302f; --muted:#5d7270; --line:#d7e1db;
+      --a:#356e9b; --a-bg:#edf5fb; --b:#26765e; --b-bg:#edf8f2; --c:#95622f; --c-bg:#fff5e8;
+      --red:#a14848; --red-bg:#fcf0ef; --shadow:0 12px 32px rgba(18,45,38,.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+    main{max-width:1160px;margin:auto;padding:42px 24px 68px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(32px,4vw,48px);line-height:1.15;letter-spacing:-.035em;margin:10px 0 12px}
+    h2{font-size:21px;line-height:1.3;margin-bottom:10px}
+    h3{font-size:16px;margin-bottom:5px}
+    p{margin-bottom:0}
+    a{color:inherit;text-underline-offset:3px}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--b)}
+    .lede{font-size:17px;color:var(--muted);max-width:760px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .meta span{font-size:12px;font-weight:750;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 11px}
+    .meta .rule{background:var(--b-bg);border-color:#b8d9c8;color:var(--b)}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:42px 0 15px}
+    .section-head small{font-size:12px;color:var(--muted)}
+    .pipeline{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:0;align-items:stretch}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+    .card p{color:var(--muted);font-size:14px}
+    .stepno{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--ink);color:#fff;border-radius:9px;font-size:12px;font-weight:800;margin-bottom:12px}
+    .arrow{display:grid;place-items:center;color:#8ca49a;font-size:26px;font-weight:300}
+    .mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+    .mini span{font-size:11px;border-radius:6px;padding:4px 7px;background:#f0f4f1;color:#45635d;font-weight:650}
+    .top-card{min-height:184px}
+    .top-card strong{color:var(--ink)}
+    .small-callout{margin-top:12px;padding:8px 10px;border-radius:8px;background:#f1f5f1;color:#425d54;font-size:12px}
+    .split-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:30px 0 12px}
+    .split-header h2{margin:0}
+    .split-header span{font-size:12px;color:var(--muted)}
+    .shared{border:1px dashed #aac3b5;border-radius:12px;background:#eff6f0;padding:11px 15px;font-size:12px;color:#355c4d;font-weight:650;text-align:center}
+    .lanes{display:grid;grid-template-columns:1fr 34px 1fr;gap:0;margin-top:12px}
+    .lane{border:1px solid;border-radius:17px;padding:20px;min-height:205px}
+    .lane.a{background:var(--a-bg);border-color:#b6d1e5}
+    .lane.b{background:var(--b-bg);border-color:#b8ddc9}
+    .lane h3{font-size:19px;margin-bottom:8px}
+    .lane.a h3{color:var(--a)}.lane.b h3{color:var(--b)}
+    .lane p{font-size:14px;color:#48615f}
+    .lane .label{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:8px}
+    .lane.a .label{color:var(--a)}.lane.b .label{color:var(--b)}
+    .lane code{display:block;margin-top:14px;border-radius:8px;padding:9px 10px;background:rgba(255,255,255,.7);font-size:12px;color:#334a47;white-space:normal}
+    .vs{display:grid;place-items:center;font-weight:800;color:#6d8581;font-size:12px}
+    .join{display:grid;justify-items:center;margin:9px 0;color:#86a79a}
+    .join .stem{height:22px;border-left:2px solid #a4c4b4}.join .down{line-height:1;font-size:23px}
+    .judge{display:grid;grid-template-columns:70px minmax(0,1fr) 215px;gap:17px;align-items:center;background:var(--c-bg);border-color:#eacfae}
+    .judge .avatar{height:62px;width:62px;display:grid;place-items:center;border-radius:17px;background:#d9a45e;color:#fff;font-size:27px;font-weight:800}
+    .judge h2{margin:0 0 6px;color:#704b20}
+    .judge p{font-size:14px;color:#765d3c}
+    .judge aside{border-left:1px solid #e5c99f;padding-left:16px;font-size:12px;color:#725737}
+    .judge aside b{display:block;font-size:13px;margin-bottom:5px}
+    .review-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:12px;color:var(--muted)}
+    .note b{color:var(--ink);display:block;margin-bottom:3px}
+    .decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .choice-grid{grid-template-columns:repeat(2,1fr)}
+    .outcome{border:1px solid;border-radius:15px;padding:18px;min-height:165px}
+    .outcome b{font-size:15px;display:block;margin-bottom:9px}
+    .outcome p{font-size:13px;line-height:1.6}
+    .outcome.admit{background:var(--b-bg);border-color:#b8ddc9;color:#245e49}
+    .outcome.defer{background:var(--c-bg);border-color:#eacfae;color:#76552d}
+    .outcome.revise{background:var(--red-bg);border-color:#efc6c2;color:#8e4242}
+    .commit{display:grid;grid-template-columns:1fr 32px 1fr;gap:0;align-items:stretch;margin-top:14px}
+    .commit .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+    .commit b{display:block;font-size:13px;margin-bottom:3px}
+    .commit span{font-size:12px;color:var(--muted)}
+    .commit code{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:#345b4c}
+    .legend{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:12px}
+    .legend p{max-width:720px}
+    .legend a{white-space:nowrap}
+    @media(max-width:840px){.pipeline{grid-template-columns:1fr}.pipeline>.arrow{height:32px;transform:rotate(90deg)}.top-card{min-height:0}.judge{grid-template-columns:54px 1fr}.judge .avatar{width:50px;height:50px}.judge aside{grid-column:1/-1;border-left:0;border-top:1px solid #e5c99f;padding:10px 0 0}.decision-grid{grid-template-columns:1fr}.outcome{min-height:0}.legend{display:block}.legend a{display:inline-block;margin-top:10px}}
+    @media(max-width:620px){main{padding:24px 14px 45px}.section-head{display:block;margin-top:35px}.section-head small{display:block;margin-top:3px}.split-header{display:block}.split-header span{display:block;margin-top:4px}.lanes{grid-template-columns:1fr}.vs{height:31px}.review-notes{grid-template-columns:1fr}.commit{grid-template-columns:1fr}.commit .arrow{height:28px;transform:rotate(90deg)}.lane{min-height:0}}
+    @media print{body{background:#fff}main{max-width:none;padding:10mm}.card{box-shadow:none}.pipeline,.lanes,.decision-grid,.commit{break-inside:avoid}.section-head{margin-top:22px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">CALC-RSI · KNOWLEDGE EVALUATION</div>
+    <h1>项目知识 A/B 收录评测</h1>
+    <p class="lede">候选知识核验来源后，先询问用户是否需要 A/B 测试。选择测试时，同一批案例交给隔离的 A、B，再由独立评审 C 匿名评分。</p>
+    <div class="meta"><span>一包修改，一次比较</span><span>完整项目知识快照</span><span>评测记录可追溯</span><span class="rule">不运行或提交新材料计算</span></div>
+  </header>
+
+  <section aria-labelledby="choice-title">
+    <div class="section-head"><h2 id="choice-title">先由用户选择</h2><small>形成候选包并核验来源后</small></div>
+    <div class="decision-grid choice-grid">
+      <article class="outcome admit"><b>进行 A/B 测试</b><p>执行下方的隔离比较与匿名评审；通过后收录知识，评测记录和知识分别提交。</p></article>
+      <article class="outcome defer"><b>不进行 A/B 测试</b><p>核对来源、内容、引用及必要的行为检查，更新索引后直接提交知识，并在报告中说明未测试。</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="prepare-title">
+    <div class="section-head"><h2 id="prepare-title">选择 A/B 后：固定问题、证据和评分</h2><small>运行前完成，A/B 使用同一题面</small></div>
+    <div class="pipeline">
+      <article class="card top-card"><span class="stepno">01</span><h3>确认候选包</h3><p>记录已核验的来源、拟共同收录的修改和预期行为变化；可独立收录的修改分别成包。</p><div class="small-callout">新建、纠错、合并、删除及维护方法修改都适用。</div></article>
+      <div class="arrow" aria-hidden="true">→</div>
+      <article class="card top-card"><span class="stepno">02</span><h3>设计 AB测试案例</h3><p>至少一例直接检验预期变化；按适用性加入迁移或反例。每例先写交付物、检查点和关键错误。</p><div class="mini"><span>直接检验</span><span>迁移情境</span><span>适用边界</span></div></article>
+      <div class="arrow" aria-hidden="true">→</div>
+      <article class="card top-card"><span class="stepno">03</span><h3>冻结两份快照</h3><p>A 使用候选包应用前的知识；B 使用应用后的知识。索引分别重建，两侧只因候选包及派生产物不同。</p><div class="mini"><span>题面相同</span><span>模型相同</span><span>工具与预算相同</span></div></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <div class="split-header"><h2 id="run-title">隔离执行同一任务</h2><span>首次自主检索结果是主比较</span></div>
+    <div class="shared">同一项目入口 · 同一案例 · 固定附件 · 全新会话 · 两边互不可读</div>
+    <div class="lanes">
+      <article class="lane a"><span class="label">A · BASELINE</span><h3>旧版知识</h3><p>从 A 快照自然检索、读取正文，生成文件或科学判断。</p><code>保留：检索与工具轨迹、交付物、耗时和用量</code></article>
+      <div class="vs">VS</div>
+      <article class="lane b"><span class="label">B · CANDIDATE</span><h3>候选知识</h3><p>从 B 快照以相同条件完成同一题；不得读取 A 或评测记录。</p><code>唯一改动：候选包及其派生索引</code></article>
+    </div>
+    <div class="join" aria-hidden="true"><div class="stem"></div><div class="down">↓</div></div>
+    <article class="card judge"><div class="avatar" aria-hidden="true">C</div><div><h2>独立匿名评审</h2><p>只接收两份去身份交付物、预设检查点及评分证据；逐例给出 0–100 分、依据和置信度。可依据既有结果、参考值或可追溯的科学推理。</p></div><aside><b>身份映射由主代理保管</b>总平均分和成本单列；C 的评分不由主代理改写。</aside></article>
+    <div class="review-notes"><div class="note"><b>结果接近或方向矛盾</b>逐例分差 ≤ 10 分或轮次方向冲突时，最多额外成对复跑一次，保留全部有效轮次。</div><div class="note"><b>候选知识未命中</b>首次结果照常保留；同提示的成对检索诊断单独报告，不替代主比较。</div></div>
+  </section>
+
+  <section aria-labelledby="decision-title">
+    <div class="section-head"><h2 id="decision-title">依据评审作收录决定</h2><small>仅适用于用户选择的 A/B 测试</small></div>
+    <div class="decision-grid">
+      <article class="outcome admit"><b>✓ 收录</b><p>B 在直接案例的重要检查点有至少中等置信度的实质改善，且没有关键科学错误或明显退化。</p></article>
+      <article class="outcome defer"><b>◷ 暂缓</b><p>分数或轮次不稳定、低置信度、核心检查点无法评分，或没有可观察改善。补证据或改案例后重测。</p></article>
+      <article class="outcome revise"><b>↺ 修订</b><p>来源不足、关键错误或其他案例明显退化。修订整个候选包，再用新快照和新案例评测。</p></article>
+    </div>
+    <div class="commit"><div class="box"><b>先提交评测记录</b><span><code>.research/knowledge-evaluations/&lt;候选包标识&gt;/</code><br>通过、暂缓和失败都保留。</span></div><div class="arrow" aria-hidden="true">→</div><div class="box"><b>通过后才提交正式知识</b><span>重新取本地修订基线，核对项目文件未漂移，再应用候选包和索引；暂缓或失败不产生知识提交。</span></div></div>
+  </section>
+
+  <footer class="legend"><p>这是可选 A/B 评测流程示意，不包含真实候选包分数。评测记录不进入知识索引、受测快照或插件初始资料包。</p><a href="specs/knowledge-ab-evaluation.md">查看评测 Spec ↗</a></footer>
+</main>
+</body>
+</html>

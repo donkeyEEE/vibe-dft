@@ -11,12 +11,12 @@
 
 上游来源和常用 skill 功能见 [README.md](README.md)。插件的 `skills/*/SKILL.md` 目录集合是 Skill roster；选择具体 skill 时读取其 `SKILL.md`。调用策略以该 skill 的 `agents/openai.yaml` 为准。
 
-## 版本安装边界
+## 源码、定版与安装
 
-原版与汉化版是互斥的整套发行版本；任一 Codex 环境同一时刻只能安装其中一版。
-`calc-project`、`paper-project`、`osm-project` 和 `skill-incubator` 必须全部来自同一版本，
-不得混用原版与汉化版插件。切换版本时，切换整套 marketplace 来源并重新安装所需插件，
-然后新建对话。
+- 日常维护直接修改 `plugins/<plugin-name>/` 下的技能源码及配套资源。用户要求定版时，运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的四个插件保存为 `releases/vibe-dft-<版本号>.tar.gz`。每个整套版本号对应一份固定安装包，后续定版使用新版本号。
+- 按项目安装时，直接从发行包安装用户级 `calc-setup`。完整项目初始化一次确认项目文件、知识库及技能，用户级 setup 切换到项目所选版本。其余技能与配套资源从同一发行包直接复制到项目根目录下的 `.agents/skills/vibe-dft/`。项目持有独立文件副本，无需 Git 或符号链接。`versions.json` 记录整套发行号和各插件版本。
+- 重复初始化沿用已有项目副本。用户要求升级或回退时，按指定发行版处理该项目。当前发行包、安装命令和迁移步骤见 [README 安装说明](README.md#按项目固定技能版本)。
+- 原版与汉化版在同一 Codex 环境中互斥。沿用用户级 marketplace 安装方式时，从同一来源安装所需插件；切换原版或汉化版时，切换整套来源、重新安装并新建对话。
 
 ## 工作入口
 

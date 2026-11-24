@@ -5,7 +5,7 @@ description: Use when reading Zotero literature and all its attachments, or maki
 
 # Zotero 文献读取与管理
 
-从 Zotero Desktop 获取文献及全部直接附件，或执行用户授权的文献库修改。读取仍提供只读 artifact；研究笔记生成由 get-notes 负责，用户明确要求写入 Zotero 笔记时使用本 skill。
+从 Zotero Desktop 获取文献及全部直接附件，或执行用户授权的文献库修改。读取仍提供只读 artifact；用户明确要求写入 Zotero 笔记时使用本 skill。
 
 ## 调用边界
 

@@ -31,13 +31,6 @@ def test_citation_validator_validates_content_artifact_contract() -> None:
         assert kind in text
 
 
-def test_get_notes_routes_acquisition_to_get_zotero() -> None:
-    relative = "plugins/paper-project/skills/get-notes/SKILL.md"
-    text = read(relative)
-    assert "get-zotero" in text
-    assert "zo2notes" not in text.lower()
-
-
 def test_public_navigation_has_no_retired_zo2notes_entrypoint() -> None:
     for relative in (
         "plugins/paper-project/README.md",

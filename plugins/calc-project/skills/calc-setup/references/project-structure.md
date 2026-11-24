@@ -13,6 +13,7 @@
 │   ├── RQS/
 │   ├── ISSUES/
 │   ├── knowledge/README.md
+│   ├── knowledge-evaluations/       # calc-rsi 可选的候选包 A/B 记录
 │   ├── writing-materials/README.md
 │   ├── notes/
 │   ├── outputs/
@@ -22,7 +23,7 @@
 
 ARCHITECTURE.md 定义目录职责、RQ 位置、数据边界及软件配置入口。.research/README.md 只提供导航与使用协议并引用职责，不维护第二份完整定义。AGENTS.md 保留短指针。CONTEXT.md 保存项目共用概念；RQ-CONTEXT.md 按需在对应 RQ 目录建立。初始空项目不创建 RQ、Issue、Spec、Task、Run、tracker 或实际成果。
 
-RQ 在项目内统一编号，存放 `.research/RQS/RQ-NNN-<slug>/`。Issue 在 `.research/ISSUES/` 内统一编号。临时笔记进入 notes，实际研究笔记、分析、图表、报告和稿件进入 outputs。知识/工具经验/项目计算资产和写作方法分别放 knowledge 与 writing-materials，目录平铺、正文自由；科研图稿的多文件示例保留原生资料包。PPT 专用素材由原 skill 保存。
+RQ 在项目内统一编号，存放 `.research/RQS/RQ-NNN-<slug>/`。Issue 在 `.research/ISSUES/` 内统一编号。临时笔记进入 notes，实际研究笔记、分析、图表、报告和稿件进入 outputs。知识/工具经验/项目计算资产和写作方法分别放 knowledge 与 writing-materials，目录平铺、正文自由；科研图稿的多文件示例保留原生资料包。PPT 专用素材由原 skill 保存。`knowledge-evaluations/` 只保存 calc-rsi 的候选包评测记录，不进入知识索引、初始资料库或受测代理快照。
 
 ## 配置字段
 

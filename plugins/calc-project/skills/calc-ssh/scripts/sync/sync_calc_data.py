@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import fnmatch
+import fcntl
 import hashlib
 import json
 import os
@@ -25,6 +27,7 @@ CONFIG_FILENAME = "calc-sync.yaml"
 CONFIG_KEYS = {"local", "server", "exclude"}
 YAML_REQUIRED_ERROR = "PyYAML is required to read calc-sync.yaml"
 CALL_TIMEOUT = 40
+DEFAULT_JOBS = 4
 MANIFEST_VERSION = 1
 BUILTIN_EXCLUDES = (
     CONFIG_FILENAME, ".calc-sync/", "__pycache__/", ".pytest_cache/", "*.pyc", "*.pyo", ".DS_Store",
@@ -242,7 +245,10 @@ def _ssh(config: dict[str, Any], remote_command: str, deadline: float | None = N
 
 def _remote_sha256(config: dict[str, Any], path: str, deadline: float | None = None) -> str | None:
     try:
-        output = _ssh(config, "sha256sum -- " + shlex.quote(path), deadline).stdout.strip()
+        output = subprocess.run(
+            ["ssh", "-T", "-o", "ConnectTimeout=40", "-o", "ServerAliveInterval=0", "--", remote_identity(config), "sha256sum -- " + shlex.quote(path)],
+            check=True, text=True, capture_output=True,
+        ).stdout.strip()
     except subprocess.CalledProcessError as exc:
         if exc.returncode == 1:
             return None
@@ -251,6 +257,26 @@ def _remote_sha256(config: dict[str, Any], path: str, deadline: float | None = N
     if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
         raise ValueError(f"remote SHA-256 response is malformed for {path}")
     return digest.lower()
+
+
+def _remote_metadata(config: dict[str, Any], path: str, deadline: float) -> tuple[int, int] | None:
+    try:
+        output = _ssh(config, "stat -c '%s %Y' -- " + shlex.quote(path), deadline).stdout.strip()
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode == 1:
+            return None
+        raise
+    fields = output.split()
+    if len(fields) != 2 or any(not field.lstrip("-").isdigit() for field in fields):
+        raise ValueError(f"remote file metadata is malformed for {path}")
+    return int(fields[0]), int(fields[1])
+
+
+def _local_metadata(path: Path) -> tuple[int, int] | None:
+    if not path.is_file():
+        return None
+    stat = path.stat()
+    return stat.st_size, int(stat.st_mtime)
 
 
 def _local_sha256(path: Path) -> str:
@@ -317,8 +343,26 @@ def _retry_paths(path: Path, config: dict[str, Any], direction: str) -> list[str
     return sorted(set(paths))
 
 
+def _run_transfer(command: list[str], relative: str) -> None:
+    """Forward rsync's carriage-return progress as labelled, flushed lines."""
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    assert process.stdout is not None
+    try:
+        for line in process.stdout:
+            line = line.strip()
+            if line:
+                print(f"progress\t{relative}\t{line}", flush=True)
+        status = process.wait()
+    except BaseException:
+        process.terminate()
+        process.wait()
+        raise
+    if status:
+        raise subprocess.CalledProcessError(status, command)
+
+
 def _transfer_one(config: dict[str, Any], direction: str, relative: str, dry_run: bool = False) -> str:
-    deadline = time.monotonic() + CALL_TIMEOUT
+    deadline = time.monotonic() + CALL_TIMEOUT if dry_run else None
     task_root = Path.cwd() / config["local"]
     remote_file = _remote_path(config, relative)
     host = remote_identity(config)
@@ -326,16 +370,25 @@ def _transfer_one(config: dict[str, Any], direction: str, relative: str, dry_run
     options = ["rsync", "-a", "--no-links", "--protect-args", "--itemize-changes"]
     if dry_run:
         options.append("--dry-run")
+    else:
+        options.extend(["--append-verify", "--progress", "--outbuf=L", "--timeout=120"])
+        print(f"starting\t{direction}\t{relative}", flush=True)
     if direction == "push":
-        local_digest = _local_sha256(local_file)
-        if not dry_run and _remote_sha256(config, remote_file, deadline) == local_digest:
-            return "unchanged"
         if not dry_run:
+            local_metadata = _local_metadata(local_file)
+            if local_metadata is None:
+                raise FileNotFoundError(f"local file disappeared: {relative}")
+            if _remote_metadata(config, remote_file, deadline) == local_metadata:
+                return "unchanged"
+            print(f"hashing source\t{relative}", flush=True)
+            local_digest = _local_sha256(local_file)
             parent = str(PurePosixPath(remote_file).parent)
             _ssh(config, "mkdir -p -- " + shlex.quote(parent), deadline)
-            remote_temp = remote_file + f".calc-sync-{uuid.uuid4().hex}.partial"
+            identity = hashlib.sha256(str(task_root).encode()).hexdigest()[:16]
+            remote_temp = remote_file + f".calc-sync-{identity}-{local_digest}.partial"
             command = options + ["--", str(local_file), f"{host}:{remote_temp}"]
-            _run_bounded(command, deadline)
+            _run_transfer(command, relative)
+            print(f"verifying\t{relative}", flush=True)
             if _remote_sha256(config, remote_temp, deadline) != local_digest:
                 _ssh(config, "rm -f -- " + shlex.quote(remote_temp), deadline)
                 raise ValueError(f"SHA-256 mismatch after upload: {relative}")
@@ -345,30 +398,35 @@ def _transfer_one(config: dict[str, Any], direction: str, relative: str, dry_run
     else:
         if _symlink_component(local_file, task_root):
             raise ValueError(f"local destination contains a symlink component: {relative}")
-        remote_digest = _remote_sha256(config, remote_file, deadline)
-        if remote_digest is None:
-            raise FileNotFoundError(f"remote file disappeared: {relative}")
-        if not dry_run and local_file.is_file() and _local_sha256(local_file) == remote_digest:
-            return "unchanged"
         if dry_run:
             command = options + ["--", f"{host}:{remote_file}", str(local_file)]
         else:
+            remote_metadata = _remote_metadata(config, remote_file, deadline)
+            if remote_metadata is None:
+                raise FileNotFoundError(f"remote file disappeared: {relative}")
+            if remote_metadata == _local_metadata(local_file):
+                return "unchanged"
+            print(f"hashing source\t{relative}", flush=True)
+            remote_digest = _remote_sha256(config, remote_file, deadline)
+            if remote_digest is None:
+                raise FileNotFoundError(f"remote file disappeared: {relative}")
             local_file.parent.mkdir(parents=True, exist_ok=True)
-            temporary = local_file.with_name(f".{local_file.name}.{uuid.uuid4().hex}.partial")
-            try:
-                command = options + ["--", f"{host}:{remote_file}", str(temporary)]
-                _run_bounded(command, deadline)
-                if _local_sha256(temporary) != remote_digest:
-                    raise ValueError(f"SHA-256 mismatch after download: {relative}")
-                os.replace(temporary, local_file)
-            finally:
+            temporary = local_file.with_name(f".{local_file.name}.{remote_digest}.partial")
+            if temporary.is_symlink():
+                raise ValueError(f"partial file is a symlink: {relative}")
+            command = options + ["--", f"{host}:{remote_file}", str(temporary)]
+            _run_transfer(command, relative)
+            print(f"verifying\t{relative}", flush=True)
+            if _local_sha256(temporary) != remote_digest:
                 temporary.unlink(missing_ok=True)
+                raise ValueError(f"SHA-256 mismatch after download: {relative}")
+            os.replace(temporary, local_file)
             return "downloaded"
     _run_bounded(command, deadline)
     return "planned"
 
 
-def sync_files(config: dict[str, Any], direction: str, dry_run: bool, retry_manifest: Path | None = None) -> int:
+def sync_files(config: dict[str, Any], direction: str, dry_run: bool, retry_manifest: Path | None = None, jobs: int = DEFAULT_JOBS) -> int:
     files = _retry_paths(retry_manifest, config, direction) if retry_manifest else (
         _local_files(config) if direction == "push" else _remote_files(config)
     )
@@ -377,19 +435,24 @@ def sync_files(config: dict[str, Any], direction: str, dry_run: bool, retry_mani
         if retry_manifest:
             _write_failure_manifest(retry_manifest, config, direction, [])
         return 0
-    failures: list[dict[str, Any]] = []
-    for relative in files:
+    def transfer(relative: str) -> tuple[str, str | None, dict[str, Any] | None, float]:
         started = time.monotonic()
         try:
             outcome = _transfer_one(config, direction, relative, dry_run=dry_run)
-            print(f"{outcome}\t{relative}")
+            return relative, outcome, None, time.monotonic() - started
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, ValueError) as exc:
             detail = f"{type(exc).__name__}: {exc}"
             code = exc.returncode if isinstance(exc, subprocess.CalledProcessError) else None
-            failures.append({"path": relative, "error": detail, "returncode": code})
-            print(f"failed\t{relative}\t{detail}", file=sys.stderr)
-        finally:
-            elapsed = time.monotonic() - started
+            return relative, None, {"path": relative, "error": detail, "returncode": code}, time.monotonic() - started
+
+    failures: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=jobs) as executor:
+        for relative, outcome, failure, elapsed in executor.map(transfer, files):
+            if failure:
+                failures.append(failure)
+                print(f"failed\t{relative}\t{failure['error']}", file=sys.stderr)
+            else:
+                print(f"{outcome}\t{relative}")
             print(f"elapsed\t{relative}\t{elapsed:.2f}s")
     if not dry_run:
         manifest = retry_manifest or _manifest_path(config, direction)
@@ -419,7 +482,7 @@ def cmd_inspect(args: argparse.Namespace) -> int:
 
 def cmd_plan(args: argparse.Namespace) -> int:
     try:
-        return sync_files(_validated_config(Path(args.config)), args.direction, dry_run=True)
+        return sync_files(_validated_config(Path(args.config)), args.direction, dry_run=True, jobs=getattr(args, "jobs", DEFAULT_JOBS))
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, ValueError) as exc:
         print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
@@ -432,7 +495,16 @@ def _cmd_transfer(args: argparse.Namespace, direction: str) -> int:
         return 2
     retry_manifest = Path(args.retry_failed) if args.retry_failed else None
     try:
-        return sync_files(config, direction, dry_run=False, retry_manifest=retry_manifest)
+        lock_dir = Path.cwd() / config["local"] / ".calc-sync"
+        if _symlink_component(lock_dir, Path.cwd() / config["local"]):
+            raise ValueError("sync state directory cannot contain a symlink")
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        with (lock_dir / "transfer.lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ValueError("another transfer is already running for this Task")
+            return sync_files(config, direction, dry_run=False, retry_manifest=retry_manifest, jobs=getattr(args, "jobs", DEFAULT_JOBS))
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, ValueError) as exc:
         print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
@@ -446,14 +518,24 @@ def cmd_pull(args: argparse.Namespace) -> int:
     return _cmd_transfer(args, "pull")
 
 
+def positive_jobs(value: str) -> int:
+    try:
+        jobs = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("jobs must be an integer from 1 to 16") from exc
+    if not 1 <= jobs <= 16:
+        raise argparse.ArgumentTypeError("jobs must be an integer from 1 to 16")
+    return jobs
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Preview or synchronize calculation files using calc-sync.yaml.")
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate"); validate.add_argument("config"); validate.set_defaults(func=cmd_validate)
     inspect = commands.add_parser("inspect"); inspect.add_argument("config"); inspect.set_defaults(func=cmd_inspect)
-    plan = commands.add_parser("plan"); plan.add_argument("config"); plan.add_argument("--direction", choices=("pull", "push"), default="pull"); plan.set_defaults(func=cmd_plan)
-    push = commands.add_parser("push"); push.add_argument("config"); push.add_argument("--yes", action="store_true"); push.add_argument("--retry-failed", metavar="MANIFEST"); push.set_defaults(func=cmd_push)
-    pull = commands.add_parser("pull"); pull.add_argument("config"); pull.add_argument("--yes", action="store_true"); pull.add_argument("--retry-failed", metavar="MANIFEST"); pull.set_defaults(func=cmd_pull)
+    plan = commands.add_parser("plan"); plan.add_argument("config"); plan.add_argument("--direction", choices=("pull", "push"), default="pull"); plan.add_argument("--jobs", type=positive_jobs, default=DEFAULT_JOBS); plan.set_defaults(func=cmd_plan)
+    push = commands.add_parser("push"); push.add_argument("config"); push.add_argument("--yes", action="store_true"); push.add_argument("--retry-failed", metavar="MANIFEST"); push.add_argument("--jobs", type=positive_jobs, default=DEFAULT_JOBS); push.set_defaults(func=cmd_push)
+    pull = commands.add_parser("pull"); pull.add_argument("config"); pull.add_argument("--yes", action="store_true"); pull.add_argument("--retry-failed", metavar="MANIFEST"); pull.add_argument("--jobs", type=positive_jobs, default=DEFAULT_JOBS); pull.set_defaults(func=cmd_pull)
     return parser
 
 

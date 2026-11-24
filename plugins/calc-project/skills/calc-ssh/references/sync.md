@@ -25,6 +25,10 @@ python <calc-ssh-skill-root>/scripts/sync/sync_calc_data.py pull <task-root>/cal
 python <calc-ssh-skill-root>/scripts/sync/sync_calc_data.py push <task-root>/calc-sync.yaml --yes --retry-failed <task-root>/.calc-sync/failed-push.json
 ```
 
-`inspect` 可选，用于远程列表诊断。`plan` 默认 pull，逐文件执行 `rsync --dry-run` 并打印报告，不保存同步状态。检查计划，确认路径及传输方向服务于选定 Run，再以 `--yes` 执行对应 `push` 或 `pull`。每个文件从发现、传输到哈希核验共享 40 秒总时限；失败项写入 `.calc-sync/failed-<direction>.json`，其他文件继续处理。通过 `--retry-failed <清单路径>` 恢复时只处理清单中的失败文件；成功后移除清单，仍有失败则更新清单。成功文件不会因恢复操作重新传输。
+`inspect` 可选，用于远程列表诊断。`plan` 默认 pull，逐文件执行 `rsync --dry-run` 并打印报告，不保存同步状态。检查计划，确认路径及传输方向服务于选定 Run，再以 `--yes` 执行对应 `push` 或 `pull`。预览与传输默认最多并行处理 4 个文件；可用 `--jobs N` 设置 1–16，集群连接限制较严或希望集中查看进度时使用 `--jobs 1`。
+
+传输输出带文件名的实时进度，并显示计算源文件摘要和校验阶段；摘要计算可能耗时。传输没有固定总时限，rsync 在 120 秒无 I/O 时退出。保持运行命令的会话，直到看到成功或失败报告；关闭会话可能中断传输。失败项写入 `.calc-sync/failed-<direction>.json`，其他文件继续处理。使用 `--retry-failed <清单路径>` 只重试清单中的文件；若进程被关闭而未写出清单，重新执行相同方向的同步。相同源文件的部分数据可用于续传；源内容变化会使用新的部分文件。传输完成后核验 SHA-256，再替换目标。中断或源文件变化可能留下部分文件；它们不会进入同步范围。一次只允许一个同步进程操作同一 Task。
+
+同步以文件大小和修改时间（秒）判断是否跳过已有文件；实际传输的文件仍在替换目标前核对 SHA-256。大小和修改时间相同不能证明内容一致；需要确认已有文件内容时另行比较摘要。预览使用 rsync 的大小和时间判断，不计算摘要。
 
 所有扩展名大小写的 HDF5 文件、`CHGCAR` 和 `WAVECAR` 均留在服务端。两个方向均排除 `calc-sync.yaml`、`.calc-sync/`、本地缓存、配置模式、残留传输临时文件和符号链接；传输不使用删除模式。工具每次按当前配置和文件系统发现文件，不绑定先前预览，也不检查评审以来的变化；动作前须核实当前情况。

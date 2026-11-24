@@ -218,9 +218,9 @@
       "source_sha256": "f33c645ce7a60d633134caa61ccdb77aed4dda0409f67a7f6ed7a72d832fecce"
     },
     "knowledge/common-run.sh.template": {
-      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; execution logic preserved",
+      "changes": "flat distribution name; native metadata/source comments; obsolete machine-specific interpreter comment normalized to env; submit digest wording updated for optional review; execution logic preserved",
       "dependencies": [],
-      "normalized_source_sha256": "c3230a2893d9bd08e9686ab6fa355501e90e4a3b6ef511dfffebe3fde4b84803",
+      "normalized_source_sha256": "dc4d2c15c52bd5e5b2873f4c862917fc34bcd639b88c1d8638b85878953dac73",
       "runtime_dependencies": [
         "shell",
         "PBS",
@@ -301,7 +301,7 @@
       "source_sha256": "c277111ae5ec6d99feb1b9e8afedbd48bccb72faf8ebf9841fa1f836401c480c"
     },
     "knowledge/knowledge-maintenance.md": {
-      "changes": "new method synthesis from accepted project-knowledge design and F5; no claim of a baseline-commit source",
+      "changes": "method synthesis from accepted project-knowledge design and F5; 2026-10-27 update added the knowledge A/B admission gate; 2026-10-28 update makes A/B optional by user choice; no claim of a baseline-commit source",
       "dependencies": [],
       "source": "docs/design/project-knowledge.md",
       "source_revision": "working-tree-confirmed-2026-10-26",

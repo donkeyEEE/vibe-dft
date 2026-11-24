@@ -1,6 +1,6 @@
 # DMFT 输入与运行
 
-DMFT 输入和运行任务读取本参考。本流程执行已批准 Spec 确定的科学承诺。`$calc-to-spec` 负责确定关联子空间、PLO/局域轨道基组及轨道顺序、投影能窗、`U`/`J`、双计数、相互作用约定、求解器设置、PM/磁性范围、单次计算/CSC 范围、所需观测量和决定性判据。`$calc-review` 独立检查一个精确的 prepared 快照。
+DMFT 输入和运行任务读取本参考。本流程执行已批准 Spec 确定的科学承诺。`$calc-to-spec` 负责确定关联子空间、PLO/局域轨道基组及轨道顺序、投影能窗、`U`/`J`、双计数、相互作用约定、求解器设置、PM/磁性范围、单次计算/CSC 范围、所需观测量和决定性判据。需要独立评审时，`$calc-review` 检查精确的 prepared 快照。
 
 ## 准备精确的 Run
 
@@ -12,7 +12,7 @@ DMFT 输入和运行任务读取本参考。本流程执行已批准 Spec 确定
 
 具体的 `inputs/run.pbs` 保留已批准来源中的程序调用和方法顺序，同时遵循[PBS 执行](../../pbs.md)中的 Run 约定：解析 `PBS_O_WORKDIR`，绑定 Run 的 `inputs/`、`outputs/` 和 `logs/`，加载准确渲染的环境，拒绝非空 outputs，只暂存具名输入，在 `outputs/` 中运行，将程序日志写入 `logs/`，并在成功前检查 Spec 指定的产物。不得虚构通用的 solid_dmft 命令行、科学求解器值、输入文件名或输出清单。环境初始化和调度资源可依据维护中的软件配置或其他确定性执行来源填写，并须记录在 Run inputs 中。
 
-评审前，在服务器运行 `inputs/run.sh prepare` 和 `inputs/run.sh validate`，并运行[PBS 执行](../../pbs.md)指定的 DMFT 环境探测。提交前立即对照上游 current Run 重新核对 HDF5 来源身份。任何变化都要求重新验证和评审。
+提交前，在服务器运行 `inputs/run.sh prepare` 和 `inputs/run.sh validate`，并运行[PBS 执行](../../pbs.md)指定的 DMFT 环境探测。提交前立即对照上游 current Run 重新核对 HDF5 来源身份。任何变化都要求重新验证，并按执行工作流决定是否评审。
 
 ## 运行证据与验收
 

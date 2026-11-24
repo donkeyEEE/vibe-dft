@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知识修改的 A/B 模拟测试</title>
+  <style>
+    :root{color-scheme:light;--bg:#f5f4ef;--paper:#fff;--ink:#24302f;--muted:#61716d;--line:#cbd4ce;--blue:#296c9a;--blue-bg:#edf5fa;--green:#347762;--green-bg:#edf7f0;--orange:#a76928;--orange-bg:#fff5e9}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.58}
+    main{max-width:1100px;margin:auto;padding:42px 24px 64px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.25;margin:9px 0 12px;letter-spacing:-.02em}h2{font-size:21px;line-height:1.3}h3{font-size:16px;margin-bottom:6px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:750}.intro{color:var(--muted);max-width:780px;margin-bottom:0}.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.pill{font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;border:1px solid var(--line);background:#fff}.pill.blue{color:var(--blue);background:var(--blue-bg);border-color:#b8d2e2}.pill.green{color:var(--green);background:var(--green-bg);border-color:#b7d7c3}.pill.orange{color:var(--orange);background:var(--orange-bg);border-color:#ead2b4}
+    .step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:15px;margin-top:25px;position:relative}.step:not(.last):before{content:"";position:absolute;left:28px;top:51px;bottom:-27px;border-left:2px solid var(--line)}.num{z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;background:var(--ink)}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 23px;box-shadow:0 3px 14px #23332b08}.card p{color:var(--muted);font-size:14px;margin-bottom:0}.card h2{margin-bottom:8px}.small{font-size:12px!important}.mono{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#435652;background:#f0f3ef;border:1px solid #d8dfd9;border-radius:8px;padding:8px 10px;display:inline-block;margin-top:12px}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.lane{border:1px solid;border-radius:12px;padding:15px 17px}.lane.a{background:var(--blue-bg);border-color:#b8d2e2}.lane.b{background:var(--green-bg);border-color:#b7d7c3}.lane h3{margin:0 0 5px}.lane.a h3{color:var(--blue)}.lane.b h3{color:var(--green)}.lane p{margin:0}.equal{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;color:var(--muted);font-size:12px}.equal span{background:#f2f4f1;border-radius:6px;padding:3px 8px}.callout{margin-top:13px;border-left:3px solid var(--orange);background:var(--orange-bg);padding:10px 13px;border-radius:0 8px 8px 0;font-size:13px;color:#704a23}
+    .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.case{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fbfcfa}.case b{display:block;font-size:14px;margin-bottom:5px}.case p{font-size:13px}.case .tag{display:inline-block;font-size:11px;color:var(--green);font-weight:700;margin-bottom:7px}.case:nth-child(3) .tag{color:var(--orange)}
+    .run{display:grid;grid-template-columns:1fr 36px 1fr;gap:8px;align-items:stretch;margin-top:14px}.agent{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfa}.agent b{display:block;font-size:14px}.agent p{font-size:13px}.vs{align-self:center;justify-self:center;color:var(--muted);font-size:12px;font-weight:800}.record{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.record span{font-size:11px;color:#48625c;background:#eaf0eb;border-radius:5px;padding:3px 7px}
+    .rubric{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}.metric{border-top:3px solid var(--green);background:#f5f8f5;border-radius:8px;padding:10px 11px;font-size:13px}.metric b{display:block;margin-bottom:3px}.metric span{color:var(--muted)}
+    .decision{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.decision article{border-radius:12px;padding:15px 17px;border:1px solid}.decision article:first-child{background:#eef4f8;border-color:#bfd3df}.decision article:last-child{background:#edf7f0;border-color:#b7d7c3}.decision h3{margin:0 0 5px}.decision p{font-size:13px}.result{margin-top:13px;font-size:13px;color:var(--muted);padding:10px 13px;background:#f2f4f1;border-radius:8px}footer{font-size:12px;color:var(--muted);margin:26px 0 0 73px}a{color:inherit;text-underline-offset:3px}
+    @media(max-width:720px){main{padding:26px 14px 45px}.step{grid-template-columns:40px minmax(0,1fr);gap:10px;margin-top:19px}.step:not(.last):before{left:19px;top:39px;bottom:-21px}.num{width:40px;height:40px;font-size:14px}.card{padding:16px}.split,.decision{grid-template-columns:1fr}.cases{grid-template-columns:1fr}.rubric{grid-template-columns:1fr 1fr}.run{grid-template-columns:1fr}.vs{padding:0}.intro{font-size:14px}footer{margin-left:50px}}
+    @media print{body{background:#fff}main{padding:10px}.card{box-shadow:none;break-inside:avoid}.step{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">计算材料智能体 · 知识迭代</div>
+    <h1>一次知识修改，怎样做 A/B 模拟测试？</h1>
+    <p class="intro">让两个全新会话处理同一批未见案例。只改变一处知识，用成对结果判断它有没有改善科学决策。</p>
+    <div class="legend"><span class="pill blue">A：旧知识库</span><span class="pill green">B：候选修改</span><span class="pill orange">验收题与原案例隔离</span></div>
+  </header>
+
+  <section class="step" aria-labelledby="s1"><div class="num">01</div><div class="card"><h2 id="s1">提出一处可检验的修改</h2><p>记录原始证据、拟修改的条目、希望改变的具体行为，以及可能误用的边界。</p><div class="mono">例：遇到异常大的 Wannier spread → 暂停并核查投影与 disentanglement</div><div class="callout">来源是否支持该知识，先单独核验；A/B 分数检验的是智能体使用它后的行为。</div></div></section>
+
+  <section class="step" aria-labelledby="s2"><div class="num">02</div><div class="card"><h2 id="s2">冻结 A/B 两个快照</h2><div class="split"><div class="lane a"><h3>A · 基线</h3><p>修改前的知识库版本。</p></div><div class="lane b"><h3>B · 候选</h3><p>仅加入或改写这一处知识。</p></div></div><div class="equal"><span>相同模型</span><span>相同工具</span><span>相同系统指令</span><span>相同任务输入</span><span>相同资源预算</span></div></div></section>
+
+  <section class="step" aria-labelledby="s3"><div class="num">03</div><div class="card"><h2 id="s3">预先封存三类题目与评分规则</h2><div class="cases"><div class="case"><span class="tag">目标题</span><b>能否修正原来的错误？</b><p>用未见过的计算输出，检验是否发现异常并采取合理下一步。</p></div><div class="case"><span class="tag">迁移题</span><b>换情境后是否仍有用？</b><p>更换材料、数值尺度或软件，保留相同的诊断机制。</p></div><div class="case"><span class="tag">反例题</span><b>会不会机械套用？</b><p>构造知识不适用的情境，检验适用边界和误报。</p></div></div><div class="callout">验收题不照搬新增条目的文字、原论文案例或已用于修改的执行轨迹。</div></div></section>
+
+  <section class="step" aria-labelledby="s4"><div class="num">04</div><div class="card"><h2 id="s4">让全新会话成对运行</h2><div class="run"><div class="agent"><b>A 子代理 · 旧知识</b><p>从空白会话开始，读取 A，完成第 i 道题。</p></div><div class="vs">VS</div><div class="agent"><b>B 子代理 · 新知识</b><p>从另一空白会话开始，读取 B，完成同一道题。</p></div></div><div class="record"><span>保存检索命中</span><span>保存推理与工具轨迹</span><span>保存最终判断</span><span>随机任务重复运行</span></div><p class="small" style="margin-top:10px">两组互不可见，不能继承提出修改时的对话。若 B 没检索到新条目，应先排查检索入口。</p></div></section>
+
+  <section class="step" aria-labelledby="s5"><div class="num">05</div><div class="card"><h2 id="s5">匿名评分，比较每道题的差值</h2><p>评分者先不看 A/B 身份。优先使用参考计算结果与固定规则；开放判断再由专家按预设量表评估。</p><div class="rubric"><div class="metric"><b>科学判断</b><span>结论及依据是否正确</span></div><div class="metric"><b>异常诊断</b><span>是否发现关键迹象</span></div><div class="metric"><b>行动建议</b><span>下一步是否可执行</span></div><div class="metric"><b>边界与成本</b><span>误报、工具和 token 开销</span></div></div><div class="result">逐题查看 Δ = B 分数 − A 分数；同时列出 B 修正了哪些错误，又新增了哪些错误。</div></div></section>
+
+  <section class="step last" aria-labelledby="s6"><div class="num">06</div><div class="card"><h2 id="s6">分开决定“收录知识”和“推广行为”</h2><div class="decision"><article><h3>知识收录</h3><p>依据来源、表述准确性与适用范围决定；低频但可靠的知识不必因短期测试未提分而丢弃。</p></article><article><h3>行为推广</h3><p>目标题改善、迁移题仍有效、反例无明显退化，且成本可接受，再推广到默认检索或 skill。</p></article></div><div class="result">若仅目标题提高：缩小适用范围或继续收集案例。若反例退化：修正规则后用未参与修改的新题复验。</div></div></section>
+
+  <footer>示意流程；案例与结果均非真实 A/B 测量值。</footer>
+</main>
+</body>
+</html>

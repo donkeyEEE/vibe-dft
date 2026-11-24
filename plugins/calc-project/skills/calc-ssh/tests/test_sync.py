@@ -1,6 +1,12 @@
 import argparse
 import json
+import os
 from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import threading
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -146,22 +152,118 @@ def test_push_writes_failed_file_manifest_and_retry_only_retries_failed_file(
             if source.name in failed_once:
                 failed_once.remove(source.name)
                 raise module.subprocess.TimeoutExpired(command, timeout=40)
+        elif command[0] == "ssh" and command[-1].startswith("stat "):
+            raise module.subprocess.CalledProcessError(1, command, stderr="missing")
         elif command[0] == "ssh" and command[-1].startswith("sha256sum"):
             if ".partial" not in command[-1]:
                 raise module.subprocess.CalledProcessError(1, command, stderr="missing")
-            source = task / uploaded[-1]
+            remote_name = Path(shlex.split(command[-1])[-1]).name
+            source = task / remote_name.split(".calc-sync-", 1)[0]
             return SimpleNamespace(returncode=0, stdout=module.hashlib.sha256(source.read_bytes()).hexdigest() + "  file\n", stderr="")
         return SimpleNamespace(returncode=0, stdout="", stderr="")
 
     monkeypatch.setattr(module.subprocess, "run", run)
+    monkeypatch.setattr(module, "_run_transfer", lambda command, relative: run(command))
     assert module.main(["push", str(path), "--yes"]) == 1
     manifest = task / ".calc-sync" / "failed-push.json"
     record = json.loads(manifest.read_text(encoding="utf-8"))
     assert [item["path"] for item in record["files"]] == ["b.json"]
     assert record["files"][0]["error"].startswith("TimeoutExpired:")
-    assert uploaded == ["a.json", "b.json"]
+    assert sorted(uploaded) == ["a.json", "b.json"]
 
     uploaded.clear()
     assert module.main(["push", str(path), "--yes", "--retry-failed", str(manifest)]) == 0
     assert uploaded == ["b.json"]
     assert not manifest.exists()
+
+
+def test_sync_runs_files_concurrently_and_keeps_failed_manifest(load_script, tmp_path, monkeypatch):
+    module = load_script(SCRIPT)
+    config = _config()
+    task = tmp_path / config["local"]
+    task.mkdir(parents=True)
+    for name in ("a", "b", "c", "d"):
+        (task / name).write_text(name)
+    monkeypatch.chdir(tmp_path)
+    barrier = threading.Barrier(4, timeout=5)
+
+    def transfer(_config, _direction, relative, dry_run=False):
+        barrier.wait()
+        if relative == "c":
+            raise ValueError("fixture failure")
+        return "uploaded"
+
+    monkeypatch.setattr(module, "_transfer_one", transfer)
+    assert module.sync_files(config, "push", False) == 1
+    manifest = json.loads((task / ".calc-sync/failed-push.json").read_text())
+    assert [item["path"] for item in manifest["files"]] == ["c"]
+    assert module.positive_jobs("1") == 1
+    with pytest.raises(argparse.ArgumentTypeError):
+        module.positive_jobs("0")
+
+
+def test_matching_size_and_time_skips_hashing_for_push_and_pull(load_script, tmp_path, monkeypatch):
+    module = load_script(SCRIPT)
+    config = _config()
+    task = tmp_path / config["local"]
+    task.mkdir(parents=True)
+    file = task / "same.dat"
+    file.write_bytes(b"content")
+    monkeypatch.chdir(tmp_path)
+    stat = file.stat()
+    monkeypatch.setattr(module, "_remote_metadata", lambda *args: (stat.st_size, int(stat.st_mtime)))
+    def unexpected(*args, **kwargs):
+        raise AssertionError("unchanged files should not be hashed or transferred")
+    monkeypatch.setattr(module, "_remote_sha256", unexpected)
+    monkeypatch.setattr(module, "_local_sha256", unexpected)
+    monkeypatch.setattr(module, "_run_bounded", unexpected)
+    for direction in ("push", "pull"):
+        assert module._transfer_one(config, direction, "same.dat") == "unchanged"
+
+
+def test_download_checks_changed_content_before_replacing_destination(load_script, tmp_path, monkeypatch):
+    module = load_script(SCRIPT)
+    config = _config()
+    task = tmp_path / config["local"]
+    task.mkdir(parents=True)
+    target = task / "result.dat"
+    target.write_bytes(b"old")
+    monkeypatch.chdir(tmp_path)
+    content = b"new remote result"
+    monkeypatch.setattr(module, "_remote_metadata", lambda *args: (len(content), 1))
+    monkeypatch.setattr(module, "_remote_sha256", lambda *args: module.hashlib.sha256(content).hexdigest())
+
+    def download(command, relative):
+        Path(command[-1]).write_bytes(b"wrong bytes")
+    monkeypatch.setattr(module, "_run_transfer", download)
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        module._transfer_one(config, "pull", "result.dat")
+    assert target.read_bytes() == b"old"
+
+    def good_download(command, relative):
+        Path(command[-1]).write_bytes(content)
+    monkeypatch.setattr(module, "_run_transfer", good_download)
+    assert module._transfer_one(config, "pull", "result.dat") == "downloaded"
+    assert target.read_bytes() == content
+
+
+def test_interrupted_rsync_retains_partial_and_resumes_with_visible_progress(load_script, tmp_path, capsys):
+    if not shutil.which("rsync"):
+        pytest.skip("rsync is unavailable")
+    module = load_script(SCRIPT)
+    source = tmp_path / "source"
+    target = tmp_path / "partial"
+    source.write_bytes(os.urandom(2 * 1024 * 1024))
+    options = ["rsync", "--append-verify", "--progress", "--outbuf=L"]
+    process = subprocess.Popen(options + ["--bwlimit=256", str(source), str(target)], stdout=subprocess.DEVNULL)
+    try:
+        until = time.monotonic() + 5
+        while (not target.exists() or target.stat().st_size == 0) and time.monotonic() < until:
+            time.sleep(0.05)
+        assert target.exists() and 0 < target.stat().st_size < source.stat().st_size
+    finally:
+        process.terminate()
+        process.wait(timeout=5)
+    module._run_transfer(options + [str(source), str(target)], "source")
+    assert target.read_bytes() == source.read_bytes()
+    assert "progress\tsource\t" in capsys.readouterr().out

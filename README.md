@@ -11,57 +11,32 @@
 | [osm-project](plugins/osm-project/) | Obsidian 项目日志 | 将当前会话的进展整理为项目日志 |
 | [skill-incubator](plugins/skill-incubator/) | 尚未形成独立插件边界的通用 skill | 论文润色、演示文稿、学术评价与修回材料 |
 
-## 安装
+## 按项目固定技能版本
 
-安装需要支持 `codex plugin` 命令的 Codex CLI。可以从 GitHub 或本地工作树注册插件市场 `vibe-dft`。
-
-### 从 GitHub 安装与更新
-
-如需固定版本，使用 `v1.2.0` 标签：
+首次安装使用 [2.1 整套发行包](releases/vibe-dft-2.1.tar.gz) 和 Python 3.11.4 或更新版本。将包下载到当前目录，提取其中的安装器即可安装用户级入口。
 
 ```bash
-codex plugin marketplace add donkeyEEE/vibe-dft --ref v1.2.0
+archive="$PWD/vibe-dft-2.1.tar.gz"
+installer="plugins/calc-project/skills/calc-setup/scripts/install_skills.py"
+tar -xOzf "$archive" "$installer" | python3 - --source "$archive" --user-setup
 ```
 
-如需使用 `main` 上的开发版本：
+新开对话后可直接说“用 calc-setup 按 2.1 初始化这个项目”。也可用以下命令预览，确认后加 `--apply` 执行。
 
 ```bash
-codex plugin marketplace add donkeyEEE/vibe-dft --ref main
+python3 ~/.agents/skills/vibe-dft-setup/calc-project/skills/calc-setup/scripts/initialize_project.py --project /path/to/project --version 2.1 --source "$archive"
 ```
 
-注册后按需安装插件：
+标签 `v<版本号>` 发布后，省略 `--source` 即从该标签下载整套包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。
 
-```bash
-codex plugin add calc-project@vibe-dft
-codex plugin add paper-project@vibe-dft
-codex plugin add osm-project@vibe-dft
-codex plugin add skill-incubator@vibe-dft
-codex plugin list
-```
+在项目中新开对话，使用 `$calc-project:calc-execute`、`$paper-project:literature-review` 等名称调用。
+项目副本位于 `.agents/skills/vibe-dft/`，其中 `versions.json` 记录整套发行号和四个插件各自的版本。
+可以移动整个项目或移除安装来源。重复初始化沿用项目现有文件。升级时将该目录
+移到技能扫描目录之外作备份，再从指定发行版安装；回退时放回原副本。
+从全局插件安装迁移时，在 Codex 中停用原有的四个插件及旧市场中的同名插件，
+再新开对话，以免选择到全局版本。
 
-只做科研计算时，安装 `calc-project` 即可。安装或重新安装插件后，新建 Codex 对话以加载插件。
-
-更新已注册的 GitHub 市场时，运行：
-
-```bash
-codex plugin marketplace upgrade vibe-dft
-codex plugin add calc-project@vibe-dft
-```
-
-第二条命令会重新安装已更新的插件。固定在版本标签上的市场不会因升级切换到其他版本；需要切换时，重新注册到目标标签或 `main`。用 `codex plugin list --marketplace vibe-dft` 查看已注册市场中的插件。
-
-### 从本地工作树安装
-
-修改或调试本仓库时，可将仓库根目录注册为本地插件市场：
-
-```bash
-git clone https://github.com/donkeyEEE/vibe-dft.git
-cd vibe-dft
-codex plugin marketplace add "$(pwd)"
-codex plugin add calc-project@vibe-dft
-```
-
-本地市场读取当前工作树。修改插件后，重新运行对应的 `codex plugin add`，再新建对话验证。不要同时注册本地副本和同一仓库的 GitHub 副本，两者会使用相同的市场名称。
+日常开发修改 `plugins/` 下的源码。定版时运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的四个插件保存到 `releases/`。每个版本号对应一份固定安装包。
 
 ## Skills
 
@@ -103,7 +78,7 @@ calc-rq          calc-to-spec        calc-execute        calc-execute
 
 1. 用 `calc-rq` 建立或推进 RQ，并把用户在访谈中确认的答案写入 RQ 的 `## Decisions`。
 2. 每次进入 Spec 新建或替换时，`calc-to-spec` 采用用户本次指定的自动或协作模式；未指定则先询问。它由 `domain-research` 指导物理因果链、证据设计与计算剪枝，围绕连贯研究目标组织并发布可执行的 Spec。后续目标可根据结果逐份发布。
-3. 用 `calc-execute` 推进已发布的 Spec：选择可执行的 Task，创建或继续 Run，准备并验证输入。评审通过后自主提交作业，接收结果并处理后续 Task。需要改变科学设计时，交由 `calc-to-spec`。
+3. 用 `calc-execute` 推进已发布的 Spec：选择可执行的 Task，创建或继续 Run，准备并验证输入，按需评审后自主提交作业，接收结果并处理后续 Task。需要改变科学设计时，交由 `calc-to-spec`。
 4. 全部 Task 都已处理且闭合证据充分时，`calc-execute` 自主结束 Spec。需要调整 RQ 时，交由后续 `calc-rq` 流程。
 
 ### Calc Project 的自主执行与人工参与
@@ -119,7 +94,7 @@ Issue 是执行时达到较高门槛才记录的附加产物，存放于研究�
 已完成。记录后继续当前 Spec，后续按委托以调研为主；必要验证先形成补充 Spec/Task 的需求，
 有设计授权时才交接。问题回答充分且可复用经验已沉淀时完成。经验独立保存和插件知识更新留待后续设计。
 
-想了解插件术语、核心流程或 Tracker 的位置，或不确定该用哪个 skill 时，可以使用 `ask-lyz`；它也能查询进度。`calc-review` 通常由 `calc-execute` 在提交 Run 前调用，对已准备的输入快照做一次只读评审。输入、资源或执行环境改变后，必须重新验证和评审。直接调用 `calc-review` 不会启动执行，也不会改变 Task、Run 或 Spec 的状态。
+想了解插件术语、核心流程或 Tracker 的位置，或不确定该用哪个 skill 时，可以使用 `ask-lyz`；它也能查询进度。`calc-execute` 对简单 Run 或已有类似任务经验的 Run 验证后可跳过独立评审，其他 Run 调用 `calc-review` 只读评审。输入、资源或执行环境改变后重新验证，并按情况决定是否评审。直接调用 `calc-review` 不会启动执行，也不会改变 Task、Run 或 Spec 的状态。
 
 ```text
 $calc-project:calc-setup 为当前目录建立计算项目配置。
@@ -133,7 +108,6 @@ $calc-project:calc-execute 推进 SPEC-001 中当前可执行的 Task 和 Run。
 | Skill | 用途 |
 | --- | --- |
 | [get-zotero](plugins/paper-project/skills/get-zotero/SKILL.md) | 读取 Zotero 题录及全部文献附件，按用户授权维护元数据、分类、笔记和附件等。 |
-| [get-notes](plugins/paper-project/skills/get-notes/SKILL.md) | 将选定的 Zotero 文献整理为项目内中文研究笔记或稿件素材库。 |
 | [literature-review](plugins/paper-project/skills/literature-review/SKILL.md) | 从 Web 或指定 Zotero 分类检索证据并生成 Markdown 文献综述。 |
 | [liteparse](plugins/paper-project/skills/liteparse/SKILL.md) | 提取 PDF、Office 文档和图片的文字与版面坐标，支持 OCR 和页面渲染。 |
 | [citation-validator](plugins/paper-project/skills/citation-validator/SKILL.md) | 检查 Word 稿件中的引用是否支持对应论断，并结合 Zotero 文献评估支持程度。 |

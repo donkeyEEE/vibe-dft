@@ -11,6 +11,8 @@
 **调用策略（Invocation Policy）**:
 Skill 是否允许 Codex 隐式选择的运行时策略；默认允许隐式调用，仅限用户主动调用的入口在 `agents/openai.yaml` 声明 `allow_implicit_invocation: false`。
 
+**项目初始化**：一次配置项目文件、初始知识库和项目技能。用户选定的整套版本同时决定本次使用的 setup、初始资料与技能，完成后用户级 setup 保留在该版本。已有项目默认沿用其整套版本。
+
 ## 参考项目术语
 
 **AICC**：
@@ -43,9 +45,26 @@ _Avoid_: 写作方法与范例（作为分类名称）
 skill 自带工具及其调用契约仍由插件维护。
 _Avoid_: 执行模板和脚本（作为分类名称）
 
-知识纳入与修订以有来源支持为基本要求，不要求项目自行复现或额外计算验证。
+**候选包（Candidate Change Package）**：
+一次拟共同收录的项目知识修改；选择知识 A/B 测试时，它也是测试单元。候选包可包含多处编辑和一系列预期行为变化；
+新建、纠错、合并、删除知识，以及修改项目知识库中的维护指南，都按此定义处理。
+能够独立收录的修改分别形成候选包。正式 skill 文件的修改不属于这里的项目知识候选包。
+
+**知识 A/B 测试（Knowledge A/B Test）**：
+让 A、B 分别使用完整的项目知识快照完成同一批 AB测试案例，比较候选包带来的行为差异。
+A 使用候选包应用前的快照，B 使用应用后的快照；两份快照只因该候选包而不同。
+具体任务、隔离、评审和收录规则见[知识 A/B 设计地图](.scratch/knowledge-ab-simulation/map.md)
+及[实施 Spec](docs/specs/knowledge-ab-evaluation.md)。
+
+**AB测试案例（A/B Test Case）**：
+交给 A、B 在相同条件下完成的一项测试任务；案例的具体内容和交付物随候选包及任务类型确定。
+
+知识候选包须有来源支持。形成候选后询问用户是否需要知识 A/B 测试；用户选择测试时，
+通过无新材料计算的评测才可收录，评测记录保存在项目 `.research/knowledge-evaluations/`，
+并与通过后的知识修改分别形成本地 Git 提交。用户选择不测试时，完成来源、内容和必要的行为检查后直接提交知识修改。
+不要求项目自行复现或额外运行材料计算。
 按实际情况保留来源及其支持的认识；项目实践和进一步推断与来源结论区分表达。
-后续使用反馈用于持续改善知识，不作为纳入知识库的前置验证门槛。
+后续使用反馈用于持续改善知识，也可成为候选包来源。
 该要求不改变 RQ、Spec 和 Run 各自的科学验收标准。
 
 用户后续明确调整：写作素材已迁回所属 skill，唯独 domain-research 的 `research-writing.md` 仍由项目初始库分发；项目自行积累的补充材料继续保存在 `.research/writing-materials/`。计算 knowledge 的归属保持。PPT 专用素材仍留所属 skill，yuanzhuo-skill 与 Cangjie 均保持不变。
@@ -224,7 +243,7 @@ _Avoid_: 训练数据集、临时样本集
 
 Paper Project 不采用插件共享资源：即使另一插件中的 skill 使用相同内容，各插件也各自维护 skill-owned 副本，运行时不跨插件读取文件。Calc Project 的项目计算模板只在 `calc-setup` 初始库分发，运行时消费 `.research/knowledge/` 版本，不维护 `calc-execute` 模板副本。
 
-**Skill 可执行接口（Skill Executable Interface）**：由 owning skill 提供、其他 skill 通过命令行调用的版本化行为 seam。实现及辅助资源仍归 owning skill；消费者只依赖命令、输入、输出与错误契约，不导入 sibling skill 的实现模块。Paper Project 的 `get-zotero content` 是此类接口，`get-notes` 与 `citation-validator` 通过它消费只读 Zotero artifact，因此不构成插件共享资源。
+**Skill 可执行接口（Skill Executable Interface）**：由 owning skill 提供、其他 skill 通过命令行调用的版本化行为 seam。实现及辅助资源仍归 owning skill；消费者只依赖命令、输入、输出与错误契约，不导入 sibling skill 的实现模块。Paper Project 的 `get-zotero content` 是此类接口，`citation-validator` 通过它消费只读 Zotero artifact，因此不构成插件共享资源。
 _Avoid_: sibling 共享脚本、插件共享资源、跨 skill Python 导入
 
 当前不引入 formal、candidate 或 incubating 资源状态。项目知识初始化与 calc-rsi 已实施，四插件消费协议已改接；D09 已完成缩减后的集成检查与证据收口，旧项目迁移新流程仍未完成实际验收。历史材料继续保留在历史文档或 Cangjie 明确标记为非执行的 `references/legacy/`。

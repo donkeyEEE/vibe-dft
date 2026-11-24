@@ -100,10 +100,10 @@ case "${1:-}" in
         ;;
     submit)
         test "$#" -le 2 || { echo "usage: $0 submit EXPECTED_DIGEST" >&2; exit 2; }
-        reviewed_digest="${2:?missing reviewed input digest}"
+        validated_digest="${2:?missing validated input digest}"
         load_run_environment || exit 1
         actual_digest="$(python3 "$INPUTS_DIR/fingerprint_run.py" "$INPUTS_DIR")" || exit 1
-        test "$actual_digest" = "$reviewed_digest" || { echo 'input snapshot changed' >&2; exit 1; }
+        test "$actual_digest" = "$validated_digest" || { echo 'input snapshot changed' >&2; exit 1; }
         cd "$RUN_DIR" || exit 1
         qsub -o "$LOGS_DIR/pbs.stdout" -e "$LOGS_DIR/pbs.stderr" "$INPUTS_DIR/run.pbs"
         ;;

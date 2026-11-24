@@ -264,6 +264,7 @@ def project_documents(profile: str, cluster: bool) -> dict[str, str]:
 - `.research/RQS/`：项目统一编号的 RQ，包含 RQ.md、按需创建的 RQ-CONTEXT.md、已发布 Specs 及派生进度记录。
 - `.research/ISSUES/`：项目统一编号的待探究问题及其调查记录。
 - `.research/knowledge/`：可迭代的科学知识、工具知识、案例、计算模板和脚本，资料平铺。
+- `.research/knowledge-evaluations/`：calc-rsi 按用户选择执行的候选包 A/B 评测记录；不作为研究知识或日常检索资料，测试快照排除此目录。
 - `.research/writing-materials/`：domain-research 写作指南及项目自行积累的补充材料，资料平铺。各写作 skill 的方法、模板和图件素材由所属 skill 保存。
 - `.research/notes/`：自由格式临时研究笔记。
 - `.research/outputs/`：实际文献笔记、分析、图表、报告、论文和回复信等研究成果。
@@ -287,7 +288,7 @@ ID 通过 RQ source 与完整父链定位；状态照录权威记录，不由子
 '''
     documents = {
         '.gitignore': ignore,
-        'AGENTS.md': '开展研究工作前读取 [项目上下文](CONTEXT.md)、[目录与配置](ARCHITECTURE.md)及[研究资料使用协议](.research/README.md)。\n定位研究问题或执行前读取选定 RQ、已有 RQ-CONTEXT、Spec 和其引用的 Run 证据。\n权威记录变化后立即同步所属 RQ 的 tracker 并核对，再继续执行或交接；见 [进度记录契约](ARCHITECTURE.md#progress-record-contract)。\n',
+        'AGENTS.md': '开展研究工作前读取 [项目上下文](CONTEXT.md)、[目录与配置](ARCHITECTURE.md)及[研究资料使用协议](.research/README.md)。\n研究、设计、执行、排障、解释或写作需要科学或工具知识时，先从[知识资料索引](.research/knowledge/README.md)定位并阅读相关卡片正文；资料不足或需要核对时效性时再定向查证。\n定位研究问题或执行前读取选定 RQ、已有 RQ-CONTEXT、Spec 和其引用的 Run 证据。\n权威记录变化后立即同步所属 RQ 的 tracker 并核对，再继续执行或交接；见 [进度记录契约](ARCHITECTURE.md#progress-record-contract)。\n',
         'CONTEXT.md': '记录本项目已经确认的领域术语、含义与共用概念；项目特定定义与 RQ 特定含义分别维护。\n',
         'ARCHITECTURE.md': architecture + '\n' + configuration + '\n' + progress,
         '.research/README.md': '''# 研究文档入口
@@ -296,6 +297,8 @@ ID 通过 RQ source 与完整父链定位；状态照录权威记录，不由子
 
 - [知识资料](knowledge/README.md)
 - [写作方法和素材](writing-materials/README.md)
+
+用户选择执行的知识候选 A/B 记录保存在 `knowledge-evaluations/`，由 calc-rsi 审计使用；日常资料检索从上述索引进入。
 
 需要研究、设计、执行、排障、解释或写作参考时，先用分类、文件名和 tags 选择候选，必要时读 summary，再读相关正文及必要来源。索引未命中或过时，直接搜索实际文件元数据和正文；缺资料时可依据已有证据或定向查证继续，不自动初始化。
 
@@ -342,7 +345,7 @@ def initialize(project: Path, seed: Path, profile='compute', tags=(), files=(), 
             status = 'append' if path.exists() else 'add'
             desired = current + ('\n' if current.endswith('\n') else '\n\n') + block if current else block
         plans.append((relative, status, desired))
-    directories = ['.research/' + name for name in (*AREAS, 'RQS', 'ISSUES', 'notes', 'outputs')] if profile != 'supplement' else ['.research/' + name for name in AREAS]
+    directories = ['.research/' + name for name in (*AREAS, 'knowledge-evaluations', 'RQS', 'ISSUES', 'notes', 'outputs')] if profile != 'supplement' else ['.research/' + name for name in AREAS]
     if profile == 'compute':
         directories.append('原始数据')
     for relative in directories:

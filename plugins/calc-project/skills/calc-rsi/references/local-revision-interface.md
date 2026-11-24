@@ -6,6 +6,7 @@ Python 3 与本地 Git 为运行依赖，不连接远程。项目尚无 Git 时�
 
 ```text
 python <calc-rsi>/scripts/local_revision.py begin --project-root <project>
+python <calc-rsi>/scripts/local_revision.py begin --project-root <project> --scope evaluation
 python <calc-rsi>/scripts/local_revision.py preview --project-root <project> --snapshot <returned-path>
 python <calc-rsi>/scripts/local_revision.py commit --project-root <project> --snapshot <returned-path> --message <reason>
 python <calc-rsi>/scripts/local_revision.py recover --project-root <project> --snapshot <returned-path>
@@ -18,8 +19,11 @@ python <calc-rsi>/scripts/local_revision.py recover --project-root <project> --s
 `commit` 自动创建同一候选树的本地提交，返回 `commit`；无变化返回 `commit: null`。
 命令正常退出 0，无法完成时输出 JSON `error` 并退出 2；参数语法错误由 argparse 写 stderr。
 
-只允许根 AGENTS.md、CONTEXT.md、ARCHITECTURE.md、`.research/README.md`、
+默认 `knowledge` 范围只允许根 AGENTS.md、CONTEXT.md、ARCHITECTURE.md、`.research/README.md`、
 `.research/initial-library-sources.json`、knowledge 和 writing-materials 中的本轮变化进入提交。
+`--scope evaluation` 仅在 `begin` 时选择，之后沿用快照中的范围；只允许
+`.research/knowledge-evaluations/<候选包标识>/` 下的本轮评测记录进入该次提交。
+选择 A/B 评测时，评测记录与通过后的知识修改分别 `begin`、`preview`、`commit`，评测提交后重新获取知识基线；不评测时只使用默认 `knowledge` 范围。
 RQ、Issue、Run、临时笔记、研究成果及 skill 源码不在此工具的提交范围内。
 项目已有 hook 或验证要求时，先按该项目要求检查候选内容；工具使用 Git plumbing，
 不运行 commit hooks。尊重配置的提交签名；身份缺失时仅为此提交使用 calc-RSI 本地身份，

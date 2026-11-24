@@ -62,14 +62,13 @@ def test_release_contains_skill_owned_resources_without_retired_knowledge(
         "skills/get-zotero/references/write-operations.md",
         "skills/get-zotero/references/configuration.md",
         "skills/get-zotero/references/troubleshooting.md",
-        "skills/get-notes/references/研究笔记模板.md",
     ):
         assert PREFIX + relative in release_files
     assert (
         PREFIX + "skills/get-zotero/scripts/zotero_wsl_bridge.py" not in release_files
     )
     assert not any(name.startswith(PREFIX + "knowledge/") for name in release_files)
-    for retired_skill in ("prl-shared", "paper2ppt", "ppt-master"):
+    for retired_skill in ("prl-shared", "paper2ppt", "ppt-master", "get-notes"):
         assert not any(
             name.startswith(PREFIX + f"skills/{retired_skill}/")
             for name in release_files

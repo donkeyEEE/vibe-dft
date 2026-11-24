@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 import pytest
 
@@ -249,3 +250,32 @@ def test_detached_head_and_linked_worktree(tmp_path):
     assert git(main, 'show', 'HEAD:' + FILE) == b'old\n'
     assert git(linked, 'diff', '--cached') == b''
     assert result['commit']
+
+
+def test_evaluation_commit_is_separate_from_knowledge_and_preserves_user_work(repo):
+    record = '.research/knowledge-evaluations/candidate-1/decision.json'
+    write(repo, 'other.txt', 'user staged change\n')
+    git(repo, 'add', 'other.txt')
+    start = revision.begin(repo, scope='evaluation')
+    write(repo, record, '{"decision":"admit"}\n')
+    preview = revision.revision(repo, start['snapshot'], 'Record candidate-1', dry_run=True)
+    assert preview['paths'] == [record]
+    first = revision.revision(repo, start['snapshot'], 'Record candidate-1')['commit']
+    assert git(repo, 'show', 'HEAD:' + record) == b'{"decision":"admit"}\n'
+    assert git(repo, 'show', 'HEAD:' + FILE).decode().startswith('user staged: old')
+    assert git(repo, 'show', ':other.txt') == b'user staged change\n'
+    assert (repo / FILE).read_text().startswith('user staged: old')
+
+    second_start = revision.begin(repo, scope='knowledge')
+    write(repo, FILE, 'candidate knowledge\nsource: record-1\n')
+    second = revision.revision(repo, second_start['snapshot'], 'Admit candidate-1')['commit']
+    assert git(repo, 'rev-parse', second + '^').decode().strip() == first
+    assert git(repo, 'show', 'HEAD:' + FILE) == b'candidate knowledge\nsource: record-1\n'
+    assert git(repo, 'show', ':other.txt') == b'user staged change\n'
+
+
+def test_evaluation_scope_is_available_through_cli(repo):
+    result = subprocess.run([sys.executable, str(SCRIPT), 'begin', '--project-root', str(repo),
+                             '--scope', 'evaluation'], capture_output=True, text=True)
+    assert result.returncode == 0
+    assert json.loads(result.stdout)['scope'] == 'evaluation'

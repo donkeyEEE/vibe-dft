@@ -3,7 +3,7 @@
 仅在 NAMDwithSOC 分支中，且在读取 `common.md` 后读取本参考。以下来源行为已针对 NAMDwithSOC 1.5.2 核实。其他实现或版本必须先在 `$calc-to-spec` 中提供相应证据，再准备 `inputs/run.pbs`；相似性不能代替证据。
 
 
-评审前，将已批准的 `BMIN/BMAX` 或 `BMINU/BMAXU`+`BMIND/BMAXD` 界限与每一帧 `EIGENVAL` 中的能带索引和占据数比较。`INICON` 中每个初始能带及可选自旋值都必须符合对应的已批准窗口和列约定。字段缺失、能带超出窗口或占据数不一致都会阻止流程；窗口或初始条件含义的变更交由 `$calc-to-spec`。
+提交前，将已批准的 `BMIN/BMAX` 或 `BMINU/BMAXU`+`BMIND/BMAXD` 界限与每一帧 `EIGENVAL` 中的能带索引和占据数比较。`INICON` 中每个初始能带及可选自旋值都必须符合对应的已批准窗口和列约定。字段缺失、能带超出窗口或占据数不一致都会阻止流程；窗口或初始条件含义的变更交由 `$calc-to-spec`。
 
 
 已批准 NAMD 输入中的 `RUNDIR` 值必须与 Run 内暂存根目录完全一致。准备时遵循 `common.md`，将每个具名快照暂存为服务器端的不可变输入，不修改来源 Run。具体的 `inputs/run.pbs` 只在私有 `outputs/` 工作树中重建已批准的相对目录结构，并运行已配置的 NAMDwithSOC 可执行文件；它不会扫描快照或修复名称。

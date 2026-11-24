@@ -89,6 +89,11 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
     assert REQUIRED_DT005_ASSETS <= set(names)
     assert REQUIRED_DT005_ASSETS <= set(builder.REQUIRED_DT005_ASSETS)
     assert {
+        'skills/calc-rsi/scripts/knowledge_ab.py',
+        'skills/calc-rsi/references/knowledge-ab-evaluation.md',
+    } <= set(names)
+    assert not any('knowledge-evaluations/' in name for name in names)
+    assert {
         ".codex-plugin/plugin.json", "resources/README.md", "resources/project-context.md",
         "resources/progress-tracker.md", "resources/progress-tracker-maintenance.md",
         "skills/calc-issue/SKILL.md", "skills/calc-issue/agents/openai.yaml",
