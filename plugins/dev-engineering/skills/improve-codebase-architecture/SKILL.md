@@ -60,7 +60,7 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, invoke `$dev-productivity:grilling` to walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive. Follow [cross-plugin-dependencies.md](../../resources/cross-plugin-dependencies.md) at this invocation point.
+Once the user picks a candidate, invoke `$dev-engineering:grilling` to walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
 Side effects happen inline as decisions crystallize; invoke `$dev-engineering:domain-modeling` to keep the domain model current as you go:
 

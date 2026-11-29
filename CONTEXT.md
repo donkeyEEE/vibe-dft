@@ -199,7 +199,7 @@ _Avoid_: ask-dnk（当前名称）
 
 ## Dev Engineering
 
-`plugins/dev-engineering` 提供工程工作流，Calc 技能通过 `$dev-engineering:research` 委派定向调研。各工程技能的入口见[技能说明](plugins/dev-engineering/skills/README.md)。
+`plugins/dev-engineering` 提供工程与协作工作流，原 dev-productivity 的七个技能已整合其中。Calc 技能通过 `$dev-engineering:research` 委派定向调研。各工程技能的入口见[技能说明](plugins/dev-engineering/skills/README.md)。
 
 ## Paper Project
 

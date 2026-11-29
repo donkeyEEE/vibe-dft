@@ -212,6 +212,22 @@ def check_active_plugin_sources_do_not_depend_on_retired_knowledge_protocol() ->
     assert offenders == []
 
 
+def test_dev_engineering_owns_collaboration_skills() -> None:
+    root = ROOT / "plugins/dev-engineering/skills"
+    expected = {"grill-me", "grilling", "handoff", "teach", "to-questionnaire",
+                "wait-what", "writing-for-agents"}
+    actual = {path.parent.name for path in root.glob("*/SKILL.md")}
+    assert expected <= actual
+    for name in expected:
+        assert (root / name / "agents/openai.yaml").is_file()
+    for path in root.rglob("*.md"):
+        content = path.read_text(encoding="utf-8")
+        assert "$dev-productivity:" not in content, path
+        assert "cross-plugin-dependencies.md" not in content, path
+        for name in re.findall(r"\$dev-engineering:([a-z][a-z0-9-]*)", content):
+            assert name in actual, (path, name)
+
+
 def test_repository_contract() -> None:
     check_required_repository_layout_exists()
     check_each_plugin_has_a_valid_manifest()

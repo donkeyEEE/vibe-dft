@@ -4,7 +4,7 @@
 
 ## 2.1.1 — 2026-11-29
 
-- 新增 dev-engineering 插件及工程工作流，项目安装器支持随整套版本安装第五个插件，并兼容原有四插件发行包。
+- 新增 dev-engineering 插件及工程工作流，整合原 dev-productivity 的七个技能和内部调用，项目安装器支持随整套版本安装第五个插件，并兼容原有四插件发行包。
 - 用 `nature-academic-search` 替换 `literature-review`，更新 Spec 调研入口、文献检索说明和契约测试。
 - 移除 Skill Incubator 中的 `nature-response`，整理插件导航、上游来源和历史开发材料。
 - 生成供个人使用的本地整套发行包，不公开发布。

@@ -1,7 +1,7 @@
 {
   "name": "dev-engineering",
   "version": "0.1.0+codex.20261013130705",
-  "description": "Engineering workflows adapted from Matt Pocock Skills for planning, implementation, testing, review, and maintenance.",
+  "description": "Engineering and collaboration workflows adapted from Matt Pocock Skills for planning, implementation, testing, review, interviews, teaching, and handoffs.",
   "author": {
     "name": "Dev Project maintainers"
   },
@@ -16,8 +16,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Dev Engineering",
-    "shortDescription": "Engineering planning and delivery workflows",
-    "longDescription": "Engineering workflows for planning, implementation, testing, review, and maintenance, independently installable with optional composed productivity steps.",
+    "shortDescription": "Engineering and collaboration workflows",
+    "longDescription": "Engineering and collaboration workflows for design, implementation, testing, review, interviews, handoffs, teaching, and agent-facing documentation.",
     "developerName": "Dev Project maintainers",
     "category": "Productivity",
     "capabilities": [

@@ -9,21 +9,17 @@ You don't remember every skill, so ask.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
-## Routing dependencies
-
-Route the request before checking another plugin. Do not infer installation state from the initial Codex skills list. When the selected route reaches a productivity step, follow [cross-plugin-dependencies.md](../../resources/cross-plugin-dependencies.md) at that invocation point.
-
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
 
 The route most work travels. You have an idea and want it built.
 
-1. **`$dev-engineering:grill-with-docs`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `$dev-productivity:grill-me` instead, covered under Standalone. Both run the same `$dev-productivity:grilling` primitive; `grill-with-docs` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)
-2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`$dev-productivity:handoff`** in both directions (a prototype lives in its own directory, which is exactly what `$dev-productivity:handoff` is for; see Phase boundaries):
-   - **`$dev-productivity:handoff`** out, then open a fresh session against that file,
+1. **`$dev-engineering:grill-with-docs`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `$dev-engineering:grill-me` instead, covered under Standalone. Both run the same `$dev-engineering:grilling` primitive; `grill-with-docs` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)
+2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`$dev-engineering:handoff`** in both directions (a prototype lives in its own directory, which is exactly what `$dev-engineering:handoff` is for; see Phase boundaries):
+   - **`$dev-engineering:handoff`** out, then open a fresh session against that file,
    - **`$dev-engineering:prototype`** to answer the question with throwaway code,
-   - **`$dev-productivity:handoff`** back what you learned, and reference it from the original idea thread.
+   - **`$dev-engineering:handoff`** back what you learned, and reference it from the original idea thread.
 3. **Branch: is this a multi-session build?**
    - **Yes** → **`$dev-engineering:to-spec`** (turn the thread into a spec), then **`$dev-engineering:to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets one of two ways:
      - **`$dev-engineering:implement`** per ticket, **starting a fresh Codex session between tickets**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
@@ -75,7 +71,7 @@ A **phase** is a chunk of work inside a session: the grilling, the implementatio
 
 - **Continue**: stay put. Costs nothing, loses nothing.
 - **a fresh Codex session**: empty the window, when nothing here matters to what's next.
-- **`$dev-productivity:handoff`** writes a portable markdown file. Narrow: only for a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability.
+- **`$dev-engineering:handoff`** writes a portable markdown file. Narrow: only for a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability.
 - **Subagent**: send a tightly-scoped task to its own window and get a report back.
 - **`/compact`** compresses this context and seeds a fresh session with it. The **default**, at the bottom of the tree rather than the first reach.
 
@@ -85,15 +81,15 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 
 Off the main flow entirely.
 
-- **`$dev-productivity:grill-me`**: the same relentless interview as `$dev-engineering:grill-with-docs`, but **stateless**: it saves nothing locally and builds no `GLOSSARY.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `$dev-engineering:grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.
-- **`$dev-productivity:grilling`** is the interview primitive itself: rounds, the frontier, facts are the agent's job and decisions are yours. `$dev-productivity:grill-me` and `$dev-engineering:grill-with-docs` are the two named ways in, and `$dev-engineering:triage`, `$dev-engineering:wayfinder` and `$dev-engineering:improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.
+- **`$dev-engineering:grill-me`**: the same relentless interview as `$dev-engineering:grill-with-docs`, but **stateless**: it saves nothing locally and builds no `GLOSSARY.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `$dev-engineering:grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.
+- **`$dev-engineering:grilling`** is the interview primitive itself: rounds, the frontier, facts are the agent's job and decisions are yours. `$dev-engineering:grill-me` and `$dev-engineering:grill-with-docs` are the two named ways in, and `$dev-engineering:triage`, `$dev-engineering:wayfinder` and `$dev-engineering:improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.
 - **`$dev-engineering:prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.
 - **`$dev-engineering:research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `$dev-engineering:grill-with-docs`, since research feeds the thinking rather than replacing it.
-- **`$dev-productivity:to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `$dev-productivity:grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `$dev-engineering:grill-with-docs` or `$dev-engineering:to-spec`.
+- **`$dev-engineering:to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `$dev-engineering:grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `$dev-engineering:grill-with-docs` or `$dev-engineering:to-spec`.
 - **`$dev-engineering:wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.
-- **`$dev-productivity:wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `$dev-engineering:grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
-- **`$dev-productivity:teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
-- **`$dev-productivity:writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
+- **`$dev-engineering:wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `$dev-engineering:grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
+- **`$dev-engineering:teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
+- **`$dev-engineering:writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
 ## Precondition
 

@@ -74,3 +74,10 @@
 | [triage](../plugins/dev-engineering/skills/triage/SKILL.md) | [Matt Pocock / triage](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/triage)。 |
 | [wayfinder](../plugins/dev-engineering/skills/wayfinder/SKILL.md) | [Matt Pocock / wayfinder](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/wayfinder)。 |
 | [wizard](../plugins/dev-engineering/skills/wizard/SKILL.md) | [Matt Pocock / wizard](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/wizard)。 |
+| [grill-me](../plugins/dev-engineering/skills/grill-me/SKILL.md) | 本地 dev-productivity `0.1.0+codex.20261013130705` 中的 Matt Pocock 技能，整合至 dev-engineering。 |
+| [grilling](../plugins/dev-engineering/skills/grilling/SKILL.md) | 本地 dev-productivity `0.1.0+codex.20261013130705` 中的 Matt Pocock 技能，整合至 dev-engineering。 |
+| [handoff](../plugins/dev-engineering/skills/handoff/SKILL.md) | 本地 dev-productivity `0.1.0+codex.20261013130705` 中的 Matt Pocock 技能，整合至 dev-engineering。 |
+| [teach](../plugins/dev-engineering/skills/teach/SKILL.md) | 本地 dev-productivity `0.1.0+codex.20261013130705` 中的 Matt Pocock 技能，整合至 dev-engineering。 |
+| [to-questionnaire](../plugins/dev-engineering/skills/to-questionnaire/SKILL.md) | 本地 dev-productivity `0.1.0+codex.20261013130705` 中的 Matt Pocock 技能，整合至 dev-engineering。 |
+| [wait-what](../plugins/dev-engineering/skills/wait-what/SKILL.md) | 本地 dev-productivity `0.1.0+codex.20261013130705` 中的 Matt Pocock 技能，整合至 dev-engineering。 |
+| [writing-for-agents](../plugins/dev-engineering/skills/writing-for-agents/SKILL.md) | 本地 dev-productivity `0.1.0+codex.20261013130705` 中的 Matt Pocock 技能，整合至 dev-engineering。 |

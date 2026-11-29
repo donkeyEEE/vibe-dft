@@ -14,7 +14,7 @@
 
 ## 按项目固定技能版本
 
-2.1.1 本地发行包包含五个插件，使用 nature-academic-search 替换 literature-review，并加入 dev-engineering；其部分组合流程会调用另行提供的 dev-productivity 技能。2.1.1 仅保存在本地，不公开发布。
+2.1.1 本地发行包包含五个插件，使用 nature-academic-search 替换 literature-review，新增 dev-engineering（含原 dev-productivity 的七个协作技能）。2.1.1 仅保存在本地，不公开发布。
 
 首次安装使用 [2.1.1 整套发行包](releases/vibe-dft-2.1.1.tar.gz) 和 Python 3.11.4 或更新版本。将包下载到当前目录，提取其中的安装器即可安装用户级入口。
 
@@ -30,7 +30,7 @@ tar -xOzf "$archive" "$installer" | python3 - --source "$archive" --user-setup
 python3 ~/.agents/skills/vibe-dft-setup/calc-project/skills/calc-setup/scripts/initialize_project.py --project /path/to/project --version 2.1.1 --source "$archive"
 ```
 
-私有版本须提供本地发行包路径（`--source`）。对于已公开发布的版本，省略 `--source` 即从对应的 `v<版本号>` 标签下载整套包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。
+私有版本须提供本地发行包路径（`--source`）。对于已公开发布的版本，省略 `--source` 即从对应的 `v<版本号>` 标签下载整套包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。已经安装早期 2.1.1 包的项目需按下方的备份与重装方式刷新，以使用合并后的工程技能。
 
 在项目中新开对话，使用 `$calc-project:calc-execute`、`$paper-project:nature-academic-search` 等名称调用。
 项目副本位于 `.agents/skills/vibe-dft/`，其中 `versions.json` 记录整套发行号和包内各插件的版本。

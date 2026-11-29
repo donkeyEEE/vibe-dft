@@ -7,7 +7,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Invoke `$dev-productivity:writing-for-agents` for the writing style guide. Follow [cross-plugin-dependencies.md](../../resources/cross-plugin-dependencies.md) at this invocation point.
+1. Invoke `$dev-engineering:writing-for-agents` for the writing style guide.
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
 
