@@ -32,12 +32,13 @@ tar -xOzf "$archive" "$installer" | python3 - --source "$archive" --user-setup
 python3 ~/.agents/skills/vibe-dft-setup/calc-project/skills/calc-setup/scripts/initialize_project.py --project /path/to/project --version 2.1.1 --source "$archive"
 ```
 
-省略 `--source` 即从对应的 `v<版本号>` 标签下载公开发行包；也可以通过 `--source` 使用本地发行包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。已经安装早期 2.1.1 包的项目需按下方的备份与重装方式刷新，以使用合并后的工程技能。
+省略 `--source` 即从对应的 `v<版本号>` 标签下载公开发行包；也可以通过 `--source` 使用本地发行包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。已经安装早期 2.1.1 包的项目需按下方的备份与重装方式刷新，以使用合并后的工程技能及最新安装导航。
 
 在项目中新开对话，使用 `$calc-project:calc-execute`、`$paper-project:nature-academic-search` 等名称调用。
 项目副本位于 `.agents/skills/vibe-dft/`，其中 `versions.json` 记录整套发行号和包内各插件的版本。
 可以移动整个项目或移除安装来源。重复初始化沿用项目现有文件。升级时将该目录
 移到技能扫描目录之外作备份，再从指定发行版安装；回退时放回原副本。
+安装、版本管理和插件冲突的使用说明可咨询 `$calc-project:ask-lyz`。
 从全局插件安装迁移时，calc-setup 会检查仍启用的同名用户级插件（包括原 dev-productivity），并提醒停用后新开对话，以免选择到全局版本；不会自动修改配置或删除缓存。
 
 日常开发修改 `plugins/` 下的源码。定版时运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的配套插件保存到 `releases/`。每个版本号对应一份固定安装包。

@@ -49,7 +49,7 @@ def test_roster_and_invocation_policy(plugin_root):
 
     assert all(
         f"## {scenario}" in router
-        for scenario in ("插件使用说明", "推荐工作接口", "进度查询")
+        for scenario in ("插件使用说明", "安装与版本使用说明", "推荐工作接口", "进度查询")
     )
     assert "[领域术语](../../resources/project-context.md)" in router
     assert "[字段契约](../../resources/progress-tracker.md)" in router
@@ -59,3 +59,6 @@ def test_roster_and_invocation_policy(plugin_root):
         assert duty in router
     assert "调用 `$dev-engineering:domain-modeling`" in router
     assert "调用 `$show-cot`" in router
+
+    for detail in (".agents/skills/vibe-dft/versions.json", "~/.agents/skills/vibe-dft-setup/versions.json", "--source", "未启用的缓存无需删除", "实际安装与配置由该技能负责"):
+        assert detail in router

@@ -8,6 +8,7 @@
 - 用 `nature-academic-search` 替换 `literature-review`，更新 Spec 调研入口、文献检索说明和契约测试。
 - 移除 Skill Incubator 中的 `nature-response`，整理插件导航、上游来源和历史开发材料。
 - calc-setup 预览和初始化时检查已启用的同名全局插件，并提醒停用以避免版本混用；保留插件缓存，不自动修改用户配置。
+- ask-lyz 增加安装、版本查询、升级、回退及旧插件冲突的使用导航。
 - 生成并公开发布 2.1.1 整套发行包。
 
 ## 2.1 — 2026-11-25
