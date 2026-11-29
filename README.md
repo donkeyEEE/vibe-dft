@@ -14,7 +14,7 @@
 
 ## 按项目固定技能版本
 
-2.1.1 本地发行包包含五个插件，使用 nature-academic-search 替换 literature-review，新增 dev-engineering（含原 dev-productivity 的七个协作技能）。2.1.1 仅保存在本地，不公开发布。
+2.1.1 发行包包含五个插件，使用 nature-academic-search 替换 literature-review，新增 dev-engineering（含原 dev-productivity 的七个协作技能）。2.1.1 为公开发行版本。
 
 首次安装使用 [2.1.1 整套发行包](releases/vibe-dft-2.1.1.tar.gz) 和 Python 3.11.4 或更新版本。将包下载到当前目录，提取其中的安装器即可安装用户级入口。
 
@@ -24,20 +24,21 @@ installer="plugins/calc-project/skills/calc-setup/scripts/install_skills.py"
 tar -xOzf "$archive" "$installer" | python3 - --source "$archive" --user-setup
 ```
 
-新开对话后可直接说“用 calc-setup 按 2.1.1 初始化这个项目，使用本地发行包”，并提供发行包路径。也可用以下命令预览，确认后加 `--apply` 执行。
+如果已安装较旧的用户级 `calc-setup`，先将 `~/.agents/skills/vibe-dft-setup/` 移出技能扫描目录作备份，再运行上述安装命令；旧版安装器不会覆盖已有入口。
+
+新开对话后可直接说“用 calc-setup 按 2.1.1 初始化这个项目”。如需离线安装，提供本地发行包路径。也可用以下命令预览，确认后加 `--apply` 执行。
 
 ```bash
 python3 ~/.agents/skills/vibe-dft-setup/calc-project/skills/calc-setup/scripts/initialize_project.py --project /path/to/project --version 2.1.1 --source "$archive"
 ```
 
-私有版本须提供本地发行包路径（`--source`）。对于已公开发布的版本，省略 `--source` 即从对应的 `v<版本号>` 标签下载整套包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。已经安装早期 2.1.1 包的项目需按下方的备份与重装方式刷新，以使用合并后的工程技能。
+省略 `--source` 即从对应的 `v<版本号>` 标签下载公开发行包；也可以通过 `--source` 使用本地发行包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。已经安装早期 2.1.1 包的项目需按下方的备份与重装方式刷新，以使用合并后的工程技能。
 
 在项目中新开对话，使用 `$calc-project:calc-execute`、`$paper-project:nature-academic-search` 等名称调用。
 项目副本位于 `.agents/skills/vibe-dft/`，其中 `versions.json` 记录整套发行号和包内各插件的版本。
 可以移动整个项目或移除安装来源。重复初始化沿用项目现有文件。升级时将该目录
 移到技能扫描目录之外作备份，再从指定发行版安装；回退时放回原副本。
-从全局插件安装迁移时，在 Codex 中停用其他来源的同名插件，
-再新开对话，以免选择到全局版本。
+从全局插件安装迁移时，calc-setup 会检查仍启用的同名用户级插件（包括原 dev-productivity），并提醒停用后新开对话，以免选择到全局版本；不会自动修改配置或删除缓存。
 
 日常开发修改 `plugins/` 下的源码。定版时运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的配套插件保存到 `releases/`。每个版本号对应一份固定安装包。
 

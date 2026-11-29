@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import fcntl
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -11,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 from urllib.request import urlopen
 
 from install_skills import install
@@ -27,6 +29,26 @@ def version_at(bundle):
     if not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", version):
         raise ValueError(f"Invalid release in {bundle}")
     return version
+
+
+def global_plugin_conflicts(config, plugins):
+    """Report enabled user-level copies of the selected plugins, without modifying them."""
+    names = {path.parent.parent.name for path in plugins.glob("*/.codex-plugin/plugin.json")}
+    if "dev-engineering" in names:
+        names.add("dev-productivity")  # Its skills are now part of dev-engineering.
+    result = {"config": str(config), "status": "checked", "enabled": []}
+    try:
+        with config.open("rb") as stream:
+            entries = tomllib.load(stream).get("plugins", {})
+        result["enabled"] = sorted(
+            identifier for identifier, entry in entries.items()
+            if identifier.partition("@")[0] in names and entry.get("enabled", True) is True
+        )
+    except FileNotFoundError:
+        result["status"] = "no_config"
+    except (OSError, ValueError, AttributeError):
+        result["status"] = "unavailable"
+    return result
 
 
 def library(skill, project, options, apply):
@@ -84,6 +106,9 @@ def initialize(args, agents):
             if json.loads((source / "release.json").read_text())["version"] != version:
                 raise ValueError(f"Archive does not match selected version {version}")
         selected = source / "plugins" / SETUP if source.exists() else agents / USER / SETUP
+        plugins = local / BUNDLE if pinned else source / "plugins"
+        config = Path(os.environ.get("CODEX_HOME", agents.parent / ".codex")) / "config.toml"
+        conflicts = global_plugin_conflicts(config, plugins)
         options = ["--profile", args.profile]
         for key in ("tag", "file"):
             for value in getattr(args, key):
@@ -103,7 +128,7 @@ def initialize(args, agents):
         else:
             plan["setup_instructions"] = (selected / "SKILL.md").read_text()
         return dict(plan, release=version, user_setup=str(agents / USER),
-                    project_skills=str(local / BUNDLE))
+                    project_skills=str(local / BUNDLE), global_plugin_conflicts=conflicts)
 
 
 if __name__ == "__main__":
