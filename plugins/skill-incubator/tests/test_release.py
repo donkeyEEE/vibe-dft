@@ -34,7 +34,7 @@ def test_release_contains_all_incubating_skills(tmp_path: Path) -> None:
     assert prefix + "skills/ppt-master/SKILL.md" in names
     assert prefix + "skills/cangjie-skill/SKILL.md" in names
     assert prefix + "skills/domain-research/SKILL.md" not in names
-    assert prefix + "skills/nature-response/SKILL.md" in names
+    assert prefix + "skills/nature-response/SKILL.md" not in names
     assert prefix + "skills/scholar-evaluation/SKILL.md" in names
     assert prefix + "skills/prl-polishing/SKILL.md" in names
     assert prefix + "skills/prl-polishing/manifest.yaml" in names

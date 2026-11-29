@@ -4,6 +4,7 @@
 
 ## 插件导航
 
+- [dev-engineering](plugins/dev-engineering/skills/README.md)：工程调研、设计、实现、测试与代码审查。
 - [calc-project](plugins/calc-project/)：管理科研计算项目配置、RQ、Spec、整份 Spec 执行、prepared Run 瞬时评审、Issue 调研和计算汇报；`calc-rsi` 整理项目知识、写作素材和本地修订，`domain-research` 维护 RQ 上下文，`ask-lyz` 提供显式插件使用说明与路由辅助，`show-cot` 提供从既有权威记录派生的显式只读执行总览。稳定术语见[插件共享领域词汇](plugins/calc-project/resources/project-context.md)，Run 输入、执行模板和同步工具由 `calc-execute` 所有。
 - [paper-project](plugins/paper-project/)：文献整理、论文与学位论文写作、引用核验和科学图件。研究证据与学术表达任务进入此插件。
 - [osm-project](plugins/osm-project/)：将当前对话中的项目进展整理为草稿，经确认后写入 Obsidian Daily Note。用户要求记录项目日志时进入此插件。
@@ -13,7 +14,7 @@
 
 ## 源码、定版与安装
 
-- 日常维护直接修改 `plugins/<plugin-name>/` 下的技能源码及配套资源。用户要求定版时，运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的四个插件保存为 `releases/vibe-dft-<版本号>.tar.gz`。每个整套版本号对应一份固定安装包，后续定版使用新版本号。
+- 日常维护直接修改 `plugins/<plugin-name>/` 下的技能源码及配套资源。用户要求定版时，运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的配套插件保存为 `releases/vibe-dft-<版本号>.tar.gz`。每个整套版本号对应一份固定安装包，后续定版使用新版本号。
 - 按项目安装时，直接从发行包安装用户级 `calc-setup`。完整项目初始化一次确认项目文件、知识库及技能，用户级 setup 切换到项目所选版本。其余技能与配套资源从同一发行包直接复制到项目根目录下的 `.agents/skills/vibe-dft/`。项目持有独立文件副本，无需 Git 或符号链接。`versions.json` 记录整套发行号和各插件版本。
 - 重复初始化沿用已有项目副本。用户要求升级或回退时，按指定发行版处理该项目。当前发行包、安装命令和迁移步骤见 [README 安装说明](README.md#按项目固定技能版本)。
 - 原版与汉化版在同一 Codex 环境中互斥。沿用用户级 marketplace 安装方式时，从同一来源安装所需插件；切换原版或汉化版时，切换整套来源、重新安装并新建对话。

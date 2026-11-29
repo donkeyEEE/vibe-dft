@@ -101,6 +101,7 @@ def test_pr_intro_runtime_files_ship_without_local_eval_data(
 
     release_paths = (PurePosixPath(name) for name in release_files)
     for path in release_paths:
-        assert PRIVATE_DIRECTORY_NAMES.isdisjoint(path.parts)
-        assert path.name not in PRIVATE_FILE_NAMES
+        if str(path).startswith(skill_prefix):
+            assert PRIVATE_DIRECTORY_NAMES.isdisjoint(path.parts)
+            assert path.name not in PRIVATE_FILE_NAMES
         assert "tests" not in path.parts

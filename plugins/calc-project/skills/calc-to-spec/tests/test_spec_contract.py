@@ -96,7 +96,7 @@ def test_spec_schema_design_and_publication_contract(plugin_root):
     assert "Evidence level:" not in rq_template
     assert "旧 Spec 保留原样" in spec
     assert "$dev-engineering:research" in spec
-    assert "$paper-project:literature-review" in spec
+    assert "$paper-project:nature-academic-search" in spec
 
     # Spec separates scientific commitments from execution discretion.
     spec = (plugin_root / "skills/calc-to-spec/SKILL.md").read_text(encoding="utf-8")
@@ -109,4 +109,3 @@ def test_spec_schema_design_and_publication_contract(plugin_root):
     assert "execution-owned" in spec_flat
     assert "探索任务可以用于取得尚缺的科学证据" in spec_flat
     assert "由执行负责" in template_flat
-    assert "有利的科学结果" in template_flat

@@ -22,7 +22,6 @@ def check_skill_incubator_owns_expected_skills() -> None:
     }
     assert skill_names == {
         "cangjie-skill",
-        "nature-response",
         "paper2ppt",
         "ppt-master",
         "prl-polishing",
@@ -36,7 +35,6 @@ def check_skill_incubator_owns_expected_skills() -> None:
 def check_paper_project_no_longer_owns_incubator_skills() -> None:
     for skill_name in (
         "cangjie-skill",
-        "nature-response",
         "paper2ppt",
         "ppt-master",
         "prl-polishing",
@@ -106,7 +104,7 @@ def check_repository_navigation_exposes_skill_incubator() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     paper_readme = (PAPER / "README.md").read_text(encoding="utf-8")
     assert "plugins/skill-incubator/" in agents
-    assert "skill-incubator@vibe-dft" in readme
+    assert "[skill-incubator](plugins/skill-incubator/)" in readme
     assert "plugins/skill-incubator/skills/paper2ppt/SKILL.md" in readme
     assert "plugins/skill-incubator/skills/ppt-master/SKILL.md" in readme
     assert "plugins/skill-incubator/skills/prl-polishing/SKILL.md" in readme

@@ -30,7 +30,7 @@ Spec 的当前科学设计。自动设计可自主发布；协作设计须在具
  [NAMD](references/backends/namd.md)、[磁性链](references/backends/magnetic.md)、
  [能量映射](references/backends/energy-mapping.md)或[Wannier90](references/backends/wannier90.md)。
  模板提供实现基线，不提供科学数值。证据不足时自主选择 `$dev-engineering:research`
- （定向 Markdown 暂存独立 `/tmp` 路径）或 `$paper-project:literature-review`
+ （定向 Markdown 暂存独立 `/tmp` 路径）或 `$paper-project:nature-academic-search`
  （保存至项目 `.research/outputs/` 下唯一 Markdown 路径）。Spec 引用实际采用的可核对原始来源。
 2. **选择设计模式。** 定位目标后，在开始设计时询问本次模式；已明确回答的事项沿用，不重复询问。
  选择只用于本次设计，不写入 `RQ.md`、Spec 或其他持久记录；下一份 Spec 重新选择，

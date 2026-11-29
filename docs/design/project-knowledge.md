@@ -203,11 +203,11 @@ Issue 调查历史与历史 Run 证据保持各自职责，知识提炼不替代
 | calc-execute、calc-review、calc-ssh | 参数/操作/诊断知识及项目模板外移；输入身份、评审门禁、同步及工具契约保留，更新真实渲染和校验消费者。 |
 | calc-issue、calc-report、show-cot、ask-lyz | 新目录、来源引用与 RSI 衔接；保持 Issue、汇报和派生视图权威边界。 |
 | get-zotero、liteparse | 独立可复用操作经验进入工具知识，CLI、附件覆盖、授权及 artifact 契约保留。 |
-| citation-validator、literature-review | 引用判断与写作素材留所属 skill；literature-review 检索策略继续在项目 knowledge，稳定字段、证据和交付接口保留。 |
+| citation-validator、nature-academic-search | 引用核验、检索工作流与格式转换资料留所属 skill。既有项目 knowledge 中的数据库检索指南继续作为项目资料使用。 |
 | pr-intro、big-paper-helper、prl-figure | 写作/图件方法、案例、模板及原生图稿留所属 skill，恢复本地路由；项目成果仍进 outputs。 |
 | yuanzhuo-skill | 按用户后续明确约束保持全部内容不变；不迁出人物素材、不改接索引或编排协议。 |
 | log2ob | 日期、草稿确认及写入工具契约保留；若有独立复用记录方法则提炼，允许无知识迁出。 |
-| prl-polishing、nature-response、scholar-evaluation | 写作/评价方法、素材及模板留所属 skill；项目写作工作区和用户补充资料继续保留。 |
+| prl-polishing、scholar-evaluation | 写作/评价方法、素材及模板留所属 skill；项目写作工作区和用户补充资料继续保留。 |
 | paper2ppt、ppt-master | 按用户后续要求，PPT 专用方法与素材保留在所属 skill；只核对项目文档/成果交接，不迁出或复制素材。 |
 | cangjie-skill | 保持现状，不恢复冻结流程或修改其 legacy 内容。 |
 

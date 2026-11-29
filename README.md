@@ -1,6 +1,6 @@
 # vibe-dft-auto
 
-这个仓库维护科研计算、学术写作和项目日志相关的 Codex 插件。四个插件分别发布，各自的 skill、脚本、模板和参考资料放在 `plugins/<plugin-name>/` 下。插件市场名称仍是 `vibe-dft`。
+这个仓库维护科研计算、学术写作、项目日志和软件工程相关的 Codex 插件。各插件可独立安装，各自的 skill、脚本、模板和参考资料放在 `plugins/<plugin-name>/` 下。插件市场名称仍是 `vibe-dft`。
 
 ## 插件
 
@@ -9,36 +9,41 @@
 | [calc-project](plugins/calc-project/) | 科研计算的 RQ、术语、Spec、执行和作业监控 | 配置项目、维护 RQ 上下文、设计 Spec、推进 Run、监控 PBS 作业、提交前评审 |
 | [paper-project](plugins/paper-project/) | 文献证据和学术写作 | 整理文献、核查引用、写作与制作科学图件 |
 | [osm-project](plugins/osm-project/) | Obsidian 项目日志 | 将当前会话的进展整理为项目日志 |
-| [skill-incubator](plugins/skill-incubator/) | 尚未形成独立插件边界的通用 skill | 论文润色、演示文稿、学术评价与修回材料 |
+| [skill-incubator](plugins/skill-incubator/) | 尚未形成独立插件边界的通用 skill | 论文润色、演示文稿与学术评价 |
+| [dev-engineering](plugins/dev-engineering/skills/README.md) | 软件工程与一手来源调研 | 设计 Spec、实施、调试、测试与代码审查 |
 
 ## 按项目固定技能版本
 
-首次安装使用 [2.1 整套发行包](releases/vibe-dft-2.1.tar.gz) 和 Python 3.11.4 或更新版本。将包下载到当前目录，提取其中的安装器即可安装用户级入口。
+2.1.1 本地发行包包含五个插件，使用 nature-academic-search 替换 literature-review，并加入 dev-engineering；其部分组合流程会调用另行提供的 dev-productivity 技能。2.1.1 仅保存在本地，不公开发布。
+
+首次安装使用 [2.1.1 整套发行包](releases/vibe-dft-2.1.1.tar.gz) 和 Python 3.11.4 或更新版本。将包下载到当前目录，提取其中的安装器即可安装用户级入口。
 
 ```bash
-archive="$PWD/vibe-dft-2.1.tar.gz"
+archive="$PWD/vibe-dft-2.1.1.tar.gz"
 installer="plugins/calc-project/skills/calc-setup/scripts/install_skills.py"
 tar -xOzf "$archive" "$installer" | python3 - --source "$archive" --user-setup
 ```
 
-新开对话后可直接说“用 calc-setup 按 2.1 初始化这个项目”。也可用以下命令预览，确认后加 `--apply` 执行。
+新开对话后可直接说“用 calc-setup 按 2.1.1 初始化这个项目，使用本地发行包”，并提供发行包路径。也可用以下命令预览，确认后加 `--apply` 执行。
 
 ```bash
-python3 ~/.agents/skills/vibe-dft-setup/calc-project/skills/calc-setup/scripts/initialize_project.py --project /path/to/project --version 2.1 --source "$archive"
+python3 ~/.agents/skills/vibe-dft-setup/calc-project/skills/calc-setup/scripts/initialize_project.py --project /path/to/project --version 2.1.1 --source "$archive"
 ```
 
-标签 `v<版本号>` 发布后，省略 `--source` 即从该标签下载整套包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。
+私有版本须提供本地发行包路径（`--source`）。对于已公开发布的版本，省略 `--source` 即从对应的 `v<版本号>` 标签下载整套包。用户级 setup 随选定版本切换。再次初始化默认沿用项目版本。
 
-在项目中新开对话，使用 `$calc-project:calc-execute`、`$paper-project:literature-review` 等名称调用。
-项目副本位于 `.agents/skills/vibe-dft/`，其中 `versions.json` 记录整套发行号和四个插件各自的版本。
+在项目中新开对话，使用 `$calc-project:calc-execute`、`$paper-project:nature-academic-search` 等名称调用。
+项目副本位于 `.agents/skills/vibe-dft/`，其中 `versions.json` 记录整套发行号和包内各插件的版本。
 可以移动整个项目或移除安装来源。重复初始化沿用项目现有文件。升级时将该目录
 移到技能扫描目录之外作备份，再从指定发行版安装；回退时放回原副本。
-从全局插件安装迁移时，在 Codex 中停用原有的四个插件及旧市场中的同名插件，
+从全局插件安装迁移时，在 Codex 中停用其他来源的同名插件，
 再新开对话，以免选择到全局版本。
 
-日常开发修改 `plugins/` 下的源码。定版时运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的四个插件保存到 `releases/`。每个版本号对应一份固定安装包。
+日常开发修改 `plugins/` 下的源码。定版时运行 `python3 tools/build_skill_release.py <版本号>`，将当前工作树中的配套插件保存到 `releases/`。每个版本号对应一份固定安装包。
 
 ## Skills
+
+各技能的上游、方法参考和本地演变见[技能参考来源](docs/skill-sources.md)。
 
 每个插件的 `skills/*/SKILL.md` 构成其 skill 列表。下表链接到各 skill 的说明文件。仅限显式调用的 skill 会在 `agents/openai.yaml` 中关闭自动选择。
 
@@ -108,7 +113,7 @@ $calc-project:calc-execute 推进 SPEC-001 中当前可执行的 Task 和 Run。
 | Skill | 用途 |
 | --- | --- |
 | [get-zotero](plugins/paper-project/skills/get-zotero/SKILL.md) | 读取 Zotero 题录及全部文献附件，按用户授权维护元数据、分类、笔记和附件等。 |
-| [literature-review](plugins/paper-project/skills/literature-review/SKILL.md) | 从 Web 或指定 Zotero 分类检索证据并生成 Markdown 文献综述。 |
+| [nature-academic-search](plugins/paper-project/skills/nature-academic-search/SKILL.md) | 多源检索、引文核验、严格他引审计，并按需从 Web 或指定 Zotero 分类整理文献证据。 |
 | [liteparse](plugins/paper-project/skills/liteparse/SKILL.md) | 提取 PDF、Office 文档和图片的文字与版面坐标，支持 OCR 和页面渲染。 |
 | [citation-validator](plugins/paper-project/skills/citation-validator/SKILL.md) | 检查 Word 稿件中的引用是否支持对应论断，并结合 Zotero 文献评估支持程度。 |
 | [pr-intro](plugins/paper-project/skills/pr-intro/SKILL.md) | 撰写或重构以证据为基础的 Physical Review 论文引言。 |
@@ -127,7 +132,6 @@ $calc-project:calc-execute 推进 SPEC-001 中当前可执行的 Task 和 Run。
 | Skill | 用途 |
 | --- | --- |
 | [cangjie-skill](plugins/skill-incubator/skills/cangjie-skill/SKILL.md) | Cangjie 资源蒸馏工作流正在重新设计期间的显式入口。 |
-| [nature-response](plugins/skill-incubator/skills/nature-response/SKILL.md) | 起草、审查或修订 Nature 风格的审稿回复、rebuttal、修回信和 LaTeX 模板。 |
 | [paper2ppt](plugins/skill-incubator/skills/paper2ppt/SKILL.md) | 将论文、预印本、文章或阅读笔记整理为以证据为主线的中文演示文稿。 |
 | [ppt-master](plugins/skill-incubator/skills/ppt-master/SKILL.md) | 创建、填充、重建或增强可编辑的 PPTX 演示文稿。 |
 | [prl-polishing](plugins/skill-incubator/skills/prl-polishing/SKILL.md) | 按 PRL 风格润色、重构或翻译科学文本，保留证据边界，不补充未经给出的内容。 |

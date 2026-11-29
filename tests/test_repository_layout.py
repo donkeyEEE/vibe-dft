@@ -9,21 +9,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_PLUGINS = (
     "calc-project",
+    "dev-engineering",
     "osm-project",
     "paper-project",
     "skill-incubator",
 )
 EXPECTED_CALC_SKILLS = (
-    "ask-lyz",
-    "calc-setup",
-    "calc-rq",
-    "domain-research",
-    "calc-to-spec",
-    "calc-execute",
-    "calc-issue",
-    "calc-report",
-    "calc-review",
-    "show-cot",
+    'ask-lyz',
+    'calc-setup',
+    'calc-rsi',
+    'calc-rq',
+    'domain-research',
+    'calc-to-spec',
+    'calc-execute',
+    'calc-ssh',
+    'calc-issue',
+    'calc-report',
+    'calc-review',
+    'show-cot',
 )
 FORBIDDEN_DIRS = {".pytest_cache", "__pycache__", ".worktrees", ".scratch", "dist"}
 def check_required_repository_layout_exists() -> None:
@@ -40,24 +43,9 @@ def check_required_repository_layout_exists() -> None:
     assert (
         ROOT / "plugins" / "skill-incubator" / "skills" / "prl-polishing" / "SKILL.md"
     ).is_file()
-    assert (
-        calc
-        / "skills"
-        / "calc-execute"
-        / "assets"
-        / "templates"
-        / "common"
-        / "run.sh.template"
-    ).is_file()
-    assert (
-        calc
-        / "skills"
-        / "calc-execute"
-        / "assets"
-        / "templates"
-        / "wannier90"
-        / "run.pbs.template"
-    ).is_file()
+    seed = calc / "skills/calc-setup/assets/initial-library/knowledge"
+    assert (seed / "common-run.sh.template").is_file()
+    assert (seed / "wannier90-run.pbs.template").is_file()
     assert not (paper / "skills" / "prl-shared").exists()
     assert not (calc / "skills" / "calc-skill-distillation").exists()
     assert not (ROOT / "research-knowledge").exists()
@@ -65,7 +53,7 @@ def check_required_repository_layout_exists() -> None:
 
 def check_each_plugin_has_a_valid_manifest() -> None:
     tracked_manifests = subprocess.run(
-        ["git", "ls-files", "plugins/*/.codex-plugin/plugin.json"],
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "plugins/*/.codex-plugin/plugin.json"],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -90,13 +78,12 @@ def check_each_plugin_has_a_valid_manifest() -> None:
             encoding="utf-8"
         )
     )
-    calc_entry = next(
-        entry for entry in marketplace["plugins"] if entry["name"] == "calc-project"
-    )
-    assert calc_entry["source"] == {
-        "source": "local",
-        "path": "./plugins/calc-project",
-    }
+    assert {entry["name"] for entry in marketplace["plugins"]} == set(EXPECTED_PLUGINS)
+    for entry in marketplace["plugins"]:
+        assert entry["source"] == {
+            "source": "local",
+            "path": f"./plugins/{entry['name']}",
+        }
 
 
 def check_each_plugin_has_skills() -> None:
@@ -109,7 +96,7 @@ def check_each_plugin_has_skills() -> None:
 
 
 def check_removed_engineering_plugins_are_absent() -> None:
-    for name in ("matt-skills", "dev-engineering", "dev-productivity"):
+    for name in ("matt-skills", "dev-productivity"):
         assert not (ROOT / "plugins" / name).exists()
 
 
@@ -144,9 +131,9 @@ def check_repository_does_not_track_generated_caches() -> None:
 
 def check_root_context_covers_units_and_dependencies() -> None:
     context = (ROOT / "CONTEXT.md").read_text(encoding="utf-8")
-    for plugin in ("calc-project", "osm-project", "paper-project", "skill-incubator"):
+    for plugin in EXPECTED_PLUGINS:
         assert f"plugins/{plugin}" in context
-    assert "Skill roster" in context
+    assert "调用策略" in context
     assert "skill-owned resource" in context
     assert "plugin-shared resource" in context
     assert "plugins/paper-project/resources" not in context

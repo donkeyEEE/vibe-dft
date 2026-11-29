@@ -1,6 +1,8 @@
 # vibe-dft 开发上下文
 
-本仓库集中维护四个 Codex 插件。插件发布单元位于 `plugins/`；资源优先与 owning skill 共置，只有多 skill 实际消费的资源进入插件级 `resources/`。
+**VD** 是本项目 **vibe-dft** 的简称。
+
+本仓库集中维护五个 Codex 插件。插件发布单元位于 `plugins/`；资源优先与 owning skill 共置，只有多 skill 实际消费的资源进入插件级 `resources/`。
 
 ## 插件导航
 
@@ -195,6 +197,10 @@ _Avoid_: ask-dnk（当前名称）
 关键索引词，完整定义以[插件共享领域术语](plugins/calc-project/resources/project-context.md)为准：计算项目、计算项目结构、数据根、计算线、RQ、Spec、计算任务、运行、计算归属树（COT）、进展报告、计算汇报、汇报源数据、Run-local inputs、计算模板、项目计算模板、插件计算模板。
 
 
+## Dev Engineering
+
+`plugins/dev-engineering` 提供工程工作流，Calc 技能通过 `$dev-engineering:research` 委派定向调研。各工程技能的入口见[技能说明](plugins/dev-engineering/skills/README.md)。
+
 ## Paper Project
 
 `plugins/paper-project` 面向学术研究与论文工作；写作方法、模板、图件素材、核心流程与自带工具均与 consuming skill 共置，不保留 Paper 插件级 `resources/`。阅读/OCR 等已迁入 knowledge 的工具知识继续使用项目版本。domain-research 的写作指南及用户积累的补充材料可从项目 `.research/writing-materials/` 读取。
@@ -208,7 +214,7 @@ _Avoid_: 应用技术授权、Always Allow
 _Avoid_: 变更批准、任意文献修改授权
 
 **文献综述来源模式（Literature Review Source Mode）**:
-`literature-review` 单次运行所采用的证据入口。Web 模式是未指定来源时的默认入口；Zotero 模式递归使用用户指定分类及全部子分类；只有用户明确要求时才同时采用两者组成混合模式。来源模式决定本次可纳入的文献边界，不代表正式系统综述的可复现检索协议。
+`nature-academic-search` 整理文献综述时采用的证据入口。Web 模式是未指定来源时的默认入口；Zotero 模式递归使用用户指定分类及全部子分类；只有用户明确要求时才同时采用两者组成混合模式。来源模式决定本次可纳入的文献边界，不代表正式系统综述的可复现检索协议。
 _Avoid_: 数据库类型、检索策略、系统综述模式
 
 **遮蔽续写测试（Masked Continuation Evaluation）**:

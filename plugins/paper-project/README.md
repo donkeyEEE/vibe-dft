@@ -5,6 +5,7 @@ Codex 插件。插件中的技能通过 `paper-project:<skill-name>` 命名空�
 
 ## 主要技能
 
+- [nature-academic-search](skills/nature-academic-search/SKILL.md)：多源文献检索、引文核验、他引审计和综述取证。
 - `big-paper-helper`：规划、起草、修改和审计材料计算类中文博士论文。
 - [pr-intro](skills/pr-intro/SKILL.md)：撰写或重构以证据为基础的 Physical Review 论文引言。
 - `prl-figure`：创建、修改和审查投稿级科学图件。

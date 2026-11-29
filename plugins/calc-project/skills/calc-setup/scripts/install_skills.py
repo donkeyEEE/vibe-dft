@@ -21,7 +21,6 @@ def install(source, agents, setup_only):
             print(f"沿用已有技能 {destination}", file=sys.stderr)
             return
         raise SystemExit(f"目标已存在，请检查 {destination}")
-    packages = ("calc-project",) if setup_only else PLUGINS
     agents.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=agents) as temporary:
         stage = Path(temporary) / "bundle"
@@ -39,6 +38,10 @@ def install(source, agents, setup_only):
         release = source / "release.json"
         if release.is_file():
             versions["release"] = json.loads(release.read_text())["version"]
+        packages = ("calc-project",) if setup_only else PLUGINS
+        # Earlier pinned releases contain only the original four plugins.
+        if not setup_only and (source / "plugins/dev-engineering").exists():
+            packages = (*packages, "dev-engineering")
         for package in packages:
             root = source / "plugins" / package
             manifest = root / ".codex-plugin/plugin.json"
@@ -49,6 +52,10 @@ def install(source, agents, setup_only):
             shutil.copy2(manifest, output / ".codex-plugin/plugin.json")
             if (root / "resources").is_dir():
                 shutil.copytree(root / "resources", output / "resources", ignore=IGNORE)
+            if package == "dev-engineering":
+                shutil.copy2(root / "LICENSE", output / "LICENSE")
+                (output / "skills").mkdir()
+                shutil.copy2(root / "skills/README.md", output / "skills/README.md")
             entries = sorted((root / "skills").glob("*/SKILL.md"))
             if not entries or (package == "calc-project" and not
                                (root / "skills/calc-setup/SKILL.md").is_file()):
