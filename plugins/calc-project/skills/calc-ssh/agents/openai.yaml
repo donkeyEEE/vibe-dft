@@ -1,4 +1,4 @@
 interface:
   display_name: "Calc SSH"
-  short_description: "检查集群文件并预览、上传、下载和恢复同步"
+  short_description: "连接集群、检查与同步文件，支持 WSL 经 Windows VPN 转发"
   default_prompt: "$calc-ssh 检查或同步指定计算 Task 的集群文件。"

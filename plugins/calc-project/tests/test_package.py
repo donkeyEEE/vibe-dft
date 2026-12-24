@@ -36,6 +36,10 @@ REQUIRED_DT005_ASSETS = {
     "skills/calc-execute/references/calculation-troubleshooting.md",
     "skills/calc-execute/scripts/probe-run-environment.sh",
     "skills/calc-ssh/scripts/sync/sync_calc_data.py",
+    "skills/calc-ssh/scripts/windows_relay.py",
+    "skills/calc-ssh/scripts/windows-relay.ps1",
+    "skills/calc-ssh/references/windows-relay.md",
+    "skills/calc-execute/references/mu01-torque.md",
     "skills/calc-execute/scripts/vasp/compare_incar_parameters.sh",
     "skills/calc-setup/assets/initial-library/knowledge/vasp-plot_vasp_band.py",
     "skills/calc-setup/assets/initial-library/knowledge/wannier90-vest2.py",
@@ -89,6 +93,10 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
     assert REQUIRED_DT005_ASSETS <= set(names)
     assert REQUIRED_DT005_ASSETS <= set(builder.REQUIRED_DT005_ASSETS)
     assert {
+        'skills/calc-ao/scripts/candidate_keys.py',
+        'skills/calc-ao/references/maintenance.md',
+        'skills/calc-ao/references/query.md',
+        'skills/calc-ao/references/ontology-maintenance.md',
         'skills/calc-rsi/scripts/knowledge_ab.py',
         'skills/calc-rsi/references/knowledge-ab-evaluation.md',
     } <= set(names)
@@ -137,6 +145,7 @@ def test_runtime_package_inventory_round_trip_cli_and_workflow_metadata(plugin_r
         "ask-lyz",
         "calc-setup",
         "calc-rsi",
+        "calc-ao",
         "calc-rq",
         "domain-research",
         "calc-to-spec",
@@ -210,7 +219,7 @@ def test_runtime_package_rejects_invalid_sources_and_preserves_existing_outputs(
         ("file", "skills/calc-rq/NOTES.md", "unknown"),
         ("symlink", "skills/calc-execute/scripts/fingerprint-link.py", "symlink"),
         ("stale", "skills/calc-rq/SKILL.md", "absolute resource"),
-        ("file", "skills/calc-execute/assets/templates/vasp/CHGCAR", "scientific output"),
+        ("file", "skills/calc-ao/scripts/CHGCAR", "scientific output"),
     ]
     for index, (kind, relative, error) in enumerate(cases):
         copy = _copy_plugin(plugin_root, tmp_path / str(index))

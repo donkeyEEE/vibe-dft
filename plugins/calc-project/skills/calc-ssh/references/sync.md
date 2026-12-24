@@ -13,6 +13,8 @@ exclude:
 
 映射恰有 `local`、`server` 和 `exclude`。`local` 相对于项目根，`exclude` 是安全相对 glob 模式列表。`server` 由明确 SSH 主机和绝对 Task 根路径组成；路径组件仅使用可移植字母、数字、`.`、`_` 和 `-`，不允许 shell 操作符、替换、通配符、空白或独立的 `.`、`..` 组件。文件只配置同步工具；Spec 保持 Task 与 Run 状态权威。
 
+WSL 经 Windows VPN 访问 mu01 时，按[Windows 转发](windows-relay.md)包装下列远程命令，离线 validate 可直接执行。
+
 使用准确的 Task 根配置路径：
 
 ```bash

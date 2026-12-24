@@ -1,6 +1,6 @@
 ---
 name: calc-execute
-description: 执行一个选定的 ready 或 active Calc Project Spec，完成其 Runs 的准备、评审、提交、跟踪、同步与验收。
+description: 查询集群资源和作业、诊断排队原因，或执行选定的 ready 或 active Calc Project Spec，自动选队并完成 Run 准备、评审、提交、跟踪、同步与验收。
 ---
 
 # Calc Execute
@@ -17,6 +17,8 @@ Run 执行、任务验收和 Spec 闭包。
 交回 `$calc-rq` 或 `$calc-to-spec`，继续以当前生效的 Spec 为验收依据。
 
 ## 工作流
+
+仅查资源或作业时，通过 `$calc-ssh` 连接，按 [PBS 调度](references/pbs.md)只读查询并汇报，无需 Spec。
 
 1. 按[项目资料协议](../../resources/project-library.md)定位并阅读本次相关方法和来源。
    解析执行前沿。读取选定 Spec、每个已声明 Task 与已记录 Run，以及本次调用相关的调度器、
@@ -36,8 +38,8 @@ Run 执行、任务验收和 Spec 闭包。
    它把已直接确定的执行错误路由到[简单纠错](references/simple-correction.md)，随后选择合格的
    current Run 修复，或仅在方案选定后创建新 Run。无异常的 Task 则创建新 Run。
 3. 阅读[项目资产物化](references/project-assets.md)，选择已读取的项目模板/脚本并记录源路径与摘要。
-   阅读 [Run 准备](references/run-preparation.md)，结合 [PBS 执行](references/pbs.md)和适用的
-   backend 参考资料准备选定 Run。若稳定项目配置必须变更，先加载 `$calc-setup` 并通过该工作流修改。
+   PBS 作业按 [PBS 调度](references/pbs.md)自动选队。结合
+   [Run 准备](references/run-preparation.md)和适用的 backend 参考资料准备选定 Run。若稳定项目配置必须变更，先加载 `$calc-setup` 并通过该工作流修改。
    未解决的软件用法视为异常 Task，并回到计算故障排查；该分支负责所有 `$dev-engineering:research` 调用。
 4. 验证 prepared Run：核对输入与 Spec 的科学设置、上游来源、目标环境和资源，运行适用的验证命令，
    取得完整输入摘要。简单 Run，或有已完成的类似任务可供参考且当前差异已明确的 Run，验证通过后
@@ -47,7 +49,7 @@ Run 执行、任务验收和 Spec 闭包。
    完整且仍有效的结论直接沿用。解决发现；输入、上游来源或环境变更后重新验证，并按当前情况
    决定是否需要评审。验证通过、所需评审通过，且提交前复核输入和环境仍一致时自主提交；
    遵守用户明确给出的提交、并发或资源边界。
-5. 提交后记录调度器响应，并将 Spec 的 Run 行更新为 `submitted`。阅读[远程完成]
+5. 提交后记录调度器响应，并将 Spec 的 Run 行更新为 `submitted`，回读作业状态。阅读[远程完成]
    (references/remote-completion.md)；需要等待异步作业并恢复本次执行时启动 Calculation Monitor。
    需要检查或传输远端文件时，交由 `$calc-ssh` 执行；同步结果用于本流程时，再按实际情况和下列定义选择 Run 状态。
 6. 验收 Task、变更其 current Run、传播失效或关闭 Spec 时，阅读[任务推进]

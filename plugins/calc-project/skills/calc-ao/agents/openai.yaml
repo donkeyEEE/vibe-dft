@@ -1,0 +1,4 @@
+interface:
+  display_name: "Calc AO"
+  short_description: "核对与同步科研 AO 项目记录，查询跨项目计算证据、导出材料结构及按授权维护术语库"
+  default_prompt: "$calc-ao 对照本地 Spec 检查科研 AO 的记录差异，仅预览同步计划。"

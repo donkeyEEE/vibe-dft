@@ -18,6 +18,7 @@ EXPECTED_CALC_SKILLS = (
     'ask-lyz',
     'calc-setup',
     'calc-rsi',
+    'calc-ao',
     'calc-rq',
     'domain-research',
     'calc-to-spec',

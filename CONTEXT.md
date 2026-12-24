@@ -18,7 +18,7 @@ Skill 是否允许 Codex 隐式选择的运行时策略；默认允许隐式调�
 ## 参考项目术语
 
 **AICC**：
-本仓库中对 [AI-Computational-Chemist 项目](reference/AI-Computational-Chemist/)的代指。
+本仓库中对 AI-Computational-Chemist 项目（本地参考目录 `reference/AI-Computational-Chemist/`）的代指。
 
 ## 项目本地知识与资产分类
 
@@ -55,7 +55,7 @@ _Avoid_: 执行模板和脚本（作为分类名称）
 **知识 A/B 测试（Knowledge A/B Test）**：
 让 A、B 分别使用完整的项目知识快照完成同一批 AB测试案例，比较候选包带来的行为差异。
 A 使用候选包应用前的快照，B 使用应用后的快照；两份快照只因该候选包而不同。
-具体任务、隔离、评审和收录规则见[知识 A/B 设计地图](.scratch/knowledge-ab-simulation/map.md)
+具体任务、隔离、评审和收录规则见本地知识 A/B 设计地图 `.scratch/knowledge-ab-simulation/map.md`。
 及[实施 Spec](docs/specs/knowledge-ab-evaluation.md)。
 
 **AB测试案例（A/B Test Case）**：
