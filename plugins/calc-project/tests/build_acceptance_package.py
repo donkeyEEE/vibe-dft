@@ -31,6 +31,16 @@ SKILL_NAMES = (
 )
 
 REQUIRED_DT005_ASSETS = (
+    "skills/calc-ao/scripts/launch.py",
+    "skills/calc-ao/scripts/ao.py",
+    "skills/calc-ao/scripts/model.py",
+    "skills/calc-ao/requirements.txt",
+    "skills/calc-ao/ontology/research.yaml",
+    "skills/calc-ao/frontend/index.html",
+    "skills/calc-ao/frontend/app.js",
+    "skills/calc-ao/frontend/style.css",
+    "skills/calc-ao/frontend/vue.js",
+    "skills/calc-ao/frontend/VUE-LICENSE.txt",
     "skills/calc-setup/scripts/verify_cluster_profile.sh",
     "skills/calc-setup/assets/initial-library/knowledge/common-run.sh.template",
     "skills/calc-setup/assets/initial-library/knowledge/vasp-cluster-env.sh.template",
@@ -246,7 +256,10 @@ def runtime_files(plugin_root: Path) -> list[Path]:
     files: list[Path] = [manifest, *resources]
     for name in SKILL_NAMES:
         skill_root = skills_root / name
-        _validate_exact_entries(skill_root, _SKILL_ENTRIES, f"skill {name}")
+        extra = {"frontend", "ontology", "requirements.txt"} if name == "calc-ao" else set()
+        _validate_exact_entries(skill_root, _SKILL_ENTRIES | extra, f"skill {name}")
+        if name == "calc-ao":
+            files.append(skill_root / "requirements.txt")
         skill_file = skill_root / "SKILL.md"
         metadata_file = skill_root / "agents" / "openai.yaml"
         required_metadata.extend((skill_file, metadata_file))
@@ -257,7 +270,7 @@ def runtime_files(plugin_root: Path) -> list[Path]:
             _validate_exact_entries(
                 agents_root, {"openai.yaml", "__pycache__"}, f"skill {name} agents"
             )
-        for directory in _RUNTIME_DIRECTORIES:
+        for directory in (*_RUNTIME_DIRECTORIES, *sorted(extra - {"requirements.txt"})):
             root = skill_root / directory
             if not root.exists():
                 continue

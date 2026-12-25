@@ -9,7 +9,7 @@ import sys
 import pytest
 
 
-SCRIPTS = Path(__file__).resolve().parents[2] / "skills/pr-intro/scripts"
+SCRIPTS = Path(__file__).resolve().parents[2] / "skills/prl-writing/scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 

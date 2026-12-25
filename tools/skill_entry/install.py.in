@@ -1,0 +1,39 @@
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tarfile
+import tempfile
+
+archive, project = map(Path, sys.argv[1:])
+if not project.is_dir():
+    raise SystemExit("Choose an existing project directory")
+dest = project / "vibe-dft-@VERSION@"
+if dest.exists() or dest.is_symlink():
+    raise SystemExit(f"Already exists: {dest}")
+with archive.open("rb") as data:
+    if hashlib.file_digest(data, "sha256").hexdigest() != "@SHA256@":
+        raise SystemExit("SHA256 mismatch")
+    data.seek(0)
+    with tempfile.TemporaryDirectory(dir=project) as tmp:
+        root = Path(tmp) / "bundle"
+        with tarfile.open(fileobj=data, mode="r:gz") as bundle:
+            bundle.extractall(root, filter="data")
+        if json.loads((root / "release.json").read_text())["version"] != "@VERSION@":
+            raise SystemExit("Wrong version")
+        entries = list(root.glob("plugins/*/skills/*/SKILL.md"))
+        if len(entries) != int("@COUNT@"):
+            raise SystemExit("Incomplete bundle")
+        sys.path.insert(0, str(root / "plugins/calc-project/skills/calc-setup/scripts"))
+        sys.dont_write_bytecode = True
+        from install_skills import install_project_agent, register_skills
+
+        paths = sorted({Path(dest.name) / skill.parents[1].relative_to(root) for skill in entries})
+        root.rename(dest)
+        try:
+            register_skills(project / ".agents/skills.json", paths)
+        except Exception:
+            dest.rename(root)
+            raise
+        install_project_agent(dest / "plugins", project)
+print(dest, len(entries))

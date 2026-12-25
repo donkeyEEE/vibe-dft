@@ -66,7 +66,7 @@ _Avoid_: <需要避免的别名或易混用法>
 
 ## 记录与决策边界
 
-项目共用概念及项目根 `CONTEXT.md` 交 `$dev-engineering:domain-modeling` 维护；
+仅在用户显式指定时使用 `$dev-engineering:domain-modeling` 维护项目根 `CONTEXT.md` 中的共用概念。
 本技能指导机制解释、关键比较、证据选择、验证投入与研究条件，
 将建议及依据交回所在 Calc 工作流，按其设计模式和授权规则采纳并记录。
 `RQ-CONTEXT.md` 只保存已确认的术语；科学假设、设计决策、验收要求和结论写入对应研究记录。

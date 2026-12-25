@@ -28,7 +28,7 @@
 | [get-zotero](../plugins/paper-project/skills/get-zotero/SKILL.md) | 从 Paper Project 的 zo2notes 拆出；后续扩充见 [Zotero 授权设计](adr/0022-extend-get-zotero-with-authorized-writes.md)。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/0d55d0f39114f00797d39ca53d519221baee1a3d) |
 | [liteparse](../plugins/paper-project/skills/liteparse/SKILL.md) | 技能署名 K-Dense Inc.；所封装的解析工具来自 [run-llama/liteparse](https://github.com/run-llama/liteparse)。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
 | [nature-academic-search](../plugins/paper-project/skills/nature-academic-search/SKILL.md) | [nature-skills / nature-academic-search](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-academic-search)，以本项目已有副本为导入基线，VD 增补 Calc 交接和 Zotero 综述取证。 |
-| [pr-intro](../plugins/paper-project/skills/pr-intro/SKILL.md) | VD 的 Physical Review 引言工作流，参考项目整理的引言样本与[遮蔽续写评估设计](adr/0008-keep-pr-intro-optimization-with-its-owning-skill.md)。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/b6ec8526d64fe4132a354623d9e188d16f43e2f1) |
+| [prl-writing](../plugins/paper-project/skills/prl-writing/SKILL.md) | VD 的 Physical Review 引言工作流，参考项目整理的引言样本与[遮蔽续写评估设计](adr/0008-keep-pr-intro-optimization-with-its-owning-skill.md)。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/b6ec8526d64fe4132a354623d9e188d16f43e2f1)。润色流程参考 [nature-skills / nature-polishing](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-polishing)，由 Paper Project 改编为物理论文润色流程后迁入 Incubator。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
 | [prl-figure](../plugins/paper-project/skills/prl-figure/SKILL.md) | [nature-skills / nature-figure](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-figure) 的图件工作流，经 Paper Project 改编。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
 | [yuanzhuo-skill](../plugins/paper-project/skills/yuanzhuo-skill/SKILL.md) | Paper Project 的圆桌编排，人物资源采用 [Nuwa](https://github.com/alchaincyf/nuwa-skill) 蒸馏方法。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
 
@@ -43,9 +43,7 @@
 | 技能 | 参考来源与沿革 |
 | --- | --- |
 | [cangjie-skill](../plugins/skill-incubator/skills/cangjie-skill/SKILL.md) | 源自 [Cangjie Skill](https://cangjie-skill.pages.dev/)；VD 保留重设计期间的显式入口和历史材料。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
-| [paper2ppt](../plugins/skill-incubator/skills/paper2ppt/SKILL.md) | Paper Project 的论文演示适配器，迁入 Incubator；交付关系见[拆分决定](adr/0006-separate-presentation-skills-into-incubator.md)。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
 | [ppt-master](../plugins/skill-incubator/skills/ppt-master/SKILL.md) | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)，仓库保留了[上游快照清单](../plugins/skill-incubator/scripts/ppt_master_provenance.json)。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
-| [prl-polishing](../plugins/skill-incubator/skills/prl-polishing/SKILL.md) | [nature-skills / nature-polishing](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-polishing)，由 Paper Project 改编为物理论文润色流程后迁入 Incubator。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
 | [scholar-evaluation](../plugins/skill-incubator/skills/scholar-evaluation/SKILL.md) | 技能署名 K-Dense Inc.，评价方法为 ScholarEval。 [仓库沿革](https://github.com/donkeyEEE/vibe-dft/commit/78f304d115ded8be5b50aba29d8dcc21ed669888) |
 
 ## dev-engineering

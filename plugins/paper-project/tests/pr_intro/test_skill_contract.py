@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[4]
-SKILL_ROOT = ROOT / "plugins/paper-project/skills/pr-intro"
+SKILL_ROOT = ROOT / "plugins/paper-project/skills/prl-writing"
 SKILL = SKILL_ROOT / "SKILL.md"
 INTRO_LOGIC = "references/writing/pr-introduction-logic.md"
 SOURCE_BOUNDARIES = "references/writing/source-boundaries.md"
@@ -12,7 +12,7 @@ INTERACTION_PROTOCOL = "references/writing/interaction-protocol.md"
 def test_router_always_uses_the_writing_workflow():
     text = SKILL.read_text(encoding="utf-8")
     frontmatter = text.split("---", 2)[1]
-    assert "optimize `pr-intro`" not in text
+    assert "optimize `prl-writing`" not in text
     assert "optimization" not in frontmatter
     assert "references/maintenance/" not in text
 
@@ -124,9 +124,9 @@ def test_repository_navigation_lists_pr_intro():
         encoding="utf-8"
     )
 
-    assert "[pr-intro](plugins/paper-project/skills/pr-intro/SKILL.md)" in root_readme
+    assert "[prl-writing](plugins/paper-project/skills/prl-writing/SKILL.md)" in root_readme
     assert description in root_readme
-    assert "[pr-intro](skills/pr-intro/SKILL.md)" in plugin_readme
+    assert "[prl-writing](skills/prl-writing/SKILL.md)" in plugin_readme
     assert description in plugin_readme
 
 
@@ -208,3 +208,23 @@ def test_evaluation_docs_define_public_handle_redaction_boundary():
         assert "[SOURCE_IDENTIFIER_REDACTED]" in text
         assert "item key" in text
         assert "attachment key" in text
+
+
+def test_pw_combines_interaction_delegation_and_material_search():
+    import yaml
+    text = SKILL.read_text(encoding="utf-8")
+    header = yaml.safe_load(text.split("---", 2)[1])
+    assert header["name"] == "prl-writing" and "pw" in header["description"]
+    assert "anderson" in text and "不再次委派" in text
+    assert "search_materials" in text and "load_active_habits" in text
+    protocol = (SKILL_ROOT / INTERACTION_PROTOCOL).read_text(encoding="utf-8")
+    for phrase in ("C3 不变，C4 移到 P2，其他都接受", "只改 MD", "写入 Word", "批注", "未决项"):
+        assert phrase in protocol
+    manifest = yaml.safe_load((SKILL_ROOT / "manifest.yaml").read_text(encoding="utf-8"))
+    assert manifest["name"] == header["name"]
+    paths = list(manifest["always_load"])
+    for axis in manifest["axes"].values():
+        paths.extend(axis["values"].values())
+    paths.extend(ref["path"] for ref in manifest["references"]["on_demand"])
+    for path in paths:
+        assert (SKILL_ROOT / path).is_file(), path

@@ -19,11 +19,8 @@ def endpoint():
     output = subprocess.check_output(["ssh", "-G", "-T", "mu01"], text=True, stdin=subprocess.DEVNULL)
     config = dict(line.split(None, 1) for line in output.splitlines()
                   if line.startswith(("hostname ", "port ")))
-    expected = os.environ.get("CALC_MU01_ENDPOINT")
-    if not expected or not config.get("hostname") or not config.get("port") or (
-        expected != config["hostname"] + ":" + config["port"]
-    ):
-        raise ValueError("Check ssh -G mu01 and set CALC_MU01_ENDPOINT to the trusted host:port")
+    if (config.get("hostname"), config.get("port")) != ("10.251.0.28", "2022"):
+        raise ValueError("Check ssh -G mu01: expected 10.251.0.28:2022")
     return config["hostname"], config["port"]
 
 

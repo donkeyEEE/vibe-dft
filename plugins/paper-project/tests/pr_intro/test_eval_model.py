@@ -9,7 +9,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[4]
-SKILL_ROOT = ROOT / "plugins/paper-project/skills/pr-intro"
+SKILL_ROOT = ROOT / "plugins/paper-project/skills/prl-writing"
 SCRIPTS = SKILL_ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 

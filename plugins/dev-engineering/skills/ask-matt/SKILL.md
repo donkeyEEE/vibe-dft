@@ -28,7 +28,7 @@ The route most work travels. You have an idea and want it built.
 
    Either way, the code gets built by driving **`$dev-engineering:tdd`** (one red-green slice at a time) and closes out with **`$dev-engineering:code-review`**, a two-axis review (Standards + Spec) of the diff. `$dev-engineering:implement` runs both per ticket; `$dev-engineering:implement-spec`'s implementers each drive `$dev-engineering:tdd`, and it runs one `$dev-engineering:code-review` over the integration branch. Reach for **`$dev-engineering:tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`$dev-engineering:code-review`** on its own whenever you want to review a branch or PR against a fixed point.
 
-   When the work goes up as a pull request, **`$dev-engineering:pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
+   Users can explicitly invoke **`$dev-engineering:pr`** to draft a pull request body with a visual summary, evidence and merge risks.
 
 4. **`$dev-engineering:retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `$dev-engineering:code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.
 
@@ -60,9 +60,9 @@ Not feature work, just upkeep.
 
 ## Vocabulary underneath
 
-Two model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
+Use the project vocabulary for domain concepts and the design vocabulary for code structure.
 
-- **`$dev-engineering:domain-modeling`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `$dev-engineering:grill-with-docs` drives to keep `GLOSSARY.md` a clean glossary.
+- Users can explicitly invoke **`$dev-engineering:domain-modeling`** to clarify project terminology, test definitions against examples and document decisions.
 - **`$dev-engineering:codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `$dev-engineering:tdd` and `$dev-engineering:improve-codebase-architecture` both speak it.
 
 ## Phase boundaries
@@ -86,7 +86,7 @@ Off the main flow entirely.
 - **`$dev-engineering:prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.
 - **`$dev-engineering:research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `$dev-engineering:grill-with-docs`, since research feeds the thinking rather than replacing it.
 - **`$dev-engineering:to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `$dev-engineering:grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `$dev-engineering:grill-with-docs` or `$dev-engineering:to-spec`.
-- **`$dev-engineering:wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.
+- Users can explicitly invoke **`$dev-engineering:wizard`** to generate an interactive setup script for steps that require human input.
 - **`$dev-engineering:wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `$dev-engineering:grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
 - **`$dev-engineering:teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`$dev-engineering:writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.

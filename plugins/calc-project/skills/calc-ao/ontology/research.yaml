@@ -1,0 +1,397 @@
+data_layer:
+  databases:
+  - id: research
+    dialect: sqlite
+    schemas:
+    - id: main
+      name: main
+      database_name: research
+      tables:
+      - id: research_question
+        name: research_question
+        pk:
+        - project_root
+        - key
+        type: table
+        columns:
+        - id: research_question.project_root
+          name: project_root
+          type: text
+        - id: research_question.key
+          name: key
+          type: text
+        - id: research_question.id
+          name: id
+          type: text
+        - id: research_question.doc_path
+          name: doc_path
+          type: text
+        - id: research_question.source_line
+          name: source_line
+          type: integer
+        - id: research_question.title
+          name: title
+          type: text
+        - id: research_question.status
+          name: status
+          type: text
+        - id: research_question.summary
+          name: summary
+          type: text
+      - id: specification
+        name: specification
+        pk:
+        - project_root
+        - key
+        type: table
+        columns:
+        - id: specification.project_root
+          name: project_root
+          type: text
+        - id: specification.key
+          name: key
+          type: text
+        - id: specification.id
+          name: id
+          type: text
+        - id: specification.doc_path
+          name: doc_path
+          type: text
+        - id: specification.source_line
+          name: source_line
+          type: integer
+        - id: specification.title
+          name: title
+          type: text
+        - id: specification.status
+          name: status
+          type: text
+        - id: specification.summary
+          name: summary
+          type: text
+        - id: specification.parent_key
+          name: parent_key
+          type: text
+      - id: task
+        name: task
+        pk:
+        - project_root
+        - key
+        type: table
+        columns:
+        - id: task.project_root
+          name: project_root
+          type: text
+        - id: task.key
+          name: key
+          type: text
+        - id: task.id
+          name: id
+          type: text
+        - id: task.doc_path
+          name: doc_path
+          type: text
+        - id: task.source_line
+          name: source_line
+          type: integer
+        - id: task.title
+          name: title
+          type: text
+        - id: task.status
+          name: status
+          type: text
+        - id: task.data_path
+          name: data_path
+          type: text
+        - id: task.parent_key
+          name: parent_key
+          type: text
+      - id: calculation_run
+        name: calculation_run
+        pk:
+        - project_root
+        - key
+        type: table
+        columns:
+        - id: calculation_run.project_root
+          name: project_root
+          type: text
+        - id: calculation_run.key
+          name: key
+          type: text
+        - id: calculation_run.id
+          name: id
+          type: text
+        - id: calculation_run.doc_path
+          name: doc_path
+          type: text
+        - id: calculation_run.source_line
+          name: source_line
+          type: integer
+        - id: calculation_run.status
+          name: status
+          type: text
+        - id: calculation_run.summary
+          name: summary
+          type: text
+        - id: calculation_run.data_path
+          name: data_path
+          type: text
+        - id: calculation_run.current
+          name: current
+          type: integer
+        - id: calculation_run.parent_key
+          name: parent_key
+          type: text
+      - id: report
+        name: report
+        pk:
+        - project_root
+        - key
+        type: table
+        columns:
+        - id: report.project_root
+          name: project_root
+          type: text
+        - id: report.key
+          name: key
+          type: text
+        - id: report.id
+          name: id
+          type: text
+        - id: report.doc_path
+          name: doc_path
+          type: text
+        - id: report.source_line
+          name: source_line
+          type: integer
+        - id: report.title
+          name: title
+          type: text
+      - id: task_dependency
+        name: task_dependency
+        pk:
+        - project_root
+        - source
+        - target
+        type: table
+        columns:
+        - id: task_dependency.project_root
+          name: project_root
+          type: text
+        - id: task_dependency.source
+          name: source
+          type: text
+        - id: task_dependency.target
+          name: target
+          type: text
+      - id: report_rq
+        name: report_rq
+        pk:
+        - project_root
+        - source
+        - target
+        type: table
+        columns:
+        - id: report_rq.project_root
+          name: project_root
+          type: text
+        - id: report_rq.source
+          name: source
+          type: text
+        - id: report_rq.target
+          name: target
+          type: text
+      - id: report_spec
+        name: report_spec
+        pk:
+        - project_root
+        - source
+        - target
+        type: table
+        columns:
+        - id: report_spec.project_root
+          name: project_root
+          type: text
+        - id: report_spec.source
+          name: source
+          type: text
+        - id: report_spec.target
+          name: target
+          type: text
+  foreign_keys:
+  - source_column_id: specification.parent_key
+    target_column_id: research_question.key
+  - source_column_id: task.parent_key
+    target_column_id: specification.key
+  - source_column_id: calculation_run.parent_key
+    target_column_id: task.key
+  - source_column_id: task_dependency.source
+    target_column_id: task.key
+  - source_column_id: task_dependency.target
+    target_column_id: task.key
+  - source_column_id: report_rq.source
+    target_column_id: report.key
+  - source_column_id: report_rq.target
+    target_column_id: research_question.key
+  - source_column_id: report_spec.source
+    target_column_id: report.key
+  - source_column_id: report_spec.target
+    target_column_id: specification.key
+  joins: []
+semantic_layer:
+  terms:
+  - id: rq
+    name: Research Question（研究问题）
+    description: 项目中需要回答的科学问题，计算归属树的起点。
+    represents:
+    - research_question
+    columns_attributes:
+    - id: attr.research_question.key
+      name: 完整标识
+      column_id: research_question.key
+    - id: attr.research_question.id
+      name: 编号
+      column_id: research_question.id
+    - id: attr.research_question.doc_path
+      name: 来源文档
+      column_id: research_question.doc_path
+    - id: attr.research_question.source_line
+      name: 来源行
+      column_id: research_question.source_line
+    - id: attr.research_question.title
+      name: 标题
+      column_id: research_question.title
+    - id: attr.research_question.status
+      name: 状态
+      column_id: research_question.status
+    - id: attr.research_question.summary
+      name: 科学问题
+      column_id: research_question.summary
+  - id: spec
+    name: Specification（计算规范）
+    description: RQ 下已发布的研究设计，拥有任务、依赖与运行记录。
+    represents:
+    - specification
+    columns_attributes:
+    - id: attr.specification.key
+      name: 完整标识
+      column_id: specification.key
+    - id: attr.specification.id
+      name: 编号
+      column_id: specification.id
+    - id: attr.specification.doc_path
+      name: 来源文档
+      column_id: specification.doc_path
+    - id: attr.specification.source_line
+      name: 来源行
+      column_id: specification.source_line
+    - id: attr.specification.title
+      name: 标题
+      column_id: specification.title
+    - id: attr.specification.status
+      name: 状态
+      column_id: specification.status
+    - id: attr.specification.summary
+      name: 研究目标
+      column_id: specification.summary
+    - id: attr.specification.parent_key
+      name: 父级标识
+      column_id: specification.parent_key
+  - id: task
+    name: Calculation Task（计算任务）
+    description: 同一 Spec 内可依赖其他任务的工作单元。
+    represents:
+    - task
+    columns_attributes:
+    - id: attr.task.key
+      name: 完整标识
+      column_id: task.key
+    - id: attr.task.id
+      name: 编号
+      column_id: task.id
+    - id: attr.task.doc_path
+      name: 来源文档
+      column_id: task.doc_path
+    - id: attr.task.source_line
+      name: 来源行
+      column_id: task.source_line
+    - id: attr.task.title
+      name: 标题
+      column_id: task.title
+    - id: attr.task.status
+      name: 状态
+      column_id: task.status
+    - id: attr.task.data_path
+      name: 数据目录
+      column_id: task.data_path
+    - id: attr.task.parent_key
+      name: 父级标识
+      column_id: task.parent_key
+  - id: run
+    name: Calculation Run（计算运行）
+    description: 一次计算尝试，Current 标识任务选用的结果。
+    represents:
+    - calculation_run
+    columns_attributes:
+    - id: attr.calculation_run.key
+      name: 完整标识
+      column_id: calculation_run.key
+    - id: attr.calculation_run.id
+      name: 编号
+      column_id: calculation_run.id
+    - id: attr.calculation_run.doc_path
+      name: 来源文档
+      column_id: calculation_run.doc_path
+    - id: attr.calculation_run.source_line
+      name: 来源行
+      column_id: calculation_run.source_line
+    - id: attr.calculation_run.status
+      name: 状态
+      column_id: calculation_run.status
+    - id: attr.calculation_run.summary
+      name: 计算结果摘要
+      column_id: calculation_run.summary
+    - id: attr.calculation_run.data_path
+      name: 数据目录
+      column_id: calculation_run.data_path
+    - id: attr.calculation_run.current
+      name: 当前结果
+      column_id: calculation_run.current
+    - id: attr.calculation_run.parent_key
+      name: 父级标识
+      column_id: calculation_run.parent_key
+  - id: report
+    name: Calculation Report（计算汇报）
+    description: 引用一个或多个 RQ 或 Spec 证据的派生汇报。
+    represents:
+    - report
+    columns_attributes:
+    - id: attr.report.key
+      name: 完整标识
+      column_id: report.key
+    - id: attr.report.id
+      name: 编号
+      column_id: report.id
+    - id: attr.report.doc_path
+      name: 来源文档
+      column_id: report.doc_path
+    - id: attr.report.source_line
+      name: 来源行
+      column_id: report.source_line
+    - id: attr.report.title
+      name: 标题
+      column_id: report.title
+  semantic_fks:
+  - column_attribute_id: attr.specification.parent_key
+    column_id: research_question.key
+    use_in_join_paths: true
+  - column_attribute_id: attr.task.parent_key
+    column_id: specification.key
+    use_in_join_paths: true
+  - column_attribute_id: attr.calculation_run.parent_key
+    column_id: task.key
+    use_in_join_paths: true
+  sql_attributes: {}
+  custom_analyses: []
+zones: []

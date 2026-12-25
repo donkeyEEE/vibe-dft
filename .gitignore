@@ -6,3 +6,4 @@ __pycache__/
 /tests/
 /docs/superpowers/
 /backups/
+/.research/ao/research.db*

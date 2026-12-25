@@ -45,21 +45,22 @@ def test_roster_and_invocation_policy(plugin_root):
         assert data["policy"]["allow_implicit_invocation"] is False
         assert f"${name}" in data["interface"]["default_prompt"]
 
-    # Ask lyz explains plugin usage and routes other requests.
-    router = (plugin_root / "skills/ask-lyz/SKILL.md").read_text(encoding="utf-8")
 
-    assert all(
-        f"## {scenario}" in router
-        for scenario in ("插件使用说明", "安装与版本使用说明", "推荐工作接口", "进度查询")
-    )
+def test_ask_lyz_explains_design_without_querying_progress(plugin_root):
+    skill = plugin_root / "skills/ask-lyz"
+    router = (skill / "SKILL.md").read_text(encoding="utf-8")
+    interface = yaml.safe_load((skill / "agents/openai.yaml").read_text(encoding="utf-8"))["interface"]
+    for heading in ("插件组织", "设计理念", "选择入口", "安装与版本"):
+        assert f"## {heading}" in router
+    for component in ("calc-project", "paper-project", "osm-project", "dev-engineering", "skill-incubator"):
+        assert component in router
+    for name in EXPECTED - {"ask-lyz"}:
+        assert f"`${name}`" in router
+    assert "不读取项目进度记录" in router
+    assert "调用 `$show-cot`" not in router
+    assert "## 进度查询" not in router
+    assert "进度" not in str(interface)
     assert "[领域术语](../../resources/project-context.md)" in router
     assert "[字段契约](../../resources/progress-tracker.md)" in router
-    assert "解释" in router
-    assert "具体操作读取 owning skill" in router
-    for duty in ("物理因果链", "计算剪枝", "RQ-CONTEXT.md", "校准证据措辞", "精简科学表达"):
-        assert duty in router
-    assert "调用 `$dev-engineering:domain-modeling`" in router
-    assert "调用 `$show-cot`" in router
-
-    for detail in (".agents/skills/vibe-dft/versions.json", "~/.agents/skills/vibe-dft-setup/versions.json", "--source", "未启用的缓存无需删除", "实际安装与配置由该技能负责"):
+    for detail in (".agents/skills/vibe-dft/versions.json", "~/.agents/skills/vibe-dft-setup/versions.json", "--source"):
         assert detail in router

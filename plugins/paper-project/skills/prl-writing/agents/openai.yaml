@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRL Writing · pw"
+  short_description: "物理论文与综述写作、交互改稿、调用小安和素材查询"
+  default_prompt: "用 $prl-writing 和我一起修改当前章节，先梳理论证和证据。"

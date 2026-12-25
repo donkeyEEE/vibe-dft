@@ -2,7 +2,6 @@
 
 import argparse
 import contextlib
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -15,7 +14,7 @@ import tempfile
 import tomllib
 from urllib.request import urlopen
 
-from install_skills import install
+from install_skills import deploy_anderson, install, register_bundle
 
 SETUP = Path("calc-project/skills/calc-setup")
 BUNDLE = Path("skills/vibe-dft")
@@ -52,11 +51,11 @@ def global_plugin_conflicts(config, plugins):
 
 
 def library(skill, project, options, apply):
-    args = [sys.executable, str(skill / "scripts/research_library.py"), "init",
+    args = [sys.executable, "-X", "utf8", str(skill / "scripts/research_library.py"), "init",
             "--project-root", str(project), *options]
     if apply:
         args.append("--apply")
-    result = subprocess.run(args, capture_output=True, text=True)
+    result = subprocess.run(args, capture_output=True, encoding="utf-8")
     if result.returncode:
         raise ValueError(result.stdout or result.stderr)
     return json.loads(result.stdout)
@@ -69,7 +68,7 @@ def align_setup(source, agents):
         return
     with tempfile.TemporaryDirectory(dir=agents) as tmp:
         staging = Path(tmp)
-        install(source, staging, True)
+        install(source, staging, True, register=False)
         previous = staging / "previous"
         destination.rename(previous)
         try:
@@ -119,14 +118,31 @@ def initialize(args, agents):
         seed_owner = local / BUNDLE / SETUP if pinned else selected
         options.extend(["--seed", str(seed_owner / "assets/initial-library")])
         plan = library(selected, project, options, False)
+        ao = Path("calc-project/skills/calc-ao/scripts/launch.py")
+        enable_ao = args.profile == "compute" and (plugins / ao).is_file()
         if args.apply:
             if current != version:
                 align_setup(source, agents)
-            if not pinned:
-                install(source, local, False)
+            register_bundle(agents, True)
+            anderson = install(source, local, False)
             plan = library(local / BUNDLE / SETUP, project, options, True)
         else:
+            anderson = deploy_anderson(plugins, project)
             plan["setup_instructions"] = (selected / "SKILL.md").read_text()
+        if anderson:
+            plan["anderson"] = anderson
+        if enable_ao:
+            plan["ao_lite"] = {"action": "start or reuse", "python": str(args.ao_python or "managed")}
+            if args.apply and plan["ok"]:
+                cmd = [sys.executable, "-X", "utf8", str(local / BUNDLE / ao)]
+                if args.ao_python:
+                    cmd.extend(["--python", str(args.ao_python)])
+                result = subprocess.run([*cmd, "--project", str(project), "start"],
+                                        stdout=subprocess.PIPE, encoding="utf-8")
+                if result.returncode:
+                    raise ValueError("AO Lite startup failed. Check dependencies and retry setup.")
+                info = json.loads(result.stdout)
+                plan["ao_lite"] = {k: info[k] for k in ("running", "pid", "api_version", "url")}
         return dict(plan, release=version, user_setup=str(agents / USER),
                     project_skills=str(local / BUNDLE), global_plugin_conflicts=conflicts)
 
@@ -135,6 +151,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True, type=Path)
     parser.add_argument("--version")
+    parser.add_argument("--ao-python", type=Path, help="Existing compatible AO Lite interpreter")
     parser.add_argument("--source", type=Path, help="local release archive")
     parser.add_argument("--profile", choices=["compute", "writing"], default="compute")
     parser.add_argument("--tag", action="append", default=[])
@@ -149,7 +166,13 @@ if __name__ == "__main__":
             if args.apply:
                 agents.mkdir(parents=True, exist_ok=True)
                 lock = stack.enter_context((agents / ".vibe-dft-setup.lock").open("a"))
-                fcntl.flock(lock, fcntl.LOCK_EX)
+                if os.name == "nt":
+                    import msvcrt
+                    lock.seek(0)
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(lock, fcntl.LOCK_EX)
             result = initialize(args, agents)
         print(json.dumps(result, ensure_ascii=False))
     except (OSError, ValueError, KeyError, tarfile.TarError) as exc:

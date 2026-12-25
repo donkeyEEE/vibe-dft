@@ -3,7 +3,7 @@ from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parents[2]
 ROOT = PLUGIN.parents[1]
-POLISHING = ROOT / "plugins" / "skill-incubator" / "skills" / "prl-polishing" / "references" / "paper-writing"
+POLISHING = PLUGIN / "skills" / "prl-writing" / "references" / "paper-writing"
 FIGURE = PLUGIN / "skills" / "prl-figure" / "references" / "paper-writing"
 
 EXPECTED_SHARED = {

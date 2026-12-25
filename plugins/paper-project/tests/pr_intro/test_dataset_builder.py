@@ -12,7 +12,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[4]
-SCRIPTS = ROOT / "plugins/paper-project/skills/pr-intro/scripts"
+SCRIPTS = ROOT / "plugins/paper-project/skills/prl-writing/scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from build_eval_dataset import (  # noqa: E402

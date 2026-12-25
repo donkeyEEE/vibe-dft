@@ -43,7 +43,7 @@ Spec 的当前科学设计。自动设计可自主发布；协作设计须在具
  研究目标、Task、依赖、完成条件及需要的停止规则；
  自动设计只在现有证据仍无法决定的关键科学缺口上调用它。
  已由 RQ 或可靠证据确定的事项不重复访谈；研究条件与取舍由 `$domain-research` 指导。
- 项目共用概念交 `$dev-engineering:domain-modeling`。
+ 仅在用户显式指定时使用 `$dev-engineering:domain-modeling` 维护项目共用概念。
 
 3. **起草可执行 Spec。** 由 `$domain-research` 根据当前问题分析机制、关键比较和计算取舍，
  用 [Spec 模板](references/spec-template.md)组织一个连贯的研究目标及关联的探索或判断，

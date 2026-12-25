@@ -7,13 +7,19 @@ Codex 插件。插件中的技能通过 `paper-project:<skill-name>` 命名空�
 
 - [nature-academic-search](skills/nature-academic-search/SKILL.md)：多源文献检索、引文核验、他引审计和综述取证。
 - `big-paper-helper`：规划、起草、修改和审计材料计算类中文博士论文。
-- [pr-intro](skills/pr-intro/SKILL.md)：撰写或重构以证据为基础的 Physical Review 论文引言。
+- [prl-writing](skills/prl-writing/SKILL.md)：撰写或重构以证据为基础的 Physical Review 论文引言。支持物理论文逐段润色、翻译、调用小安和查询素材，简称 pw。
 - `prl-figure`：创建、修改和审查投稿级科学图件。
 - `citation-validator`：检查 DOCX 稿件中的引用是否真正支持相邻主张。
 - `get-zotero`：读取 Zotero 题录及全部直接附件，并按用户授权维护文献库；应用授权统一给 Codex。
 其余可用技能以安装后 `codex plugin list` 和 Codex 技能列表为准。
 
-Paper Project 的写作参考资料均位于对应 skill 的 `references/`，插件根目录不维护共享 `resources/`。通用物理论文逐段润色已迁移到 Skill Incubator 的 `prl-polishing`。
+Paper Project 的写作参考资料均位于对应 skill 的 `references/`，插件根目录不维护共享 `resources/`。
+
+## Anderson（小安）
+
+[代理定义](agents/anderson.toml)和[写作经验](agents/anderson/)由 Paper Project 维护，随 Vibe-dft 版本一起交付。项目安装器将配置和经验复制到项目的 `.codex/agents/`，不写入用户全局配置。单独使用插件源码时须将这两项放到项目的 `.codex/agents/`，保留已有同名文件。
+
+在受信任项目中新开 Codex 会话，可直接说“让小安审阅这一段”，也可用“pw 请小安起草讨论部分”。其他技能可按用户要求委派小安。小安独立工作，pw 的交互流程也能独立运行。
 
 ## 运行依赖
 

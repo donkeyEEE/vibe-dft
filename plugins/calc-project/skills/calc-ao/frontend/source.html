@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AO Lite · 来源文档</title>
+<style>
+body{margin:0;background:#0e1721;color:#dbe7f2;font:15px/1.75 system-ui}
+main{max-width:980px;padding:24px;margin:auto;overflow-wrap:anywhere}
+pre{font:14px/1.8 monospace;white-space:pre-wrap}
+mark{background:#285750;color:white}
+iframe{display:block;border:0;width:100%;height:100dvh;background:white}
+</style>
+<main>正在读取来源文档…</main>
+<script type="module">
+const main = document.querySelector('main')
+const params = new URLSearchParams(location.search)
+const headers = {'X-AO-Context': location.hash.slice(1)}
+async function read(figure) {
+  const query = new URLSearchParams(params)
+  if (figure) query.set('figure', figure)
+  return fetch('/api/document?' + query, {headers, cache:'no-store'})
+}
+async function show() {
+  const response = await read()
+  const doc = await response.json()
+  if (!response.ok) throw new Error(doc.detail)
+  document.title = doc.path
+  if (doc.path.endsWith('.md')) {
+    main.textContent = doc.path
+    const pre = document.createElement('pre')
+    const lines = doc.text.split(/\r?\n/)
+    const index = doc.line - 1
+    const mark = document.createElement('mark')
+    mark.textContent = lines[index] || ''
+    if (lines[index] !== undefined) {
+      pre.append(lines.slice(0,index).join('\n'), index ? '\n' : '', mark, '\n', lines.slice(index+1).join('\n'))
+    } else pre.textContent = doc.text
+    main.append(pre)
+    mark.scrollIntoView({block:'center'})
+    return
+  }
+  // Parse inertly. Only the selected report's local figures are loaded.
+  const template = document.createElement('template')
+  template.innerHTML = doc.text
+  template.content.querySelectorAll('script,meta[http-equiv]').forEach(el => el.remove())
+  template.content.querySelectorAll('[autofocus]').forEach(el => el.removeAttribute('autofocus'))
+  await Promise.all(Array.from(template.content.querySelectorAll('img[src]'), async img => {
+    const src = img.getAttribute('src').replace(/^\.\//,'')
+    if (!src.startsWith('figures/')) return
+    try {
+      const figure = await read(decodeURIComponent(src))
+      if (!figure.ok) return
+      const reader = new FileReader()
+      reader.readAsDataURL(await figure.blob())
+      await new Promise((resolve, reject) => {
+        reader.onload = resolve
+        reader.onerror = reject
+      })
+      img.src = reader.result
+      const link = img.closest('a')
+      if (link && link.getAttribute('href') === src) link.href = reader.result
+    } catch { img.removeAttribute('src') }
+  }))
+  const frame = document.createElement('iframe')
+  frame.title = doc.path
+  frame.setAttribute('sandbox','')
+  frame.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">` + template.innerHTML
+  main.replaceWith(frame)
+}
+show().catch(error => {main.textContent = error.message})
+</script>
+</html>

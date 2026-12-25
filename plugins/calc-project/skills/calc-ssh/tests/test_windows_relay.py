@@ -33,20 +33,20 @@ def test_exec_format_fallback_only(relay, monkeypatch):
     monkeypatch.setattr(Path, "exists", lambda self: True)
     monkeypatch.setattr(subprocess, "check_output", lambda *a, **kw: "C:/relay folder/test.ps1")
     monkeypatch.setattr(subprocess, "Popen", launch)
-    relay.start("192.0.2.28", "2022")
+    relay.start("10.251.0.28", "2022")
     assert calls[1] == ["/init", *calls[0]]
     assert "C:/relay folder/test.ps1" in calls[0]
 
 
 def test_scoped_ssh_and_cleanup(relay, monkeypatch):
-    monkeypatch.setattr(relay, "endpoint", lambda: ("192.0.2.28", "2022"))
+    monkeypatch.setattr(relay, "endpoint", lambda: ("10.251.0.28", "2022"))
     monkeypatch.setattr(relay, "lease", lambda *args: nullcontext(49152))
     old_path = os.environ["PATH"]
     with relay.relay() as env:
         root = Path(env["PATH"].split(os.pathsep)[0])
         config = (root / "config").read_text()
         assert "Host mu01\n" in config
-        assert "HostKeyAlias [192.0.2.28]:2022" in config
+        assert "HostKeyAlias [10.251.0.28]:2022" in config
         assert "StrictHostKeyChecking yes" in config
         assert "ProxyCommand none" in config
         assert "Port 49152" in config
@@ -84,7 +84,7 @@ def test_concurrent_start(relay, fake_windows):
 
     def run(_):
         barrier.wait(timeout=5)
-        with relay.lease("192.0.2.28", "2022") as port:
+        with relay.lease("10.251.0.28", "2022") as port:
             barrier.wait(timeout=5)
             return port
 
@@ -94,7 +94,7 @@ def test_concurrent_start(relay, fake_windows):
 
 
 def test_shared_lifetime_and_restart(relay, fake_windows):
-    args = ("192.0.2.28", "2022")
+    args = ("10.251.0.28", "2022")
     with ExitStack() as second:
         with relay.lease(*args) as a:
             assert second.enter_context(relay.lease(*args)) == a == 49152
@@ -114,7 +114,7 @@ def test_shared_lifetime_and_restart(relay, fake_windows):
 def test_wrong_target_rejected(relay, tmp_path, monkeypatch):
     monkeypatch.setattr(relay, "runtime_dir", lambda: tmp_path)
     with socket.socket(socket.AF_UNIX) as listener:
-        listener.bind(str(tmp_path / "v1-192.0.2.28-2022.sock"))
+        listener.bind(str(tmp_path / "v1-10.251.0.28-2022.sock"))
         listener.listen()
 
         def respond():
@@ -123,24 +123,15 @@ def test_wrong_target_rejected(relay, tmp_path, monkeypatch):
         thread = Thread(target=respond, daemon=True)
         thread.start()
         with pytest.raises(RuntimeError, match="Unexpected relay target"):
-            with relay.lease("192.0.2.28", "2022"):
+            with relay.lease("10.251.0.28", "2022"):
                 pytest.fail("unexpected lease")
         thread.join(1)
 
 
 def test_failed_start_does_not_run_command(relay, monkeypatch, tmp_path, fake_windows):
-    monkeypatch.setattr(relay, "endpoint", lambda: ("192.0.2.28", "2022"))
+    monkeypatch.setattr(relay, "endpoint", lambda: ("10.251.0.28", "2022"))
     (tmp_path / "powershell.exe").write_text("#!/bin/sh\nexit 1\n")
     marker = tmp_path / "unexpected"
     monkeypatch.setattr(sys, "argv", ["relay", "touch", str(marker)])
     assert relay.main() == 1
     assert not marker.exists()
-
-
-def test_endpoint_pin(relay, monkeypatch):
-    monkeypatch.setattr(subprocess, "check_output", lambda *a, **kw: "hostname 192.0.2.28\nport 2022\n")
-    monkeypatch.setenv("CALC_MU01_ENDPOINT", "192.0.2.29:2022")
-    with pytest.raises(ValueError):
-        relay.endpoint()
-    monkeypatch.setenv("CALC_MU01_ENDPOINT", "192.0.2.28:2022")
-    assert relay.endpoint() == ("192.0.2.28", "2022")

@@ -1,8 +1,8 @@
 # WSL 经 Windows VPN 连接 mu01
 
 适用于 WSL 能访问 Windows 回环地址且 Windows 已接入集群 VPN 的环境。先用
-`ssh -G mu01` 核对主机、端口、用户和密钥配置。请按管理员提供的可信地址设置
-`export CALC_MU01_ENDPOINT=主机:端口`，并确保与 mu01 的配置一致，本机应已信任该地址的主机密钥。其他主机沿用原连接方式。
+`ssh -G mu01` 核对主机、端口、用户和密钥配置。现有 `mu01` 别名应指向
+`10.251.0.28:2022`，本机应已信任该地址的主机密钥。其他主机沿用原连接方式。
 
 在项目根执行，`skill` 设为本次加载的 calc-ssh 绝对路径。将需要转发的命令作为
 [启动器](../scripts/windows_relay.py)的参数传入。WSL 直连失败时先用 hostname 验证，
@@ -24,7 +24,7 @@ python3 "$relay" python3 "$skill/scripts/sync/sync_calc_data.py" plan "$task/cal
 `Exec format error` 时用 `/init` 启动。脚本仅监听 Windows 回环地址。优先使用
 `127.0.0.1:22022`，端口被占用或受限时由 Windows 分配空闲端口。无需手动改端口或停止其他转发。
 临时 SSH 配置仅对 mu01 禁用 ProxyCommand，保留原用户名及密钥，按
-`[主机]:端口` 严格校验主机密钥。
+`[10.251.0.28]:2022` 严格校验主机密钥。
 
 ## 跨会话复用
 

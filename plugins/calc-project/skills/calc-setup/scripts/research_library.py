@@ -344,6 +344,18 @@ def initialize(project: Path, seed: Path, profile='compute', tags=(), files=(), 
         else:
             status = 'append' if path.exists() else 'add'
             desired = current + ('\n' if current.endswith('\n') else '\n\n') + block if current else block
+        if profile == 'compute' and desired is not None and relative in ('AGENTS.md', '.gitignore'):
+            addition = ('由智能体按任务需要通过 calc-ao 选择要更新的文档，允许文档与图谱暂时不一致。'
+                        '跨项目更新用当前项目作集中库，按 AO Projects 表中的名称指定来源。删除单列，仅在用户要求时完整重建。'
+                        if relative == 'AGENTS.md' else '/.research/ao/research.db*')
+            if addition not in desired:
+                if relative == 'AGENTS.md':
+                    end = marker + 'end -->\n'
+                    desired = desired.replace(end, end + '\n' + addition + '\n', 1)
+                else:
+                    desired += '\n' + addition + '\n'
+                if status == 'present':
+                    status = 'append'
         plans.append((relative, status, desired))
     directories = ['.research/' + name for name in (*AREAS, 'knowledge-evaluations', 'RQS', 'ISSUES', 'notes', 'outputs')] if profile != 'supplement' else ['.research/' + name for name in AREAS]
     if profile == 'compute':

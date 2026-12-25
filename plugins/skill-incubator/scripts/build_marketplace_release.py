@@ -199,7 +199,6 @@ def assert_bundle_contract(bundle_root: Path, version: str) -> None:
         marketplace_path,
         bundled_plugin / ".codex-plugin/plugin.json",
         bundled_plugin / "README.md",
-        bundled_plugin / "skills/paper2ppt/SKILL.md",
         bundled_plugin / "skills/ppt-master/SKILL.md",
         bundled_plugin / "skills/ppt-master/LICENSE",
         bundled_plugin / "skills/ppt-master/scripts/attribution_guard.py",

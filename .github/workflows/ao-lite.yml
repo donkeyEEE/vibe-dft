@@ -1,0 +1,31 @@
+name: AO Lite isolated acceptance
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install pytest -r plugins/calc-project/skills/calc-ao/requirements.txt
+      - run: python -m pytest -q plugins/calc-project/tests -k "ao_records or ao_service or ao_ontology or ao_launch"
+      - run: python tools/build_skill_release.py 3.0.0.999
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: node plugins/calc-project/tests/ao_browser.cjs
+      - run: python plugins/calc-project/tests/ao_install_smoke.py releases/vibe-dft-3.0.0.999.tar.gz

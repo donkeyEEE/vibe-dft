@@ -30,21 +30,13 @@ def test_release_contains_all_incubating_skills(tmp_path: Path) -> None:
         names = set(package.getnames())
 
     prefix = "skill-incubator-marketplace/plugins/skill-incubator/"
-    assert prefix + "skills/paper2ppt/SKILL.md" in names
+    assert not any(name.startswith(prefix + "skills/paper2ppt/") for name in names)
     assert prefix + "skills/ppt-master/SKILL.md" in names
     assert prefix + "skills/cangjie-skill/SKILL.md" in names
     assert prefix + "skills/domain-research/SKILL.md" not in names
     assert prefix + "skills/nature-response/SKILL.md" not in names
     assert prefix + "skills/scholar-evaluation/SKILL.md" in names
-    assert prefix + "skills/prl-polishing/SKILL.md" in names
-    assert prefix + "skills/prl-polishing/manifest.yaml" in names
-    assert prefix + "skills/prl-polishing/static/core/interaction-protocol.md" in names
-    assert prefix + "skills/prl-polishing/scripts/writing_workspace.py" in names
-    assert (
-        prefix
-        + "skills/prl-polishing/references/paper-writing/write-prl-model-to-validation-pairing.md"
-        in names
-    )
+    assert not any(name.startswith(prefix + "skills/prl-polishing/") for name in names)
     assert prefix + "skills/ppt-master/LICENSE" in names
     assert prefix + "scripts/ppt_master_provenance.json" in names
     assert prefix + "templates/ppt-master-openai.yaml" in names

@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIXES = ('plugins/skill-incubator/skills/ppt-master/', 'plugins/skill-incubator/skills/paper2ppt/')
+PREFIXES = ('plugins/skill-incubator/skills/ppt-master/',)
 
 
 def main():
@@ -20,7 +20,7 @@ def main():
         path = ROOT / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != row['sha256'] or oct(path.stat().st_mode & 0o777) != row['mode']:
             raise ValueError('PPT source bytes or mode changed: ' + name)
-    print(f'Skill-owned PPT retained unchanged: {len(current)} files in ppt-master and paper2ppt')
+    print(f'Skill-owned PPT retained unchanged: {len(current)} files in ppt-master')
 
 
 if __name__ == '__main__':

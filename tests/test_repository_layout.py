@@ -31,8 +31,7 @@ EXPECTED_CALC_SKILLS = (
 )
 FORBIDDEN_DIRS = {".pytest_cache", "__pycache__", ".worktrees", ".scratch", "dist"}
 def check_required_repository_layout_exists() -> None:
-    assert (ROOT / "AGENTS.md").is_file()
-    assert (ROOT / "CONTEXT.md").is_file()
+    assert (ROOT / "README.md").is_file()
     assert not (ROOT / "CONTEXT-MAP.md").exists()
     assert not (ROOT / "docs" / "contexts").exists()
     paper = ROOT / "plugins" / "paper-project"
@@ -41,9 +40,9 @@ def check_required_repository_layout_exists() -> None:
     assert not (calc / "knowledge").exists()
     assert not (paper / "resources").exists()
     assert not (paper / "skills" / "prl-polishing").exists()
-    assert (
-        ROOT / "plugins" / "skill-incubator" / "skills" / "prl-polishing" / "SKILL.md"
-    ).is_file()
+    assert not (paper / "skills/pr-intro").exists()
+    assert not (ROOT / "plugins/skill-incubator/skills/prl-polishing").exists()
+    assert (paper / "skills/prl-writing/SKILL.md").is_file()
     seed = calc / "skills/calc-setup/assets/initial-library/knowledge"
     assert (seed / "common-run.sh.template").is_file()
     assert (seed / "wannier90-run.pbs.template").is_file()
@@ -102,7 +101,7 @@ def check_removed_engineering_plugins_are_absent() -> None:
 
 
 def check_root_navigation_links_resolve() -> None:
-    docs = [ROOT / name for name in ("AGENTS.md", "CONTEXT.md", "README.md")]
+    docs = [ROOT / name for name in ("README.md",)]
     for doc in docs:
         for target in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
             if target.startswith(("https://", "http://", "#")):
@@ -128,25 +127,6 @@ def check_repository_does_not_track_generated_caches() -> None:
     forbidden = {".pytest_cache", "__pycache__", ".worktrees", ".scratch"}
     offenders = [path for path in tracked if forbidden.intersection(Path(path).parts)]
     assert offenders == []
-
-
-def check_root_context_covers_units_and_dependencies() -> None:
-    context = (ROOT / "CONTEXT.md").read_text(encoding="utf-8")
-    for plugin in EXPECTED_PLUGINS:
-        assert f"plugins/{plugin}" in context
-    assert "调用策略" in context
-    assert "skill-owned resource" in context
-    assert "plugin-shared resource" in context
-    assert "plugins/paper-project/resources" not in context
-    assert "plugins/calc-project/knowledge" not in context
-    assert "plugins/paper-project/knowledge" not in context
-
-
-def check_agents_routes_context_reads_in_chinese() -> None:
-    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    assert "CONTEXT.md" in agents
-    for trigger in ("插件", "skill 所属资源", "插件共享资源", "调用策略"):
-        assert trigger in agents
 
 
 def check_resource_ownership_decision_is_recorded() -> None:
@@ -237,8 +217,18 @@ def test_repository_contract() -> None:
     check_root_navigation_links_resolve()
     check_migrated_tree_excludes_repository_metadata_and_caches()
     check_repository_does_not_track_generated_caches()
-    check_root_context_covers_units_and_dependencies()
-    check_agents_routes_context_reads_in_chinese()
     check_resource_ownership_decision_is_recorded()
     check_active_files_do_not_use_legacy_research_knowledge_path()
     check_active_plugin_sources_do_not_depend_on_retired_knowledge_protocol()
+
+
+def test_explicit_engineering_skills():
+    import yaml
+
+    for base in (ROOT / "plugins",):
+        skills = base / "dev-engineering/skills"
+        explicit, implicit = (skills / "README.md").read_text(encoding="utf-8").split("## Model-invoked")
+        for name in ("pr", "wizard", "domain-modeling"):
+            data = yaml.safe_load((skills / name / "agents/openai.yaml").read_text(encoding="utf-8"))
+            assert data["policy"]["allow_implicit_invocation"] is False
+            assert f"[{name}]" in explicit and f"[{name}]" not in implicit

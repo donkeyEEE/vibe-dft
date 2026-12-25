@@ -1,0 +1,10 @@
+---
+name: vibe-dft
+description: 在用户指定的本地项目中部署或使用 vibe-dft @VERSION@ 科研技能，处理计算材料研究、文献、写作、项目记录和工程任务。
+---
+
+以用户指定并授权访问的项目根为准。每次调用先定位该项目的 vibe-dft-@VERSION@/plugins，不跨项目寻找配置。
+仅在用户要求安装时运行本技能目录中的 install.py，传入发行包绝对路径和项目根绝对路径。需要 Python 3.12 或更新版本。缺包时可从 https://github.com/donkeyEEE/vibe-dft/releases/download/v@VERSION@/vibe-dft-@VERSION@.tar.gz 下载到用户指定的目录。无法执行本地脚本时，提示用户验证 SHA256 后解压到项目根下的 vibe-dft-@VERSION@ 子目录，保留 plugins 层级。已有目录不覆盖。安装脚本将各插件技能目录合并到项目 .agents/skills.json，供 Antigravity 发现。手动解压时也要将各插件的 skills 目录登记到该文件。
+安装脚本还会将随包的 Anderson（小安）配置和写作经验部署到项目 .codex/agents/。出现 conflict 时告知用户保留的本地路径。仅手动解压不会自动部署代理。
+使用时列出 plugins/*/skills/*/SKILL.md，按任务选择并读取对应文件。相对路径从该文件所在目录解析。任务中的工作目录仍为项目根。需要其他技能时按名称查找并阅读对应文件。安装验收时读取 release.json 并报告版本、技能数和 calc-rq 路径。
+部署技能本身不初始化科研数据，不修改用户级配置。创建研究问题用 calc-rq，设计方案用 calc-to-spec，执行用 calc-execute，汇报用 calc-report。用户另行要求初始化科研项目时先读 calc-setup，说明对用户级配置的影响和平台要求。核对所需工具和授权，缺少本地命令、SSH、MCP 或其他依赖时说明限制。不得把安装或设计委托当作提交作业、同步或删除数据的授权。

@@ -53,7 +53,7 @@ Software profile 只在实际配置入口建立后出现；未提供具体值时
 ## Progress Record Contract
 
 初始化将适用于项目的进度字段和维护规则写入 ARCHITECTURE.md 的同名章节。
-AGENTS.md 只保留权威记录变化后即时更新所属 RQ 的要求，以及项目根指针：
+AGENTS.md 保留权威记录变化后即时更新所属 RQ 的要求和项目根指针。计算项目另保留由智能体按任务选择文档并通过 calc-ao 显式更新集中库的短指令。只在用户要求添加项目时由 calc-ao 维护 AO Projects 表格。项目的 `.research/ao/research.db` 是可重建的本地派生库，`.research/ao/ontology.local.yaml` 是用户定义的本体扩展，升级时保留。
 
 ```markdown
 [进度记录契约](ARCHITECTURE.md#progress-record-contract)
